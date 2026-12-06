@@ -63,6 +63,71 @@ export const SCENARIOS = [
     allInThreshold: 0.67,
     maxRaises: 1,
   },
+  {
+    id: 'srp-co-bb-100',
+    name: 'Pot thường (SRP): CO mở, BB call (100bb)',
+    desc: 'CO mở 2.5bb, BTN và SB fold, BB call. Pot 5.5bb, stack còn 97.5bb (SPR ≈ 18).',
+    oop: {
+      label: 'BB (call)',
+      range: '22-99, TT:0.7, JJ:0.5, QQ:0.2, A2s-A9s, ATs:0.8, AJs:0.6, AQs:0.4, K5s-KJs, KQs:0.6, Q6s+, J7s+, T7s+, 96s+, 86s+, 75s+, 64s+, 53s+, 43s, '
+        + 'A8o-AJo, AQo:0.5, KTo-KQo, QTo+, JTo, T9o:0.5, 98o:0.3',
+    },
+    ip: {
+      label: 'CO (mở)',
+      range: '22+, A2s+, K5s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, A8o+, KTo+, QTo+, JTo',
+    },
+    pot: 5.5,
+    stack: 97.5,
+    sizes: [
+      { bet: '33, 75', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-sb-btn-100',
+    name: 'Pot 3-bet: SB 3-bet, BTN call (100bb)',
+    desc: 'BTN mở 2.5bb, SB 3-bet lên 11bb, BB fold, BTN call. Pot 23bb, stack còn 89bb (SPR ≈ 3.9).',
+    oop: { label: 'SB (3-bet)', range: 'TT+, 99:0.5, AJs+, ATs:0.5, A5s-A4s, KQs, KJs:0.5, QJs:0.5, JTs:0.5, AQo+, AJo:0.3' },
+    ip: { label: 'BTN (call 3-bet)', range: '22-99, TT:0.6, JJ:0.3, A9s-AJs, AQs:0.5, KTs+, QTs+, JTs, T9s, 98s, 87s, 76s, AJo:0.6, AQo:0.5, KQo:0.6' },
+    pot: 23,
+    stack: 89,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: 'srp-sb-bb-100',
+    name: 'Pot thường (SRP): SB mở 3bb, BB call (100bb)',
+    desc: 'Mọi người fold tới SB, SB mở 3bb, BB call. Pot 6bb, stack còn 97bb (SPR ≈ 16). SB đánh trước sau flop.',
+    oop: {
+      label: 'SB (mở)',
+      range: '22+, A2s+, K2s+, Q4s+, J6s+, T6s+, 96s+, 85s+, 75s+, 64s+, 54s, A2o+, K7o+, Q9o+, J9o+, T9o, 98o',
+    },
+    ip: {
+      label: 'BB (call)',
+      range: '22-99, TT:0.5, JJ:0.3, A2s-ATs, AJs:0.5, K2s-KJs, KQs:0.5, Q2s+, J4s+, T6s+, 96s+, 85s+, 74s+, 63s+, 53s+, 43s, '
+        + 'A2o-AJo, AQo:0.4, K5o-KQo, Q8o+, J8o+, T8o+, 97o+, 87o, 76o:0.5',
+    },
+    pot: 6,
+    stack: 97,
+    sizes: [
+      { bet: '33, 75', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
 ];
 
 export function getScenario(id) {
