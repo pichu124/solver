@@ -263,3 +263,57 @@ table.cats td.catbar span { display: block; height: 100%; }
 .chbar.diverge .dev { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; }
 .chbar.diverge .dev.pos { background: #3fb68b; } .chbar.diverge .dev.neg { background: #8b98a5; }
 .chbar.diverge .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--muted); }
+
+/* Training mode */
+main.solo { grid-template-columns: minmax(0, 860px); justify-content: center; }
+.tr-ctl { align-items: flex-end; margin: 10px 0; }
+.tr-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.tr-stats > div { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; display: flex; flex-direction: column; min-width: 92px; }
+.tr-stats b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.tr-stats span { color: var(--muted); font-size: 11px; }
+.tr-stats .grades { flex-direction: row; gap: 6px; align-items: center; }
+.tr-stats .grades i { font-style: normal; font-weight: 700; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.g-good { background: #1d4d3a; color: #7ee2b5; }
+.g-ok { background: #4d431d; color: #f0d27a; }
+.g-bad { background: #4d1f1f; color: #ff9b94; }
+.tr-table { background: radial-gradient(ellipse at center, #1c3a30 0%, #142a23 70%); border: 1px solid #24493b; border-radius: 14px; padding: 16px; min-height: 160px; }
+.tr-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tr-board { display: flex; gap: 6px; }
+.tr-board .card, .tr-hero .card { width: 40px; height: 54px; font-size: 19px; }
+.tr-pot { font-size: 15px; color: var(--muted); }
+.tr-pot b { color: var(--text); font-size: 18px; }
+.tr-seats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.tr-seat { background: rgba(0, 0, 0, .25); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.tr-seat small { color: var(--muted); }
+.tr-seat span { color: var(--muted); font-size: 12px; width: 100%; }
+.tr-seat.hero { border-color: var(--accent2); }
+.tr-seat.turn { box-shadow: 0 0 0 2px var(--accent) inset; }
+.tr-hero { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-bottom: 10px; }
+.tr-log { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 13px; margin-bottom: 12px; min-height: 22px; }
+.tr-log span { background: rgba(0, 0, 0, .3); border-radius: 10px; padding: 2px 8px; }
+.tr-log span.me { background: #1d4d3a; }
+.tr-log i { color: var(--muted); font-style: normal; }
+.tr-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tr-acts > span { color: var(--muted); margin-right: 4px; }
+.tr-acts .act {
+  border: 1px solid var(--line); border-bottom: 4px solid var(--c); background: var(--panel2); color: var(--text);
+  border-radius: 6px; padding: 9px 16px; cursor: pointer; font: inherit; font-weight: 600;
+}
+.tr-acts .act:hover { border-color: var(--c); }
+.tr-fb { background: rgba(0, 0, 0, .3); border-radius: 8px; padding: 10px 12px; border-left: 5px solid var(--line); }
+.tr-fb.g-good { border-left-color: #3fb68b; background: rgba(0, 0, 0, .3); color: var(--text); }
+.tr-fb.g-ok { border-left-color: #e0b23a; background: rgba(0, 0, 0, .3); color: var(--text); }
+.tr-fb.g-bad { border-left-color: #e5534b; background: rgba(0, 0, 0, .3); color: var(--text); }
+.tr-grade { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.tr-grade small { display: block; font-size: 12px; font-weight: normal; color: var(--muted); }
+.tr-tab { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 6px; }
+.tr-tab th { color: var(--muted); font-weight: 500; text-align: left; padding: 3px 6px; }
+.tr-tab td { padding: 4px 6px; border-top: 1px solid var(--line); }
+.tr-tab .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tr-tab tr.mine td { background: rgba(255, 255, 255, .06); font-weight: 600; }
+.tr-tab .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.tr-tab td.fbar { width: 38%; }
+.tr-tab td.fbar span { display: block; height: 10px; border-radius: 0 3px 3px 0; min-width: 1px; }
+.tr-end { background: rgba(0, 0, 0, .3); border-radius: 8px; padding: 10px 12px; }
+.tr-end p { margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tr-end .card { width: 30px; height: 40px; }

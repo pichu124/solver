@@ -13,6 +13,7 @@
     <nav class="tabs" aria-label="Chế độ">
       <button type="button" data-tab="setup" class="on">Tự giải</button>
       <button type="button" data-tab="presolved">Thư viện flop giải sẵn</button>
+      <button type="button" data-tab="trainer">Luyện tập</button>
     </nav>
   </header>
 
@@ -139,6 +140,29 @@
       <div class="ps-table-wrap">
         <table id="psTable" class="ps-table"></table>
       </div>
+    </section>
+
+    <section id="trainer" class="panel" hidden>
+      <h2>Luyện tập với chiến lược GTO</h2>
+      <p class="hint">Chia ngẫu nhiên một flop trong thư viện và một tay bài theo range của bạn. Đối thủ chơi đúng chiến lược solver;
+        mỗi quyết định của bạn được chấm theo EV mất đi so với hành động tốt nhất cho chính tay đó. Phím tắt: 1–9 chọn hành động, Enter để tiếp.</p>
+      <div class="row tr-ctl">
+        <label>Tình huống <select id="trScenario"></select></label>
+        <label>Bạn ngồi
+          <select id="trSeat"><option value="random">Ngẫu nhiên</option><option value="0">OOP (đi trước)</option><option value="1">IP (đi sau)</option></select>
+        </label>
+        <label>Kết cấu flop
+          <select id="trTex">
+            <option value="all">Tất cả</option><option value="rainbow">3 chất, không đôi</option><option value="twotone">2 chất, không đôi</option>
+            <option value="monotone">1 chất</option><option value="paired">Có đôi</option>
+          </select>
+        </label>
+        <button type="button" class="btn primary" id="trNew">Ván mới</button>
+        <button type="button" class="btn small" id="trReset">Xoá thống kê</button>
+      </div>
+      <div id="trStats" class="tr-stats"></div>
+      <div id="trStatus" class="status"></div>
+      <div id="trTable" class="tr-table"></div>
     </section>
 
     <section id="results" class="panel">
