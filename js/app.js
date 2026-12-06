@@ -10,6 +10,7 @@ import { texture } from './flops.js';
 import { decodeFlopHeader, decodeFlopNode } from './libformat.js';
 import { scenarioUi } from './scenarios.js';
 import { classifyHand, rangeBreakdown, MADE, DRAWS } from './handclass.js';
+import { initTrainer } from './trainer.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1151,11 +1152,44 @@ function setPsStatus(msg, isError = false) {
   el.classList.toggle('error', isError);
 }
 
+let trainer = null;
 function switchTab(tab) {
   $$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
   $('#setup').hidden = tab !== 'setup';
   $('#presolved').hidden = tab !== 'presolved';
-  if (tab === 'presolved' && !lib.manifest) loadManifest();
+  $('#trainer').hidden = tab !== 'trainer';
+  $('#results').hidden = tab === 'trainer';
+  $('main').classList.toggle('solo', tab === 'trainer');
+  if (tab === 'presolved' && !lib.manifest) return loadManifest();
+  if (tab === 'trainer') trainer.show();
+  return Promise.resolve();
+}
+
+/** From the trainer: open a library flop at the given line (scenario index, flop code, path). */
+async function openInLibrary(scIdx, code, path) {
+  await switchTab('presolved');
+  if (!lib.manifest) return;
+  if (lib.manifest.scenarios[scIdx] !== lib.entry) {
+    $('#psScenario').value = String(scIdx);
+    await loadScenario(scIdx);
+  }
+  await openLibFlop(code);
+  const H = state.libFile.header;
+  const crumbs = [];
+  let k = 0;
+  for (const a of path) {
+    const nd = H.nodes[k];
+    crumbs.push({ t: 'a', p: nd.player, text: actionLabel(nd.actions[a]) });
+    const kid = nd.kids[a];
+    if (kid.k !== 'n') break;
+    k = kid.i;
+  }
+  state.path = path.slice(0, crumbs.length);
+  state.crumbs = crumbs;
+  state.selected = -1;
+  state.catFilter = null;
+  query();
+  $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function fetchJSON(url) {
@@ -1646,8 +1680,16 @@ function libToSolver() {
   setStatus('Đã điền spot từ thư viện vào form. Lưu ý: giải cả cây từ flop sẽ mất nhiều phút.');
 }
 
+let manifestP = null;
 function initPresolved() {
   initPsChart();
+  trainer = initTrainer({
+    getManifest: () => {
+      if (!manifestP) { manifestP = fetchJSON('library/index.json'); manifestP.catch(() => { manifestP = null; }); }
+      return manifestP;
+    },
+    fetchJSON, fetchLibBytes, buildHandsFor, actionColors, openInLibrary,
+  });
   $$('.tabs button').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   $('#psScenario').addEventListener('change', (e) => loadScenario(+e.target.value).catch((err) => setPsStatus(err.message, true)));
   for (const id of ['#psSuit', '#psPair', '#psHigh']) $(id).addEventListener('change', () => lib.index && renderPsTable());
