@@ -16,9 +16,17 @@ trong một Web Worker ngay trên máy bạn.
 - **Lưu lời giải**: tự lưu vào thư viện trong trình duyệt sau khi giải xong; bấm Giải đúng spot
   đã lưu sẽ mở ngay thay vì giải lại. Tải về / mở lời giải dưới dạng file `.zip` để chia sẻ.
 - **Thư viện flop giải sẵn**: tab riêng, xem ngay chiến lược flop của tình huống phổ biến mà không
-  phải giải; bảng tổng hợp tần suất theo flop, lọc theo kết cấu board.
-- Duyệt cây lời giải: chiến lược theo từng ô/combo, tần suất từng hành động, **EV** và **equity**
-  từng combo, EV từng hành động, chọn lá turn/river.
+  phải giải (giải bằng TexasSolver tới 0,5% pot); bảng tổng hợp tần suất theo flop, lọc theo kết cấu
+  board, **báo cáo theo kết cấu bàn** (lá cao nhất, số chất, đôi, liên kết).
+- **Giải nhanh turn/river từ thư viện**: hết lượt flop, chọn lá turn (tô màu theo equity của từng lá)
+  là turn + river được giải ngay trong trình duyệt từ range hai bên tại điểm đó (~1–2 giây).
+- Duyệt cây lời giải: thanh đường đi theo từng đường, chiến lược theo từng ô/combo (chiều cao ô theo
+  trọng số), tần suất từng hành động, **EV** và **equity** từng combo, EV từng hành động; bảng chọn
+  52 lá tô màu theo equity/EV/tần suất cược.
+- **Phân tích theo nhóm tay bài** (set, top pair, draw thùng…) kèm chiến lược từng nhóm, bấm để lọc
+  lưới; **ma trận chất 4×4** cho từng ô.
+- **Chế độ luyện tập**: chơi flop với đối thủ theo đúng chiến lược GTO, mỗi quyết định được chấm theo
+  EV mất đi so với hành động tốt nhất cho tay đó; thống kê độ chính xác lưu lại trong trình duyệt.
 
 ## Chạy thử
 
@@ -70,11 +78,27 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
   thứ tự ưu tiên: các nhóm kết cấu (số chất, có đôi, lá cao, liên kết) xen kẽ theo tỷ lệ xuất hiện, nên
   N flop đầu tiên luôn là một tập con cân đối. Số liệu trung bình được tính theo trọng số của nhóm.
 - Mỗi flop lưu **mọi quyết định trên flop** (chiến lược, EV, equity từng combo, EV từng hành động),
-  khoảng 20 KB/flop. Turn/river không lưu; có nút đưa spot sang tab Tự giải.
-- Tình huống hiện có: **Pot 3-bet, BB 3-bet vs BTN call, 100bb** (`js/scenarios.js`), tạo với mục tiêu
-  exploitability 1,5% pot.
+  khoảng 20 KB/flop. Turn/river không lưu: chọn lá turn để giải tiếp ngay trong trình duyệt từ range
+  của thư viện (chiến lược flop vẫn là của thư viện).
+- Tình huống (`js/scenarios.js`): **Pot 3-bet BB vs BTN**, **pot đơn (SRP) BTN mở, BB call** và
+  **pot 4-bet BTN vs BB**, 100bb. Tất cả giải bằng TexasSolver tới exploitability 0,5% pot.
 
-### Tạo hoặc mở rộng thư viện
+### Giải thư viện bằng TexasSolver (khuyên dùng)
+
+```bash
+bash tools/texassolver/setup.sh   # tải TexasSolver, vá thêm lệnh xuất dữ liệu, build
+node scripts/build-library-ts.mjs --scenario srp-btn-bb-100 --procs 2 --threads 2 --accuracy 0.5
+node scripts/merge-library.mjs --scenario srp-btn-bb-100
+```
+
+- `tools/texassolver/flopdump.patch` thêm vào TexasSolver (AGPL) lệnh `dump_flop` (xuất chiến lược,
+  EV, equity mọi nút flop) và `set_raise_limit`; `js/tsimport.js` đổi dữ liệu đó sang định dạng thư
+  viện và kiểm tra cây cược (từng hành động, từng mức cược) khớp với cây của ứng dụng.
+- Cùng các tuỳ chọn `--count`, `--from`, `--shard`, `--time-limit`, `--no-index` như bên dưới;
+  `--procs` × `--threads` = số tiến trình × số luồng mỗi tiến trình.
+- Tham khảo (4 nhân): pot 3-bet / 4-bet ~1 phút/flop; pot đơn ~8 phút/flop, ~3 GB RAM mỗi tiến trình.
+
+### Tạo hoặc mở rộng thư viện bằng solver JS
 
 ```bash
 node scripts/build-library.mjs --scenario 3bet-bb-btn-100 --count 300 --workers 8
@@ -98,7 +122,8 @@ node scripts/merge-library.mjs
   `merge-library.mjs` gom tất cả vào `index.json`.
 
 Host tĩnh không phục vụ file nhị phân: `node scripts/web-export.mjs` chép ứng dụng và thư viện vào
-`dist/`, đổi mỗi `.bin` thành `.b64.txt` (base64) — ứng dụng đọc được cả hai dạng.
+`dist/`, gom các flop thành file văn bản `flops/pack-NNN.txt` (mỗi dòng `CODE base64`, 14 flop cùng
+kết cấu một file, `--pack-size` để đổi) — ứng dụng đọc được cả `.bin`, `.b64.txt` và pack.
 - Thời gian tham khảo: ~2 phút/flop/luồng trên CPU 2,3 GHz. Toàn bộ 1.755 flop với 8 luồng mất khoảng
   7–8 giờ.
 - Thêm tình huống mới: khai báo trong `js/scenarios.js` rồi chạy script với `--scenario` tương ứng.
@@ -125,7 +150,12 @@ Host tĩnh không phục vụ file nhị phân: `node scripts/web-export.mjs` ch
 | `js/flops.js` | 1.755 flop đại diện, kết cấu, thứ tự ưu tiên |
 | `js/scenarios.js` | Tình huống của thư viện giải sẵn |
 | `js/libformat.js`, `js/libbuild.js` | Định dạng file thư viện, trích xuất từ solver |
-| `scripts/build-library.mjs` | Script tạo thư viện (đa luồng, chạy tiếp được) |
+| `js/tsimport.js`, `tools/texassolver/` | Cấu hình, vá và nhập kết quả TexasSolver |
+| `js/handclass.js` | Phân loại tay bài theo board (set, top pair, draw…) |
+| `js/equity.js`, `js/eqworker.js` | Equity range vs range theo từng lá tiếp theo |
+| `js/trainer.js` | Chế độ luyện tập |
+| `scripts/build-library.mjs`, `scripts/build-library-ts.mjs` | Tạo thư viện bằng solver JS / TexasSolver |
+| `scripts/merge-library.mjs`, `scripts/web-export.mjs` | Gộp các phần thư viện, xuất bản web tĩnh |
 | `library/` | Dữ liệu thư viện giải sẵn |
 | `js/app.js`, `index.html`, `css/style.css` | Giao diện |
 | `test/` | Test bộ đánh giá bài, range, hội tụ về cân bằng lý thuyết, lưu/mở lời giải, thư viện |
@@ -134,7 +164,8 @@ Host tĩnh không phục vụ file nhị phân: `node scripts/web-export.mjs` ch
 
 - Đối xứng chất (suit isomorphism) để giảm cây ở board đồng chất / hai chất.
 - Nén bộ nhớ (16-bit) và WebAssembly SIMD / đa luồng để giải flop nhanh hơn.
-- Thêm tình huống cho thư viện giải sẵn; giải tiếp turn/river từ range của thư viện (hướng 3).
+- Thêm tình huống cho thư viện giải sẵn (pot đơn từ các vị trí khác, nhiều size cược hơn).
+- Luyện tập tiếp qua turn/river bằng lời giải nhanh trong trình duyệt.
 
 ## Dự án tương tự trên GitHub
 
