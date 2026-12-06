@@ -1,0 +1,86 @@
+{
+ "code": "Ts2s2h",
+ "cards": [
+  35,
+  3,
+  2
+ ],
+ "weight": 12,
+ "rank": 984,
+ "group": "twotone|paired|JT|d",
+ "file": "flops/Ts2s2h.bin",
+ "bytes": 14327,
+ "iter": 71,
+ "expl": 0.331,
+ "secs": 25,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.13,
+    "add": 12.13
+   },
+   {
+    "kind": "bet",
+    "to": 24.25,
+    "add": 24.25
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.9525,
+   0.0422,
+   0.001,
+   0.0043
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.13,
+    "add": 12.13
+   },
+   {
+    "kind": "bet",
+    "to": 24.25,
+    "add": 24.25
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.5196,
+   0.2736,
+   0.1138,
+   0.093
+  ]
+ },
+ "ev": [
+  16.56,
+  31.955
+ ],
+ "eq": [
+  0.4509,
+  0.5491
+ ],
+ "nodes": 12
+}
