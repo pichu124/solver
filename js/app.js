@@ -1017,7 +1017,8 @@ async function loadScenario(i) {
     `<b>IP</b> ${esc(sc.ip.label)}: <code>${esc(sc.ip.range)}</code><br>` +
     `Size: ${sizes}${sc.addAllIn ? ' · luôn có all-in' : ''} · tối đa ${sc.maxRaises} raise/đường<br>` +
     `<b>${lib.index.flops.length}</b>/${lib.index.totalFlops} flop đã giải (nhóm kết cấu phủ ${((coveredRaw / lib.index.totalWeight) * 100).toFixed(0)}% số flop) · ` +
-    `exploitability mục tiêu ${lib.index.settings ? lib.index.settings.target : '?'}% pot`;
+    `exploitability ${lib.index.settings ? '≤ ' + lib.index.settings.target : '?'}% pot` +
+    (lib.index.settings && lib.index.settings.solver === 'texassolver' ? ' · giải bằng TexasSolver' : '');
   setPsStatus('');
   renderPsTable();
 }
