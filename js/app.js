@@ -1084,7 +1084,7 @@ function renderPsTable() {
   const { key, dir } = lib.sort;
   const sorted = rows.slice().sort((a, b) => (keyFns[key](a) - keyFns[key](b)) * dir);
   const th = (k, label) => `<th data-k="${k}" class="${key === k ? 'sorted' : ''}">${label}${key === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
-  $('#psTable').innerHTML = `<thead><tr>${th('board', 'Flop')}${th('bet', 'OOP')}${th('check', 'Check')}${th('ip', 'IP khi bị check')}${th('eq', 'Eq OOP')}${th('ev', 'EV OOP')}</tr></thead><tbody>` +
+  $('#psTable').innerHTML = `<thead><tr>${th('board', 'Flop')}${th('bet', 'OOP')}${th('check', 'Check')}${th('ip', 'IP vs check')}${th('eq', 'Eq OOP')}${th('ev', 'EV')}</tr></thead><tbody>` +
     sorted.map((f) => `<tr data-code="${esc(f.code)}" class="${f.code === lib.code ? 'cur' : ''}">
       <td><span class="ps-flop">${f.cards.map((c) => cardHTML(c, 'mini')).join('')}</span></td>
       <td>${miniBar(f.root.actions, f.root.freq)}</td>
