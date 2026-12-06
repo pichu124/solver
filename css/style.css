@@ -162,3 +162,17 @@ table.sizes input { width: 100%; }
 .modal-side { display: flex; flex-direction: column; gap: 10px; }
 .fields .wide { grid-column: 1 / -1; }
 #res.loading .crumbs, #res.loading .grid13, #res.loading .summary { opacity: .5; pointer-events: none; }
+
+/* Library */
+.lib-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; margin-top: 14px; }
+.lib-box summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.lib-box .hint { margin: 6px 0; }
+.lib-actions { margin: 8px 0 4px; }
+.lib-list { display: grid; gap: 6px; margin-top: 8px; }
+.lib-item { display: flex; gap: 8px; align-items: center; background: var(--panel2); border-radius: 6px; padding: 8px; }
+.lib-main { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.lib-board { display: flex; gap: 3px; }
+.lib-desc { font-size: 12px; }
+.lib-desc small, .lib-sub { color: var(--muted); font-size: 11px; }
+.lib-btns { display: flex; flex-direction: column; gap: 4px; }
+.lib-btns .confirm { border-color: var(--danger); color: var(--danger); }

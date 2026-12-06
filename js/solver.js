@@ -74,6 +74,7 @@ export class Solver {
     this.stats = stats;
     this.iteration = 0;
     this.allocated = false;
+    this.viewOnly = false;
 
     // Normalizer: total weight of compatible (hand, hand) matchups.
     const comp = this._compat(0, this.hands[1].w);
@@ -89,18 +90,58 @@ export class Solver {
     return (s[0] * this.n[0] + s[1] * this.n[1]) * 8;
   }
 
-  allocate() {
+  allocate(strategyOnly = false) {
+    for (const node of this.actionNodes()) {
+      const size = node.actions.length * this.n[node.player];
+      node.regret = strategyOnly ? null : new Float32Array(size);
+      node.sum = new Float32Array(size);
+    }
+    this.allocated = true;
+    this.viewOnly = strategyOnly;
+  }
+
+  /** Action nodes in a fixed pre-order (used for allocation and save files). */
+  actionNodes() {
+    const out = [];
     const stack = [this.root];
     while (stack.length) {
       const node = stack.pop();
-      if (node.t === ACTION) {
-        const size = node.actions.length * this.n[node.player];
-        node.regret = new Float32Array(size);
-        node.sum = new Float32Array(size);
-      }
-      if (node.children) for (const c of node.children) stack.push(c);
+      if (node.t === ACTION) out.push(node);
+      if (node.children) for (let k = node.children.length - 1; k >= 0; k--) stack.push(node.children[k]);
     }
-    this.allocated = true;
+    return out;
+  }
+
+  /** Total (action, hand) slots: the length of an exported strategy. */
+  slotCount() {
+    const s = this.stats.actionSlots;
+    return s[0] * this.n[0] + s[1] * this.n[1];
+  }
+
+  /** Average strategy of every action node, quantized to bytes: round(p * 255). */
+  exportStrategy() {
+    if (!this.allocated) this.allocate();
+    const out = new Uint8Array(this.slotCount());
+    let o = 0;
+    for (const node of this.actionNodes()) {
+      const avg = Solver.average(node.sum, node.actions.length, this.n[node.player]);
+      for (let i = 0; i < avg.length; i++) out[o++] = Math.round(avg[i] * 255);
+    }
+    return out;
+  }
+
+  /** Load a strategy produced by exportStrategy() for the same config. View-only afterwards. */
+  importStrategy(bytes, iteration = 0) {
+    if (bytes.length !== this.slotCount()) {
+      throw new Error('Dữ liệu lời giải không khớp với cây game (file hỏng hoặc khác phiên bản)');
+    }
+    this.allocate(true);
+    let o = 0;
+    for (const node of this.actionNodes()) {
+      const sum = node.sum;
+      for (let i = 0; i < sum.length; i++) sum[i] = bytes[o++];
+    }
+    this.iteration = iteration;
   }
 
   getContext(board) {
@@ -353,6 +394,7 @@ export class Solver {
 
   iterate() {
     if (!this.allocated) this.allocate();
+    if (this.viewOnly) throw new Error('Lời giải đã tải chỉ để xem; hãy giải lại để tiếp tục');
     const t = this.iteration;
     const ta = Math.pow(t, DCFR_ALPHA);
     this.alphaT = ta / (ta + 1);

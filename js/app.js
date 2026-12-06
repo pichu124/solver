@@ -4,6 +4,8 @@ import {
 } from './cards.js';
 import { parseRange, formatRange, countCombos, PRESETS } from './range.js';
 import { parseSizes, actionLabel, STREET_NAMES } from './tree.js';
+import { cfgKeyString, hashString } from './storage.js';
+import * as library from './library.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -28,6 +30,7 @@ const state = {
   mode: 'strategy',
   selected: -1,
   history: [],
+  pending: new Map(),
 };
 
 // ---------------------------------------------------------------- helpers
@@ -153,7 +156,78 @@ function readConfig() {
 }
 
 // ---------------------------------------------------------------- solving
-function solve() {
+function uiSnapshot() {
+  return {
+    range0: $('#range0').value,
+    range1: $('#range1').value,
+    preset0: $('.range-block[data-player="0"] .preset').value,
+    preset1: $('.range-block[data-player="1"] .preset').value,
+    board: $('#board').value,
+    pot: $('#pot').value,
+    stack: $('#stack').value,
+    sizes: $$('table.sizes input').map((i) => i.value),
+    addAllIn: $('#addAllIn').checked,
+    allInThreshold: $('#allInThreshold').value,
+    maxRaises: $('#maxRaises').value,
+    maxIter: $('#maxIter').value,
+    target: $('#target').value,
+  };
+}
+
+function applySnapshot(ui) {
+  if (!ui) return;
+  const set = (sel, v) => { if (v !== undefined && v !== null) $(sel).value = v; };
+  set('#range0', ui.range0); set('#range1', ui.range1);
+  set('.range-block[data-player="0"] .preset', ui.preset0 || '');
+  set('.range-block[data-player="1"] .preset', ui.preset1 || '');
+  set('#board', ui.board); set('#pot', ui.pot); set('#stack', ui.stack);
+  if (Array.isArray(ui.sizes)) $$('table.sizes input').forEach((inp, i) => { if (ui.sizes[i] !== undefined) inp.value = ui.sizes[i]; });
+  if (ui.addAllIn !== undefined) $('#addAllIn').checked = !!ui.addAllIn;
+  set('#allInThreshold', ui.allInThreshold); set('#maxRaises', ui.maxRaises);
+  set('#maxIter', ui.maxIter); set('#target', ui.target);
+  $$('.range-block').forEach(updateComboCount);
+  updateBoardPreview();
+}
+
+function setBusy(busy) {
+  state.solving = busy;
+  $('#solve').disabled = busy;
+  $('#stop').disabled = !busy;
+  $('#resolve').hidden = true;
+}
+
+function newWorker() {
+  if (state.worker) state.worker.terminate();
+  const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  state.worker = worker;
+  state.pending = new Map();
+  worker.onmessage = onWorkerMessage;
+  worker.onerror = (e) => {
+    setBusy(false);
+    setStatus('Lỗi worker: ' + (e.message || 'không rõ (có thể do hết bộ nhớ)') +
+      '\nLưu ý: cần mở trang qua http(s) (vd. python3 -m http.server), không mở file trực tiếp.', true);
+  };
+  return worker;
+}
+
+function resetResults() {
+  $('#progress-bar').style.width = '0';
+  $('#chart').hidden = true;
+  $('#res').hidden = true;
+  $('#placeholder').hidden = false;
+  state.history = [];
+}
+
+function showResults() {
+  state.path = [];
+  state.crumbs = [];
+  state.selected = -1;
+  $('#placeholder').hidden = true;
+  $('#res').hidden = false;
+  query();
+}
+
+async function solve(force = false) {
   let cfg;
   try {
     cfg = readConfig();
@@ -161,81 +235,327 @@ function solve() {
     setStatus(e.message, true);
     return;
   }
-  if (state.worker) state.worker.terminate();
-  const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
-  state.worker = worker;
-  state.solving = true;
-  state.history = [];
-  state.cfg = { pot: cfg.startingPot, stack: cfg.effectiveStack, board: cfg.board };
-  $('#solve').disabled = true;
-  $('#stop').disabled = false;
-  $('#progress-bar').style.width = '0';
-  $('#chart').hidden = true;
-  $('#res').hidden = true;
-  $('#placeholder').hidden = false;
-  setStatus('Đang dựng cây game…');
-  const maxIterations = Math.max(1, parseInt($('#maxIter').value, 10) || 1000);
-  const targetPct = Math.max(0, parseFloat($('#target').value) || 0);
-
-  worker.onmessage = (e) => {
-    const m = e.data;
-    if (m.type === 'built') {
-      state.hands = m.hands;
-      state.handIndex = m.hands.map((h) => {
-        const idx = new Int32Array(NUM_COMBOS).fill(-1);
-        h.combo.forEach((c, k) => { idx[c] = k; });
-        return idx;
-      });
-      const s = m.stats;
-      state.builtInfo = `Cây: ${s.action.toLocaleString()} nút hành động, ${s.chance.toLocaleString()} nút chia bài · ` +
-        `${m.hands[0].combo.length} vs ${m.hands[1].combo.length} combo · RAM ≈ ${(m.bytes / 1e6).toFixed(0)} MB`;
-      setStatus(state.builtInfo + '\nĐang giải…');
-      worker.postMessage({ type: 'run', maxIterations, targetPct, checkEvery: 10 });
-    } else if (m.type === 'progress') {
-      $('#progress-bar').style.width = `${Math.min(100, (m.iteration / m.maxIterations) * 100)}%`;
-      if (m.exploitability) {
-        const last = state.history[state.history.length - 1];
-        if (!last || last[0] !== m.iteration) state.history.push([m.iteration, m.exploitability.pct]);
-        drawChart();
+  const key = hashString(cfgKeyString(cfg));
+  if (!force) {
+    try {
+      const meta = await library.getMeta(key);
+      if (meta) {
+        await openFromLibrary(key, { cacheHit: true, applyUi: false });
+        return;
       }
-      const ex = m.exploitability ? `exploitability ${m.exploitability.pct.toFixed(3)}% pot` : '';
-      setStatus(`${state.builtInfo}\nVòng ${m.iteration} · ${(m.elapsed / 1000).toFixed(1)}s · ${ex}`);
-    } else if (m.type === 'done') {
-      state.solving = false;
-      $('#solve').disabled = false;
-      $('#stop').disabled = true;
-      $('#progress-bar').style.width = '100%';
-      const ex = m.exploitability;
-      setStatus(`${state.builtInfo}\nXong: ${m.iteration} vòng trong ${(m.elapsed / 1000).toFixed(1)}s · ` +
-        `exploitability ${ex.pct.toFixed(3)}% pot (${ex.chips.toFixed(3)} chip)\n` +
-        `EV OOP ${m.ev[0].toFixed(2)} · EV IP ${m.ev[1].toFixed(2)} (pot ${state.cfg.pot})`);
-      state.path = [];
-      state.crumbs = [];
-      state.selected = -1;
-      $('#placeholder').hidden = true;
-      $('#res').hidden = false;
-      query();
-    } else if (m.type === 'node') {
-      if (m.id !== state.queryId) return;
-      $('#res').classList.remove('loading');
-      state.node = m.node;
-      renderNode();
-    } else if (m.type === 'error') {
-      if (m.stage === 'query') { $('#res').classList.remove('loading'); setStatus(m.message, true); return; }
-      state.solving = false;
-      $('#solve').disabled = false;
-      $('#stop').disabled = true;
-      setStatus(m.message, true);
+    } catch { /* library unavailable: just solve */ }
+  }
+  const worker = newWorker();
+  setBusy(true);
+  resetResults();
+  state.cfg = { pot: cfg.startingPot, stack: cfg.effectiveStack, board: cfg.board };
+  state.source = 'solve';
+  state.runParams = {
+    maxIterations: Math.max(1, parseInt($('#maxIter').value, 10) || 1000),
+    targetPct: Math.max(0, parseFloat($('#target').value) || 0),
+    checkEvery: 10,
+  };
+  setStatus('Đang dựng cây game…');
+  worker.postMessage({ type: 'build', cfg, meta: { key, ui: uiSnapshot() } });
+}
+
+function onBuilt(m) {
+  state.hands = m.hands;
+  state.handIndex = m.hands.map((h) => {
+    const idx = new Int32Array(NUM_COMBOS).fill(-1);
+    h.combo.forEach((c, k) => { idx[c] = k; });
+    return idx;
+  });
+  const s = m.stats;
+  state.builtInfo = `Cây: ${s.action.toLocaleString()} nút hành động, ${s.chance.toLocaleString()} nút chia bài · ` +
+    `${m.hands[0].combo.length} vs ${m.hands[1].combo.length} combo · RAM ≈ ${(m.bytes / (m.loaded ? 2e6 : 1e6)).toFixed(0)} MB`;
+}
+
+function resultText(r) {
+  const ex = r.exploitability;
+  let t = `${r.iteration} vòng`;
+  if (Number.isFinite(r.elapsed)) t += ` trong ${(r.elapsed / 1000).toFixed(1)}s`;
+  if (ex) t += ` · exploitability ${ex.pct.toFixed(3)}% pot (${ex.chips.toFixed(3)} chip)`;
+  if (r.stopped) t += ' · đã dừng giữa chừng';
+  if (r.ev) t += `\nEV OOP ${r.ev[0].toFixed(2)} · EV IP ${r.ev[1].toFixed(2)} (pot ${state.cfg.pot})`;
+  return t;
+}
+
+function onWorkerMessage(e) {
+  const m = e.data;
+  if (m.type === 'built') {
+    onBuilt(m);
+    if (!m.loaded) {
+      setStatus(state.builtInfo + '\nĐang giải…');
+      state.worker.postMessage({ type: 'run', ...state.runParams });
     }
+  } else if (m.type === 'progress') {
+    $('#progress-bar').style.width = `${Math.min(100, (m.iteration / m.maxIterations) * 100)}%`;
+    if (m.exploitability) {
+      const last = state.history[state.history.length - 1];
+      if (!last || last[0] !== m.iteration) state.history.push([m.iteration, m.exploitability.pct]);
+      drawChart();
+    }
+    const ex = m.exploitability ? `exploitability ${m.exploitability.pct.toFixed(3)}% pot` : '';
+    setStatus(`${state.builtInfo}\nVòng ${m.iteration} · ${(m.elapsed / 1000).toFixed(1)}s · ${ex}`);
+  } else if (m.type === 'done') {
+    setBusy(false);
+    $('#progress-bar').style.width = '100%';
+    setStatus(`${state.builtInfo}\nXong: ${resultText(m)}`);
+    showResults();
+    if (!m.stopped && $('#autosave').checked) {
+      saveCurrentToLibrary(true).catch((err) => setLibStatus(err.message, true));
+    }
+  } else if (m.type === 'loaded') {
+    const h = m.header;
+    const cfgJ = h.cfg;
+    state.cfg = { pot: cfgJ.startingPot, stack: cfgJ.effectiveStack, board: cfgJ.board };
+    setBusy(false);
+    $('#progress-bar').style.width = '100%';
+    const pend = state.pending.get(m.id);
+    if (pend) { state.pending.delete(m.id); pend.resolve(h); }
+    const head = state.loadNote || 'Đã mở lời giải';
+    setStatus(`${head} (${(m.ms / 1000).toFixed(1)}s)\n${state.builtInfo}\nĐã giải: ${resultText(h)}`);
+    $('#resolve').hidden = false;
+    showResults();
+  } else if (m.type === 'exported') {
+    const pend = state.pending.get(m.id);
+    if (pend) { state.pending.delete(m.id); pend.resolve({ header: m.header, bytes: m.bytes }); }
+  } else if (m.type === 'node') {
+    if (m.id !== state.queryId) return;
+    $('#res').classList.remove('loading');
+    state.node = m.node;
+    renderNode();
+  } else if (m.type === 'error') {
+    const pend = m.id !== undefined && state.pending.get(m.id);
+    if (pend && (m.stage === 'export' || m.stage === 'load')) {
+      state.pending.delete(m.id);
+      pend.reject(new Error(m.message));
+      if (m.stage === 'load') { setBusy(false); setStatus(m.message, true); }
+      return;
+    }
+    if (m.stage === 'query') { $('#res').classList.remove('loading'); setStatus(m.message, true); return; }
+    setBusy(false);
+    setStatus(m.message, true);
+  }
+}
+
+let requestSeq = 0;
+function workerRequest(msg, transfer = []) {
+  const id = ++requestSeq;
+  return new Promise((resolve, reject) => {
+    state.pending.set(id, { resolve, reject });
+    state.worker.postMessage({ ...msg, id }, transfer);
+  });
+}
+
+// ---------------------------------------------------------------- library & files
+const downloadsCap = (window.claude && typeof window.claude.use === 'function')
+  ? window.claude.use('downloads').catch(() => null)
+  : Promise.resolve(null);
+
+function setLibStatus(msg, isError = false) {
+  const el = $('#libStatus');
+  el.textContent = msg;
+  el.classList.toggle('error', isError);
+}
+
+function boardText(board) {
+  return board.map((c) => RANKS[c >> 2] + SUITS[c & 3]).join('');
+}
+
+function rangeLabel(ui, p) {
+  const preset = ui && ui[`preset${p}`];
+  return preset || `Range tuỳ chỉnh`;
+}
+
+function metaFromHeader(h, size) {
+  const n = (list) => list.reduce((s, x) => s + x[1], 0);
+  return {
+    id: h.key,
+    createdAt: h.createdAt || Date.now(),
+    board: h.cfg.board,
+    pot: h.cfg.startingPot,
+    stack: h.cfg.effectiveStack,
+    labels: [rangeLabel(h.ui, 0), rangeLabel(h.ui, 1)],
+    combos: [n(h.cfg.ranges[0]), n(h.cfg.ranges[1])],
+    iteration: h.iteration,
+    explPct: h.exploitability ? h.exploitability.pct : null,
+    stopped: !!h.stopped,
+    size,
   };
-  worker.onerror = (e) => {
-    state.solving = false;
-    $('#solve').disabled = false;
-    $('#stop').disabled = true;
-    setStatus('Lỗi worker: ' + (e.message || 'không rõ (có thể do hết bộ nhớ)') +
-      '\nLưu ý: cần mở trang qua http(s) (vd. python3 -m http.server), không mở file trực tiếp.', true);
+}
+
+async function exportCurrent() {
+  if (!state.worker || !state.hands) throw new Error('Chưa có lời giải. Hãy bấm Giải trước.');
+  if (state.solving) throw new Error('Đang giải, hãy đợi xong hoặc bấm Dừng.');
+  return workerRequest({ type: 'export' });
+}
+
+async function saveCurrentToLibrary(auto = false) {
+  setLibStatus(auto ? 'Đang tự lưu vào thư viện…' : 'Đang lưu…');
+  const { header, bytes } = await exportCurrent();
+  if (!header.key) throw new Error('Không xác định được spot để lưu');
+  await library.put(metaFromHeader(header, bytes.length), bytes);
+  setLibStatus(`Đã lưu vào thư viện (${(bytes.length / 1e6).toFixed(2)} MB). Lần sau giải đúng spot này sẽ mở ngay.`);
+  await refreshLibrary();
+}
+
+function fileName(board) {
+  const d = new Date();
+  const p2 = (x) => String(x).padStart(2, '0');
+  return `gto-${boardText(board)}-${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.zip`;
+}
+
+async function saveFile(name, bytes) {
+  const dl = await downloadsCap;
+  if (dl) {
+    try {
+      await dl.save({ filename: name, data: new Blob([bytes]) });
+      return true;
+    } catch (err) {
+      if (err && err.code === 'declined') return false;
+      throw new Error('Không tải được file ở chế độ xem này' + (err && err.message ? `: ${err.message}` : ''));
+    }
+  }
+  if (window.claude) throw new Error('Chế độ xem này không cho tải file. Hãy dùng thư viện trong trình duyệt.');
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  return true;
+}
+
+async function loadBytes(bytes, note) {
+  const worker = newWorker();
+  setBusy(true);
+  $('#stop').disabled = true;
+  resetResults();
+  state.source = 'load';
+  state.loadNote = note;
+  setStatus('Đang mở lời giải…');
+  const copy = bytes.slice();
+  const header = await workerRequest({ type: 'load', bytes: copy.buffer }, [copy.buffer]);
+  return { worker, header };
+}
+
+async function openFromLibrary(id, { cacheHit = false, applyUi = true } = {}) {
+  const bytes = await library.getBytes(id);
+  if (!bytes) throw new Error('Không tìm thấy dữ liệu lời giải trong thư viện');
+  const note = cacheHit
+    ? '⚡ Spot này đã được giải trước, mở lại từ thư viện thay vì giải lại'
+    : 'Đã mở lời giải từ thư viện';
+  const { header } = await loadBytes(bytes, note);
+  if (applyUi) applySnapshot(header.ui);
+}
+
+async function openFile(file) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const { header } = await loadBytes(bytes, `Đã mở file ${file.name}`);
+  applySnapshot(header.ui);
+  if (header.key) {
+    try {
+      await library.put(metaFromHeader(header, bytes.length), bytes);
+      await refreshLibrary();
+    } catch { /* library unavailable */ }
+  }
+}
+
+async function refreshLibrary() {
+  const el = $('#libList');
+  let items;
+  try {
+    items = await library.list();
+  } catch (err) {
+    el.innerHTML = `<p class="hint">Trình duyệt này không cho lưu dữ liệu (${esc(err.message)}). Vẫn có thể tải/mở file.</p>`;
+    return;
+  }
+  if (!items.length) {
+    el.innerHTML = '<p class="hint">Chưa có lời giải nào. Lời giải sẽ được tự lưu vào đây sau khi giải xong.</p>';
+    return;
+  }
+  const total = items.reduce((s, x) => s + (x.size || 0), 0);
+  el.innerHTML = items.map((it) => {
+    const date = new Date(it.createdAt);
+    const when = `${date.toLocaleDateString('vi-VN')} ${date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+    const ex = Number.isFinite(it.explPct) ? `${it.explPct.toFixed(2)}%` : '–';
+    return `<div class="lib-item" data-id="${esc(it.id)}">
+      <div class="lib-main">
+        <div class="lib-board">${it.board.map((c) => cardHTML(c, 'mini')).join('')}</div>
+        <div class="lib-desc">${esc(it.labels[0])} <small>(${Math.round(it.combos[0])})</small> vs ${esc(it.labels[1])} <small>(${Math.round(it.combos[1])})</small> · pot ${fmt(it.pot, 1)} · stack ${fmt(it.stack, 1)}</div>
+        <div class="lib-sub">${it.iteration} vòng · expl ${ex}${it.stopped ? ' · dừng giữa chừng' : ''} · ${(it.size / 1e6).toFixed(2)} MB · ${when}</div>
+      </div>
+      <div class="lib-btns">
+        <button type="button" class="btn small" data-act="open">Mở</button>
+        <button type="button" class="btn small" data-act="dl">Tải</button>
+        <button type="button" class="btn small" data-act="del">Xoá</button>
+      </div>
+    </div>`;
+  }).join('') + `<p class="hint">${items.length} lời giải · ${(total / 1e6).toFixed(1)} MB trong trình duyệt này</p>`;
+}
+
+function initLibrary() {
+  try {
+    const v = localStorage.getItem('gto-autosave');
+    if (v !== null) $('#autosave').checked = v === '1';
+  } catch { /* storage unavailable */ }
+  $('#autosave').addEventListener('change', () => {
+    try { localStorage.setItem('gto-autosave', $('#autosave').checked ? '1' : '0'); } catch { /* ignore */ }
+  });
+  const guard = (fn) => async (...args) => {
+    try { await fn(...args); } catch (err) { setLibStatus(err.message, true); }
   };
-  worker.postMessage({ type: 'build', cfg });
+  $('#saveLib').addEventListener('click', guard(() => saveCurrentToLibrary(false)));
+  $('#downloadCur').addEventListener('click', guard(async () => {
+    setLibStatus('Đang đóng gói lời giải…');
+    const { header, bytes } = await exportCurrent();
+    const ok = await saveFile(fileName(header.cfg.board), bytes);
+    setLibStatus(ok ? `Đã tải file (${(bytes.length / 1e6).toFixed(2)} MB).` : 'Đã huỷ tải file.');
+  }));
+  $('#openFileBtn').addEventListener('click', () => $('#openFile').click());
+  $('#openFile').addEventListener('change', guard(async () => {
+    const f = $('#openFile').files[0];
+    $('#openFile').value = '';
+    if (!f) return;
+    setLibStatus('');
+    try {
+      await openFile(f);
+    } catch (err) {
+      setBusy(false);
+      throw err;
+    }
+  }));
+  $('#libList').addEventListener('click', guard(async (e) => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const item = b.closest('.lib-item');
+    const id = item.dataset.id;
+    if (b.dataset.act === 'open') {
+      setLibStatus('');
+      await openFromLibrary(id);
+    } else if (b.dataset.act === 'dl') {
+      const bytes = await library.getBytes(id);
+      const meta = await library.getMeta(id);
+      if (!bytes) throw new Error('Không tìm thấy dữ liệu');
+      const ok = await saveFile(fileName(meta.board), bytes);
+      setLibStatus(ok ? 'Đã tải file.' : 'Đã huỷ tải file.');
+    } else if (b.dataset.act === 'del') {
+      if (!b.classList.contains('confirm')) {
+        b.classList.add('confirm');
+        b.textContent = 'Chắc chưa?';
+        setTimeout(() => { b.classList.remove('confirm'); b.textContent = 'Xoá'; }, 3000);
+        return;
+      }
+      await library.remove(id);
+      setLibStatus('Đã xoá.');
+      await refreshLibrary();
+    }
+  }));
+  refreshLibrary();
 }
 
 function drawChart() {
@@ -635,10 +955,12 @@ function initEditor() {
 initRangeBlocks();
 initResults();
 initEditor();
+initLibrary();
 updateBoardPreview();
 $('#board').addEventListener('input', updateBoardPreview);
 $$('[data-random]').forEach((b) => b.addEventListener('click', () => randomBoard(+b.dataset.random)));
-$('#solve').addEventListener('click', solve);
+$('#solve').addEventListener('click', () => solve(false));
+$('#resolve').addEventListener('click', () => solve(true));
 $('#stop').addEventListener('click', () => {
   if (state.worker && state.solving) { state.worker.postMessage({ type: 'stop' }); setStatus('Đang dừng…'); }
 });
