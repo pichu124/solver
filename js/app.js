@@ -1,0 +1,644 @@
+// UI for the in-browser GTO solver.
+import {
+  RANKS, SUITS, NUM_COMBOS, COMBO_CARDS, CLASS_COMBOS, className, parseBoard, comboToString,
+} from './cards.js';
+import { parseRange, formatRange, countCombos, PRESETS } from './range.js';
+import { parseSizes, actionLabel, STREET_NAMES } from './tree.js';
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const PLAYER = ['OOP', 'IP'];
+const SUIT_SYM = { s: '♠', h: '♥', d: '♦', c: '♣' };
+const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : '–');
+const pct = (x, d = 1) => (Number.isFinite(x) ? (x * 100).toFixed(d) + '%' : '–');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------------------------------------------------------------- state
+const state = {
+  worker: null,
+  solving: false,
+  hands: null, // [{combo:[], w:[]}, ...]
+  handIndex: null, // [Int32Array(1326)] combo -> hand index per player
+  cfg: null, // {pot, stack, board}
+  path: [],
+  crumbs: [],
+  node: null,
+  queryId: 0,
+  view: 'actor',
+  mode: 'strategy',
+  selected: -1,
+  history: [],
+};
+
+// ---------------------------------------------------------------- helpers
+function cardHTML(c, cls = '') {
+  const r = RANKS[c >> 2], s = SUITS[c & 3];
+  return `<span class="card ${s} ${cls}">${r}${SUIT_SYM[s]}</span>`;
+}
+
+function comboHTML(idx) {
+  const str = comboToString(idx);
+  return [0, 2].map((k) => {
+    const s = str[k + 1];
+    return `<span class="suit-${s}">${str[k]}${SUIT_SYM[s]}</span>`;
+  }).join('');
+}
+
+function actionColors(actions) {
+  const aggro = actions
+    .map((a, i) => ({ a, i }))
+    .filter(({ a }) => a.kind === 'bet' || a.kind === 'raise')
+    .sort((x, y) => x.a.to - y.a.to);
+  const palette = ['#f2a65a', '#e8793b', '#d9503c', '#bf3a3e', '#a02c40', '#86233f'];
+  const colors = actions.map((a) => {
+    if (a.kind === 'fold') return '#4a8fd6';
+    if (a.kind === 'check' || a.kind === 'call') return '#3fb68b';
+    if (a.kind === 'allin') return '#6a1b3c';
+    return '#d9503c';
+  });
+  aggro.forEach(({ i }, k) => {
+    colors[i] = palette[Math.min(palette.length - 1, Math.round((k * (palette.length - 1)) / Math.max(1, aggro.length - 1)))];
+  });
+  return colors;
+}
+
+function heat(x) {
+  // x in [0,1] -> red..yellow..green
+  const v = Math.max(0, Math.min(1, x));
+  return `hsl(${Math.round(v * 120)}, 55%, 42%)`;
+}
+
+function setStatus(msg, isError = false) {
+  const el = $('#status');
+  el.textContent = msg;
+  el.classList.toggle('error', isError);
+}
+
+// ---------------------------------------------------------------- setup panel
+function initRangeBlocks() {
+  const defaults = ['BB call vs BTN', 'BTN open (~45%)'];
+  $$('.range-block').forEach((block) => {
+    const p = +block.dataset.player;
+    const sel = $('.preset', block);
+    const ta = $('textarea', block);
+    sel.innerHTML = '<option value="">— Range mẫu —</option>' +
+      Object.keys(PRESETS).map((k) => `<option>${esc(k)}</option>`).join('');
+    sel.value = defaults[p];
+    ta.value = PRESETS[defaults[p]];
+    sel.addEventListener('change', () => {
+      if (sel.value) { ta.value = PRESETS[sel.value]; updateComboCount(block); }
+    });
+    ta.addEventListener('input', () => { sel.value = ''; updateComboCount(block); });
+    $('.edit', block).addEventListener('click', () => openEditor(p));
+    updateComboCount(block);
+  });
+}
+
+function updateComboCount(block) {
+  const el = $('.combos', block);
+  try {
+    const n = countCombos(parseRange($('textarea', block).value));
+    el.textContent = `${fmt(n, n % 1 ? 1 : 0)} combo (${((n / NUM_COMBOS) * 100).toFixed(1)}%)`;
+    el.style.color = '';
+  } catch (e) {
+    el.textContent = e.message;
+    el.style.color = 'var(--danger)';
+  }
+}
+
+function updateBoardPreview() {
+  const el = $('#board-preview');
+  try {
+    const b = parseBoard($('#board').value);
+    el.innerHTML = b.map((c) => cardHTML(c)).join('');
+  } catch (e) {
+    el.innerHTML = `<span class="hint" style="color:var(--danger)">${esc(e.message)}</span>`;
+  }
+}
+
+function randomBoard(n) {
+  const deck = Array.from({ length: 52 }, (_, i) => i);
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  $('#board').value = deck.slice(0, n).map((c) => RANKS[c >> 2] + SUITS[c & 3]).join(' ');
+  updateBoardPreview();
+}
+
+function readConfig() {
+  const board = parseBoard($('#board').value);
+  if (board.length < 3 || board.length > 5) throw new Error('Board phải có 3, 4 hoặc 5 lá.');
+  const ranges = [parseRange($('#range0').value), parseRange($('#range1').value)];
+  if (countCombos(ranges[0]) === 0 || countCombos(ranges[1]) === 0) throw new Error('Range không được để trống.');
+  const pot = parseFloat($('#pot').value);
+  const stack = parseFloat($('#stack').value);
+  if (!(pot > 0)) throw new Error('Pot phải > 0.');
+  if (!(stack > 0)) throw new Error('Stack phải > 0.');
+  const sizes = [[], []];
+  $$('table.sizes tbody tr').forEach((tr) => {
+    const street = +tr.dataset.street;
+    const inputs = $$('input', tr).map((i) => i.value);
+    sizes[0][street] = { bet: parseSizes(inputs[0]), raise: parseSizes(inputs[1]) };
+    sizes[1][street] = { bet: parseSizes(inputs[2]), raise: parseSizes(inputs[3]) };
+  });
+  const thr = parseFloat($('#allInThreshold').value);
+  const maxRaises = parseInt($('#maxRaises').value, 10);
+  return {
+    board, ranges, startingPot: pot, effectiveStack: stack, sizes,
+    addAllIn: $('#addAllIn').checked,
+    allInThreshold: Math.max(0.1, Math.min(1, (Number.isFinite(thr) ? thr : 100) / 100)),
+    maxRaises: Number.isFinite(maxRaises) ? Math.max(0, maxRaises) : 2,
+  };
+}
+
+// ---------------------------------------------------------------- solving
+function solve() {
+  let cfg;
+  try {
+    cfg = readConfig();
+  } catch (e) {
+    setStatus(e.message, true);
+    return;
+  }
+  if (state.worker) state.worker.terminate();
+  const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  state.worker = worker;
+  state.solving = true;
+  state.history = [];
+  state.cfg = { pot: cfg.startingPot, stack: cfg.effectiveStack, board: cfg.board };
+  $('#solve').disabled = true;
+  $('#stop').disabled = false;
+  $('#progress-bar').style.width = '0';
+  $('#chart').hidden = true;
+  $('#res').hidden = true;
+  $('#placeholder').hidden = false;
+  setStatus('Đang dựng cây game…');
+  const maxIterations = Math.max(1, parseInt($('#maxIter').value, 10) || 1000);
+  const targetPct = Math.max(0, parseFloat($('#target').value) || 0);
+
+  worker.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === 'built') {
+      state.hands = m.hands;
+      state.handIndex = m.hands.map((h) => {
+        const idx = new Int32Array(NUM_COMBOS).fill(-1);
+        h.combo.forEach((c, k) => { idx[c] = k; });
+        return idx;
+      });
+      const s = m.stats;
+      state.builtInfo = `Cây: ${s.action.toLocaleString()} nút hành động, ${s.chance.toLocaleString()} nút chia bài · ` +
+        `${m.hands[0].combo.length} vs ${m.hands[1].combo.length} combo · RAM ≈ ${(m.bytes / 1e6).toFixed(0)} MB`;
+      setStatus(state.builtInfo + '\nĐang giải…');
+      worker.postMessage({ type: 'run', maxIterations, targetPct, checkEvery: 10 });
+    } else if (m.type === 'progress') {
+      $('#progress-bar').style.width = `${Math.min(100, (m.iteration / m.maxIterations) * 100)}%`;
+      if (m.exploitability) {
+        const last = state.history[state.history.length - 1];
+        if (!last || last[0] !== m.iteration) state.history.push([m.iteration, m.exploitability.pct]);
+        drawChart();
+      }
+      const ex = m.exploitability ? `exploitability ${m.exploitability.pct.toFixed(3)}% pot` : '';
+      setStatus(`${state.builtInfo}\nVòng ${m.iteration} · ${(m.elapsed / 1000).toFixed(1)}s · ${ex}`);
+    } else if (m.type === 'done') {
+      state.solving = false;
+      $('#solve').disabled = false;
+      $('#stop').disabled = true;
+      $('#progress-bar').style.width = '100%';
+      const ex = m.exploitability;
+      setStatus(`${state.builtInfo}\nXong: ${m.iteration} vòng trong ${(m.elapsed / 1000).toFixed(1)}s · ` +
+        `exploitability ${ex.pct.toFixed(3)}% pot (${ex.chips.toFixed(3)} chip)\n` +
+        `EV OOP ${m.ev[0].toFixed(2)} · EV IP ${m.ev[1].toFixed(2)} (pot ${state.cfg.pot})`);
+      state.path = [];
+      state.crumbs = [];
+      state.selected = -1;
+      $('#placeholder').hidden = true;
+      $('#res').hidden = false;
+      query();
+    } else if (m.type === 'node') {
+      if (m.id !== state.queryId) return;
+      $('#res').classList.remove('loading');
+      state.node = m.node;
+      renderNode();
+    } else if (m.type === 'error') {
+      if (m.stage === 'query') { $('#res').classList.remove('loading'); setStatus(m.message, true); return; }
+      state.solving = false;
+      $('#solve').disabled = false;
+      $('#stop').disabled = true;
+      setStatus(m.message, true);
+    }
+  };
+  worker.onerror = (e) => {
+    state.solving = false;
+    $('#solve').disabled = false;
+    $('#stop').disabled = true;
+    setStatus('Lỗi worker: ' + (e.message || 'không rõ (có thể do hết bộ nhớ)') +
+      '\nLưu ý: cần mở trang qua http(s) (vd. python3 -m http.server), không mở file trực tiếp.', true);
+  };
+  worker.postMessage({ type: 'build', cfg });
+}
+
+function drawChart() {
+  const cv = $('#chart');
+  const h = state.history;
+  if (h.length < 2) return;
+  cv.hidden = false;
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth * dpr, H = cv.clientHeight * dpr;
+  if (cv.width !== W) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+  const xs = h.map((p) => p[0]);
+  const ys = h.map((p) => Math.log10(Math.max(1e-3, p[1])));
+  const xMax = Math.max(...xs), yMin = Math.min(...ys, -1), yMax = Math.max(...ys, 1);
+  const pad = 26 * dpr;
+  const X = (x) => pad + ((x - xs[0]) / Math.max(1, xMax - xs[0])) * (W - pad - 8 * dpr);
+  const Y = (y) => 8 * dpr + (1 - (y - yMin) / Math.max(1e-9, yMax - yMin)) * (H - 22 * dpr);
+  ctx.strokeStyle = '#2c3845';
+  ctx.fillStyle = '#8b98a5';
+  ctx.font = `${10 * dpr}px system-ui`;
+  ctx.lineWidth = 1;
+  for (let e = Math.ceil(yMin); e <= Math.floor(yMax); e++) {
+    ctx.beginPath(); ctx.moveTo(pad, Y(e)); ctx.lineTo(W, Y(e)); ctx.stroke();
+    ctx.fillText(`${10 ** e}%`, 2, Y(e) + 3 * dpr);
+  }
+  ctx.fillText(`vòng ${xMax}`, W - 60 * dpr, H - 4 * dpr);
+  ctx.strokeStyle = '#3fb68b';
+  ctx.lineWidth = 2 * dpr;
+  ctx.beginPath();
+  h.forEach((p, i) => { const x = X(p[0]), y = Y(ys[i]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+  ctx.stroke();
+}
+
+function query() {
+  if (!state.worker) return;
+  state.queryId++;
+  // Block further clicks until the node arrives, so labels always match the path.
+  $('#choices').innerHTML = '<span class="hint">Đang tính…</span>';
+  $('#res').classList.add('loading');
+  state.worker.postMessage({ type: 'query', path: state.path, id: state.queryId });
+}
+
+function navigate(step, label) {
+  state.path = state.path.concat([step]);
+  state.crumbs = state.crumbs.concat([label]);
+  state.selected = -1;
+  query();
+}
+
+// ---------------------------------------------------------------- results
+function viewer() {
+  const n = state.node;
+  if (state.view === 'actor') return n.type === 'action' ? n.player : 0;
+  return +state.view;
+}
+
+function renderNode() {
+  const n = state.node;
+  renderCrumbs();
+  renderInfo(n);
+  renderChoices(n);
+  renderSummary(n);
+  renderGrid();
+  renderDetail();
+}
+
+function renderCrumbs() {
+  const el = $('#crumbs');
+  const root = STREET_NAMES[state.cfg.board.length - 3];
+  const items = [root, ...state.crumbs];
+  el.innerHTML = items.map((t, i) =>
+    `${i ? '<span class="sep">›</span>' : ''}<button type="button" data-i="${i}" class="${i === items.length - 1 ? 'cur' : ''}">${t}</button>`,
+  ).join('');
+  $$('button', el).forEach((b) => b.addEventListener('click', () => {
+    const i = +b.dataset.i;
+    state.path = state.path.slice(0, i);
+    state.crumbs = state.crumbs.slice(0, i);
+    state.selected = -1;
+    query();
+  }));
+}
+
+function renderInfo(n) {
+  let who = '';
+  if (n.type === 'action') who = `${PLAYER[n.player]} hành động`;
+  else if (n.type === 'chance') who = `Chia lá ${STREET_NAMES[n.street].toLowerCase()}`;
+  else if (n.type === 'fold') who = `${PLAYER[1 - n.winner]} fold – ${PLAYER[n.winner]} thắng pot`;
+  else who = 'Showdown';
+  const pot = n.pot ?? state.cfg.pot;
+  const stacks = n.stacks ? ` · <span class="kv">Stack <b>${fmt(n.stacks[0])}</b> / <b>${fmt(n.stacks[1])}</b></span>` : '';
+  $('#nodeinfo').innerHTML = `<div class="board">${n.board.map((c) => cardHTML(c)).join('')}</div>` +
+    `<span class="who">${who}</span><span class="kv">Pot <b>${fmt(pot)}</b></span>${stacks}`;
+}
+
+function rangeTotals(n, p) {
+  const r = n.reach[p];
+  let tot = 0;
+  for (let i = 0; i < r.length; i++) tot += r[i];
+  return tot;
+}
+
+function actionFreqs(n) {
+  const p = n.player, r = n.reach[p], len = r.length, nA = n.actions.length;
+  const f = new Array(nA).fill(0);
+  let tot = 0;
+  for (let i = 0; i < len; i++) {
+    tot += r[i];
+    for (let a = 0; a < nA; a++) f[a] += r[i] * n.strategy[a * len + i];
+  }
+  return f.map((x) => (tot > 0 ? x / tot : 0));
+}
+
+function renderChoices(n) {
+  const el = $('#choices');
+  if (n.type === 'action') {
+    const colors = actionColors(n.actions);
+    const freqs = actionFreqs(n);
+    el.innerHTML = n.actions.map((a, i) =>
+      `<button type="button" class="act" style="--c:${colors[i]}" data-i="${i}">${actionLabel(a)}<small>${pct(freqs[i])}</small></button>`,
+    ).join('');
+    $$('button', el).forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.i;
+      navigate(i, `${PLAYER[n.player]}: ${actionLabel(n.actions[i])}`);
+    }));
+  } else if (n.type === 'chance') {
+    const valid = new Set(n.cards);
+    let html = '<div class="cardpick">';
+    for (const s of [3, 2, 1, 0]) {
+      for (let r = 12; r >= 0; r--) {
+        const c = r * 4 + s;
+        const sc = SUITS[s];
+        html += `<button type="button" class="card ${sc}" data-c="${c}" ${valid.has(c) ? '' : 'disabled'}>${RANKS[r]}${SUIT_SYM[sc]}</button>`;
+      }
+    }
+    el.innerHTML = html + '</div>';
+    $$('button', el).forEach((b) => b.addEventListener('click', () => {
+      const c = +b.dataset.c;
+      navigate(c, `${STREET_NAMES[n.street]}: ${RANKS[c >> 2]}${SUIT_SYM[SUITS[c & 3]]}`);
+    }));
+  } else {
+    el.innerHTML = '<span class="hint">Nút kết thúc. Bấm vào đường đi phía trên để quay lại.</span>';
+  }
+}
+
+function renderSummary(n) {
+  let html = '';
+  if (n.type === 'action') {
+    const colors = actionColors(n.actions);
+    const freqs = actionFreqs(n);
+    html += '<div class="freqbar">' + freqs.map((f, i) =>
+      f > 0.0005 ? `<div style="width:${f * 100}%;background:${colors[i]}" title="${actionLabel(n.actions[i])}: ${pct(f)}">${f > 0.08 ? actionLabel(n.actions[i]) + ' ' + pct(f, 0) : ''}</div>` : '',
+    ).join('') + '</div>';
+  }
+  html += '<div class="stats">' + [0, 1].map((p) => {
+    const s = n.summary[p];
+    return `<span>${PLAYER[p]}: <b>${fmt(s.combos, 1)}</b> combo · Equity <b>${pct(s.eq)}</b> · EV <b>${fmt(s.ev)}</b></span>`;
+  }).join('') + '</div>';
+  $('#summary').innerHTML = html;
+}
+
+function classStats(n, p, cls) {
+  const combos = CLASS_COMBOS[cls];
+  const idx = state.handIndex[p];
+  const board = n.board;
+  const isAction = n.type === 'action' && n.player === p;
+  const len = n.reach[p].length;
+  const nA = isAction ? n.actions.length : 0;
+  let maxW = 0, reach = 0, eqS = 0, eqW = 0, evS = 0, evW = 0;
+  const act = new Array(nA).fill(0);
+  const rows = [];
+  for (const ci of combos) {
+    const a = COMBO_CARDS[ci * 2], b = COMBO_CARDS[ci * 2 + 1];
+    if (board.includes(a) || board.includes(b)) continue;
+    maxW++;
+    const h = idx[ci];
+    if (h < 0) continue;
+    const r = n.reach[p][h];
+    if (!(r > 0)) continue;
+    reach += r;
+    const eq = n.eq[p][h], ev = n.ev[p][h];
+    if (Number.isFinite(eq)) { eqS += r * eq; eqW += r; }
+    if (Number.isFinite(ev)) { evS += r * ev; evW += r; }
+    const strat = [];
+    const aev = [];
+    for (let k = 0; k < nA; k++) {
+      const f = n.strategy[k * len + h];
+      act[k] += r * f;
+      strat.push(f);
+      aev.push(n.actionEv[k * len + h]);
+    }
+    rows.push({ ci, r, eq, ev, strat, aev });
+  }
+  return {
+    maxW, reach, rows,
+    eq: eqW > 0 ? eqS / eqW : NaN,
+    ev: evW > 0 ? evS / evW : NaN,
+    act: act.map((x) => (reach > 0 ? x / reach : 0)),
+  };
+}
+
+function renderGrid() {
+  const n = state.node;
+  const p = viewer();
+  const el = $('#grid');
+  const isAction = n.type === 'action' && n.player === p;
+  const colors = isAction ? actionColors(n.actions) : [];
+  const pot = n.pot ?? state.cfg.pot;
+  let html = '';
+  for (let cls = 0; cls < 169; cls++) {
+    const st = classStats(n, p, cls);
+    const h = st.maxW > 0 ? Math.min(1, st.reach / st.maxW) : 0;
+    let inner = '';
+    if (st.reach > 0) {
+      let segs;
+      if (state.mode === 'strategy' && isAction) {
+        segs = st.act.map((f, k) => (f > 0.001 ? `<div style="width:${f * 100}%;background:${colors[k]}"></div>` : '')).join('');
+      } else if (state.mode === 'equity') {
+        segs = `<div style="width:100%;background:${heat(st.eq)}"></div>`;
+      } else if (state.mode === 'ev') {
+        segs = `<div style="width:100%;background:${heat(st.ev / pot)}"></div>`;
+      } else {
+        segs = '<div style="width:100%;background:#4f6b84"></div>';
+      }
+      inner = `<div class="fill" style="height:${(h * 100).toFixed(1)}%">${segs}</div>`;
+    }
+    html += `<div class="cell${st.reach > 0 ? '' : ' dim'}${cls === state.selected ? ' sel' : ''}" data-cls="${cls}">${inner}<span class="lbl">${className(cls)}</span></div>`;
+  }
+  el.innerHTML = html;
+}
+
+function renderDetail(hoverCls = -1) {
+  const n = state.node;
+  const p = viewer();
+  const el = $('#detail');
+  const cls = hoverCls >= 0 ? hoverCls : state.selected;
+  const isAction = n.type === 'action' && n.player === p;
+  const colors = isAction ? actionColors(n.actions) : [];
+  if (cls < 0) {
+    let html = `<h4>Range ${PLAYER[p]}</h4>`;
+    if (isAction) {
+      const len = n.reach[p].length;
+      html += '<table><tr><th>Hành động</th><th>Tần suất</th><th>EV TB</th></tr>';
+      const freqs = actionFreqs(n);
+      n.actions.forEach((a, k) => {
+        let s = 0, w = 0;
+        for (let i = 0; i < len; i++) {
+          const x = n.reach[p][i] * n.strategy[k * len + i];
+          const v = n.actionEv[k * len + i];
+          if (x > 0 && Number.isFinite(v)) { s += x * v; w += x; }
+        }
+        html += `<tr><td><span class="sw" style="background:${colors[k]}"></span>${actionLabel(a)}</td><td>${pct(freqs[k])}</td><td>${fmt(w > 0 ? s / w : NaN)}</td></tr>`;
+      });
+      html += '</table>';
+    }
+    html += '<p class="hint">Di chuột vào một ô để xem chi tiết từng combo; bấm để ghim. ' +
+      'Chiều cao phần tô = tỷ lệ combo còn trong range. EV = phần pot hiện tại kỳ vọng thu về.</p>';
+    el.innerHTML = html;
+    return;
+  }
+  const st = classStats(n, p, cls);
+  let html = `<h4>${className(cls)} · ${PLAYER[p]} · ${fmt(st.reach, 2)}/${st.maxW} combo</h4>`;
+  if (!st.rows.length) {
+    el.innerHTML = html + '<p class="hint">Không có combo nào của nhóm này trong range ở nút này.</p>';
+    return;
+  }
+  html += '<table><tr><th>Combo</th><th>Trọng số</th>';
+  if (isAction) html += n.actions.map((a, k) => `<th><span class="sw" style="background:${colors[k]}"></span>${actionLabel(a)}</th>`).join('');
+  html += '<th>Equity</th><th>EV</th></tr>';
+  const row = (label, r, strat, aev, eq, ev) => {
+    let t = `<tr><td>${label}</td><td>${pct(r, 0)}</td>`;
+    if (isAction) t += strat.map((f, k) => `<td title="EV ${fmt(aev ? aev[k] : NaN)}">${pct(f, 0)}${aev ? `<br><small class="hint">${fmt(aev[k])}</small>` : ''}</td>`).join('');
+    return t + `<td>${pct(eq)}</td><td>${fmt(ev)}</td></tr>`;
+  };
+  html += row('<b>Tổng</b>', st.reach / Math.max(1, st.rows.length), st.act, null, st.eq, st.ev);
+  for (const r of st.rows) html += row(comboHTML(r.ci), r.r, r.strat, r.aev, r.eq, r.ev);
+  html += '</table>';
+  if (isAction) html += '<p class="hint">Số nhỏ dưới mỗi tần suất là EV của hành động đó.</p>';
+  el.innerHTML = html;
+}
+
+function initResults() {
+  const grid = $('#grid');
+  grid.addEventListener('mouseover', (e) => {
+    const cell = e.target.closest('.cell');
+    if (cell && state.node) renderDetail(+cell.dataset.cls);
+  });
+  grid.addEventListener('mouseleave', () => { if (state.node) renderDetail(); });
+  grid.addEventListener('click', (e) => {
+    const cell = e.target.closest('.cell');
+    if (!cell) return;
+    const cls = +cell.dataset.cls;
+    state.selected = state.selected === cls ? -1 : cls;
+    renderGrid();
+    renderDetail();
+  });
+  for (const [segId, key] of [['#viewSeg', 'view'], ['#modeSeg', 'mode']]) {
+    $$(`${segId} button`).forEach((b) => b.addEventListener('click', () => {
+      $$(`${segId} button`).forEach((x) => x.classList.toggle('on', x === b));
+      state[key] = b.dataset[key];
+      if (state.node) { renderGrid(); renderDetail(); }
+    }));
+  }
+}
+
+// ---------------------------------------------------------------- range editor
+const editor = { player: 0, weights: null, painting: false, paintW: 1 };
+
+function openEditor(p) {
+  editor.player = p;
+  try {
+    editor.weights = parseRange($(`#range${p}`).value);
+  } catch {
+    editor.weights = new Float32Array(NUM_COMBOS);
+  }
+  $('#modal-title').textContent = `Sửa range ${PLAYER[p]}`;
+  $('#modal').hidden = false;
+  renderEditor(true);
+}
+
+function classWeight(cls) {
+  const combos = CLASS_COMBOS[cls];
+  let s = 0;
+  for (const i of combos) s += editor.weights[i];
+  return s / combos.length;
+}
+
+function renderEditor(updateText) {
+  const el = $('#editGrid');
+  if (!el.children.length) {
+    el.innerHTML = Array.from({ length: 169 }, (_, cls) =>
+      `<div class="cell" data-cls="${cls}"><div class="fill"></div><span class="lbl">${className(cls)}</span></div>`,
+    ).join('');
+  }
+  $$('.cell', el).forEach((cell) => {
+    const w = classWeight(+cell.dataset.cls);
+    cell.firstChild.style.height = `${w * 100}%`;
+    cell.classList.toggle('dim', w === 0);
+  });
+  const n = countCombos(editor.weights);
+  $('#editCombos').textContent = `${fmt(n, n % 1 ? 1 : 0)} combo (${((n / NUM_COMBOS) * 100).toFixed(1)}%)`;
+  if (updateText) $('#editText').value = formatRange(editor.weights);
+}
+
+function paintCell(cls) {
+  for (const i of CLASS_COMBOS[cls]) editor.weights[i] = editor.paintW;
+  renderEditor(true);
+}
+
+function initEditor() {
+  const grid = $('#editGrid');
+  const slider = $('#weight');
+  slider.addEventListener('input', () => { $('#wval').textContent = `${slider.value}%`; });
+  grid.addEventListener('pointerdown', (e) => {
+    const cell = e.target.closest('.cell');
+    if (!cell) return;
+    e.preventDefault();
+    const cls = +cell.dataset.cls;
+    const w = slider.value / 100;
+    editor.paintW = Math.abs(classWeight(cls) - w) < 1e-6 ? 0 : w;
+    editor.painting = true;
+    editor.last = cls;
+    paintCell(cls);
+  });
+  grid.addEventListener('pointermove', (e) => {
+    if (!editor.painting) return;
+    const cell = document.elementFromPoint(e.clientX, e.clientY)?.closest('#editGrid .cell');
+    if (!cell) return;
+    const cls = +cell.dataset.cls;
+    if (cls !== editor.last) { editor.last = cls; paintCell(cls); }
+  });
+  window.addEventListener('pointerup', () => { editor.painting = false; });
+  $('#editText').addEventListener('input', () => {
+    try {
+      editor.weights = parseRange($('#editText').value);
+      renderEditor(false);
+      $('#editText').style.borderColor = '';
+    } catch {
+      $('#editText').style.borderColor = 'var(--danger)';
+    }
+  });
+  $('#editAll').addEventListener('click', () => { editor.weights.fill(1); renderEditor(true); });
+  $('#editClear').addEventListener('click', () => { editor.weights.fill(0); renderEditor(true); });
+  $('#editCancel').addEventListener('click', () => { $('#modal').hidden = true; });
+  $('#editOk').addEventListener('click', () => {
+    const block = $(`.range-block[data-player="${editor.player}"]`);
+    $('textarea', block).value = formatRange(editor.weights);
+    $('.preset', block).value = '';
+    updateComboCount(block);
+    $('#modal').hidden = true;
+  });
+  $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') $('#modal').hidden = true; });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#modal').hidden = true; });
+}
+
+// ---------------------------------------------------------------- init
+initRangeBlocks();
+initResults();
+initEditor();
+updateBoardPreview();
+$('#board').addEventListener('input', updateBoardPreview);
+$$('[data-random]').forEach((b) => b.addEventListener('click', () => randomBoard(+b.dataset.random)));
+$('#solve').addEventListener('click', solve);
+$('#stop').addEventListener('click', () => {
+  if (state.worker && state.solving) { state.worker.postMessage({ type: 'stop' }); setStatus('Đang dừng…'); }
+});
