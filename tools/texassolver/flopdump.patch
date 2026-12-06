@@ -1,0 +1,196 @@
+diff --git a/include/runtime/PokerSolver.h b/include/runtime/PokerSolver.h
+index 71d44e5..a318d5e 100644
+--- a/include/runtime/PokerSolver.h
++++ b/include/runtime/PokerSolver.h
+@@ -44,6 +44,7 @@ public:
+             int threads
+             );
+     void dump_strategy(string dump_file,int dump_rounds);
++    shared_ptr<Solver> get_solver() { return solver; }
+ private:
+     shared_ptr<Dic5Compairer> compairer;
+     Deck deck;
+diff --git a/include/solver/BestResponse.h b/include/solver/BestResponse.h
+index 9e36411..03039de 100644
+--- a/include/solver/BestResponse.h
++++ b/include/solver/BestResponse.h
+@@ -16,6 +16,7 @@
+ #include <nodes/TerminalNode.h>
+ #include <nodes/ShowdownNode.h>
+ #include <tools/utils.h>
++#include <map>
+ 
+ using namespace std;
+ 
+@@ -32,6 +33,19 @@ private:
+     vector<vector<float>> reach_probs;
+     int nthreads;
+ public:
++    // Flop dump (added): when avgMode is set, the evaluated player follows its own
++    // average strategy instead of best-responding, and values at deal 0 (first
++    // street) action nodes are recorded per node.
++    struct FlopRecord {
++        vector<float> value[2];
++        vector<float> reach[2];
++        vector<vector<float>> actionValue;
++    };
++    bool avgMode = false;
++    std::map<GameTreeNode*, FlopRecord> flopRecords;
++    vector<float> evaluate(shared_ptr<GameTreeNode> node, int player, const vector<vector<float>>& reach_probs, uint64_t board) {
++        return bestResponse(node, player, reach_probs, board, 0);
++    }
+     BestResponse(
+             vector<vector<PrivateCards>>& private_combos,
+             int player_number,
+diff --git a/include/solver/PCfrSolver.h b/include/solver/PCfrSolver.h
+index 3bcfcf2..86ab4eb 100644
+--- a/include/solver/PCfrSolver.h
++++ b/include/solver/PCfrSolver.h
+@@ -92,6 +92,7 @@ public:
+     );
+     void train() override;
+     json dumps(bool with_status,int depth);
++    json dumpFlop();
+ private:
+     vector<vector<PrivateCards>> ranges;
+     vector<PrivateCards> range1;
+diff --git a/src/solver/BestResponse.cpp b/src/solver/BestResponse.cpp
+index 49e2560..58f24ac 100644
+--- a/src/solver/BestResponse.cpp
++++ b/src/solver/BestResponse.cpp
+@@ -226,6 +226,27 @@ BestResponse::chanceBestReponse(shared_ptr<ChanceNode> node, int player,const ve
+ vector<float>
+ BestResponse::actionBestResponse(shared_ptr<ActionNode> node, int player, const vector<vector<float>>& reach_probs,
+                                  uint64_t board, int deal) {
++    if(player == node->getPlayer() && this->avgMode){
++        shared_ptr<Trainable> trainable = node->getTrainable(deal);
++        const vector<float>& strat = trainable->getAverageStrategy();
++        int n = reach_probs[player].size();
++        int nA = node->getChildrens().size();
++        vector<float> value(n, 0);
++        vector<vector<float>> childValues(nA);
++        for(int a = 0; a < nA; a ++){
++            childValues[a] = this->bestResponse(node->getChildrens()[a], player, reach_probs, board, deal);
++            for(int i = 0; i < n; i ++) value[i] += strat[a * n + i] * childValues[a][i];
++        }
++        if(deal == 0){
++            FlopRecord& rec = this->flopRecords[node.get()];
++            rec.value[player] = value;
++            // Only the opponent's reach is meaningful here: the evaluated player's
++            // own reach is never multiplied by its strategy during this walk.
++            rec.reach[1 - player] = reach_probs[1 - player];
++            rec.actionValue = childValues;
++        }
++        return value;
++    }
+     if(player == node->getPlayer()){
+         // 如果是自己在做决定，那么肯定选对自己的最有利的，反之对于对方来说，这个就是我方expliot了对方,
+         // 这里可以当成"player"做决定的时候，action prob是0-1分布，因为需要使用最好的策略去expliot对方，最好的策略一定是ont-hot的
+@@ -314,6 +335,11 @@ BestResponse::actionBestResponse(shared_ptr<ActionNode> node, int player, const
+                 total_payoffs[i] += action_payoffs[i];//  * node_strategy[i] 的动作实际上已经在递归的时候做过了，所以这里不需要乘
+             }
+         }
++        if(this->avgMode && deal == 0){
++            FlopRecord& rec = this->flopRecords[node.get()];
++            rec.value[player] = total_payoffs;
++            rec.reach[1 - player] = reach_probs[1 - player];
++        }
+         if(this->debug) {
+             cout << ("[action]") << endl;
+             node->printHistory();
+diff --git a/src/solver/PCfrSolver.cpp b/src/solver/PCfrSolver.cpp
+index 49bd7ce..b6df264 100644
+--- a/src/solver/PCfrSolver.cpp
++++ b/src/solver/PCfrSolver.cpp
+@@ -968,3 +968,75 @@ json PCfrSolver::dumps(bool with_status,int depth) {
+     return std::move(retjson);
+ }
+ 
++
++
++// Flop dump (added): for every action node of the first street, the average
++// strategy of the acting player, both players' reach, both players' values under
++// the average strategies (sum over compatible opponent hands of reach * payoff,
++// as in BestResponse) and the acting player's value for each action.
++json PCfrSolver::dumpFlop() {
++    vector<vector<PrivateCards>> player_privates(this->player_number);
++    player_privates[0] = pcm.getPreflopCards(0);
++    player_privates[1] = pcm.getPreflopCards(1);
++    BestResponse br = BestResponse(player_privates,this->player_number,this->pcm,this->rrm,this->deck,this->debug,this->color_iso_offset,this->split_round,this->num_threads);
++    br.avgMode = true;
++    vector<vector<float>> reach(2);
++    for(int p = 0; p < 2; p ++){
++        reach[p] = vector<float>(player_privates[p].size());
++        for(int i = 0; i < player_privates[p].size(); i ++) reach[p][i] = player_privates[p][i].weight;
++    }
++    for(int p = 0; p < 2; p ++) br.evaluate(tree->getRoot(), p, reach, initial_board_long);
++
++    json out;
++    for(int p = 0; p < 2; p ++){
++        json hands = json::array();
++        for(auto& pc : player_privates[p]) hands.push_back(pc.toString());
++        out["hands"].push_back(hands);
++    }
++    out["pot"] = tree->getRoot()->getPot();
++    json nodes = json::array();
++    // Breadth-first over first-street action nodes; each entry lists its kids.
++    vector<pair<shared_ptr<GameTreeNode>, vector<int>>> queue;
++    queue.push_back({tree->getRoot(), {}});
++    GameTreeNode::GameRound round = tree->getRoot()->getRound();
++    for(size_t qi = 0; qi < queue.size(); qi ++){
++        auto node = std::dynamic_pointer_cast<ActionNode>(queue[qi].first);
++        vector<int> path = queue[qi].second;
++        json jn;
++        jn["path"] = path;
++        jn["player"] = node->getPlayer();
++        json acts = json::array();
++        for(auto& a : node->getActions()) acts.push_back(a.toString());
++        jn["actions"] = acts;
++        json kids = json::array();
++        for(int a = 0; a < node->getChildrens().size(); a ++){
++            auto ch = node->getChildrens()[a];
++            json k;
++            if(ch->getType() == GameTreeNode::ACTION && ch->getRound() == round){
++                vector<int> np = path; np.push_back(a);
++                queue.push_back({ch, np});
++                k["k"] = "n"; k["i"] = (int)queue.size() - 1;
++            } else if(ch->getType() == GameTreeNode::TERMINAL){
++                k["k"] = "f";
++            } else if(ch->getType() == GameTreeNode::CHANCE){
++                k["k"] = "c";
++            } else {
++                k["k"] = "s";
++            }
++            kids.push_back(k);
++        }
++        jn["kids"] = kids;
++        const vector<float>& strat = node->getTrainable(0)->getAverageStrategy();
++        jn["strategy"] = strat;
++        auto it = br.flopRecords.find(node.get());
++        if(it == br.flopRecords.end()) throw runtime_error("flop node not evaluated");
++        for(int p = 0; p < 2; p ++){
++            jn["value"].push_back(it->second.value[p]);
++            jn["reach"].push_back(it->second.reach[p]);
++        }
++        jn["actionValue"] = it->second.actionValue;
++        nodes.push_back(jn);
++    }
++    out["nodes"] = nodes;
++    return out;
++}
+diff --git a/src/tools/CommandLineTool.cpp b/src/tools/CommandLineTool.cpp
+index fbb840a..f02b2dc 100644
+--- a/src/tools/CommandLineTool.cpp
++++ b/src/tools/CommandLineTool.cpp
+@@ -169,6 +169,11 @@ void CommandLineTool::processCommand(string input) {
+     }else if(command == "dump_result"){
+         string output_file = paramstr;
+         this->ps.dump_strategy(output_file,this->dump_rounds);
++    }else if(command == "dump_flop"){
++        json j = std::dynamic_pointer_cast<PCfrSolver>(this->ps.get_solver())->dumpFlop();
++        ofstream f(paramstr);
++        f << j.dump();
++        f.close();
+     }else if(command == "set_dump_rounds"){
+         this->dump_rounds = stoi(paramstr);
+     }else{
