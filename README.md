@@ -13,6 +13,8 @@ trong một Web Worker ngay trên máy bạn.
 - Nhập range theo ký hiệu chuẩn: `QQ+, AKs, A5s-A2s, KTo+, AhKh, 76s:0.5` hoặc tô trên lưới 13×13.
 - Tuỳ chỉnh size cược từng đường cho từng người: `% pot`, raise dạng `% pot` hoặc `2.5x`, `a` = all-in,
   ngưỡng tự all-in, số lần raise tối đa.
+- **Lưu lời giải**: tự lưu vào thư viện trong trình duyệt sau khi giải xong; bấm Giải đúng spot
+  đã lưu sẽ mở ngay thay vì giải lại. Tải về / mở lời giải dưới dạng file `.zip` để chia sẻ.
 - Duyệt cây lời giải: chiến lược theo từng ô/combo, tần suất từng hành động, **EV** và **equity**
   từng combo, EV từng hành động, chọn lá turn/river.
 
@@ -45,6 +47,18 @@ Trên một CPU laptop phổ thông (đơn luồng):
 Muốn giải flop: thu hẹp range (ví dụ pot 3-bet), giảm size cược và số lần raise. Ứng dụng báo trước
 dung lượng RAM cần và từ chối cây cần trên 2 GB.
 
+## Lưu và mở lời giải
+
+- **Thư viện** (IndexedDB của trình duyệt): bật "Tự lưu sau khi giải xong" (mặc định bật). Mỗi spot
+  được nhận diện bằng range, board, pot, stack và cây cược; giải lại đúng spot đó sẽ mở bản đã lưu
+  ngay lập tức. Bấm "↻ Giải lại từ đầu" để bỏ qua bản lưu.
+- **File `.zip`**: "Tải file .zip" xuất lời giải hiện tại, "Mở file…" mở lại (kèm cả thiết lập spot)
+  và thêm vào thư viện. File là zip chuẩn chứa `solution.gtos`:
+  `"GTOS"` + phiên bản + header JSON (cấu hình, số vòng, exploitability, EV) + chiến lược trung bình
+  của mọi nút, mỗi (hành động, tay bài) 1 byte.
+- Lời giải đã mở chỉ để xem (không lưu regret); muốn giải tiếp thì bấm giải lại.
+- Dung lượng: spot river vài chục KB; spot turn khoảng 5–8 MB (so với ~120 MB RAM khi giải).
+
 ## Quy ước
 
 - Player 0 = **OOP** (hành động trước mỗi đường), player 1 = **IP**.
@@ -60,15 +74,17 @@ dung lượng RAM cần và từ chối cây cần trên 2 GB.
 | `js/range.js` | Đọc/ghi range, range mẫu |
 | `js/tree.js` | Dựng cây cược |
 | `js/solver.js` | DCFR, best response, EV, equity, truy vấn nút |
-| `js/worker.js` | Web Worker chạy solver |
+| `js/worker.js` | Web Worker chạy solver, xuất/nhập lời giải |
+| `js/storage.js` | Định dạng file lời giải, zip, nhận diện spot |
+| `js/library.js` | Thư viện lời giải trong IndexedDB |
 | `js/app.js`, `index.html`, `css/style.css` | Giao diện |
-| `test/` | Test bộ đánh giá bài, range, và hội tụ về cân bằng lý thuyết |
+| `test/` | Test bộ đánh giá bài, range, hội tụ về cân bằng lý thuyết, lưu/mở lời giải |
 
 ## Hướng phát triển
 
 - Đối xứng chất (suit isomorphism) để giảm cây ở board đồng chất / hai chất.
 - Nén bộ nhớ (16-bit) và WebAssembly SIMD / đa luồng để giải flop nhanh hơn.
-- Lưu/khôi phục lời giải, so sánh nhiều size cược.
+- Thư viện lời giải giải sẵn cho các spot phổ biến; so sánh nhiều size cược.
 
 ## Dự án tương tự trên GitHub
 

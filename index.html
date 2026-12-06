@@ -80,10 +80,25 @@
       <div class="actions-row">
         <button type="button" id="solve" class="btn primary">▶ Giải</button>
         <button type="button" id="stop" class="btn" disabled>■ Dừng</button>
+        <button type="button" id="resolve" class="btn" hidden title="Bỏ qua lời giải đã lưu, giải lại từ đầu">↻ Giải lại từ đầu</button>
       </div>
       <div id="status" class="status" role="status" aria-live="polite"></div>
       <div class="progress"><div class="bar" id="progress-bar"></div></div>
       <canvas id="chart" width="600" height="120" hidden></canvas>
+
+      <details open class="lib-box">
+        <summary>Thư viện lời giải <small>(lưu trong trình duyệt này)</small></summary>
+        <label class="check"><input id="autosave" type="checkbox" checked> Tự lưu sau khi giải xong</label>
+        <p class="hint">Bấm Giải đúng spot đã lưu sẽ mở ngay, không cần giải lại.</p>
+        <div class="row lib-actions">
+          <button type="button" class="btn small" id="saveLib">Lưu lời giải hiện tại</button>
+          <button type="button" class="btn small" id="downloadCur">Tải file .zip</button>
+          <button type="button" class="btn small" id="openFileBtn">Mở file…</button>
+          <input type="file" id="openFile" accept=".zip,application/zip" hidden>
+        </div>
+        <div id="libStatus" class="status"></div>
+        <div id="libList" class="lib-list"></div>
+      </details>
     </section>
 
     <section id="results" class="panel">
