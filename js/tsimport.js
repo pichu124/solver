@@ -18,7 +18,7 @@ function parseTsAction(s) {
 }
 
 /** Index of each of our actions in TexasSolver's action list. */
-function matchActions(ours, theirs, where) {
+function matchActions(ours, theirs, where, scale) {
   const ts = theirs.map(parseTsAction);
   if (ts.length !== ours.length) {
     throw new Error(`Cây khác nhau tại ${where}: ${ours.map((a) => a.kind).join(',')} vs ${theirs.join(',')}`);
@@ -35,7 +35,14 @@ function matchActions(ours, theirs, where) {
       map[i] = j;
     }
   });
-  aggOurs.forEach((x, k) => { map[x.i] = aggTs[k].i; });
+  aggOurs.forEach((x, k) => {
+    map[x.i] = aggTs[k].i;
+    // TexasSolver rounds to whole (scaled) chips; anything more means the trees differ.
+    const theirsTo = aggTs[k].a.amount / scale;
+    if (Math.abs(theirsTo - x.a.to) > Math.max(0.15, 0.02 * x.a.to)) {
+      throw new Error(`Size cược khác nhau tại ${where}: ${x.a.to} vs ${theirsTo}`);
+    }
+  });
   return map;
 }
 
@@ -74,7 +81,7 @@ export function convertTsFlop(solver, dump, { scale = 10, meta = {} } = {}) {
     const tn = dump.nodes[ti];
     const where = path.length ? path.join('-') : 'gốc';
     if (tsPlayer(node.player) !== tn.player) throw new Error(`Người hành động khác nhau tại ${where}`);
-    const amap = matchActions(node.actions, tn.actions, where);
+    const amap = matchActions(node.actions, tn.actions, where, scale);
     const p = node.player, nA = node.actions.length, n = solver.n[p];
     const tsN = dump.hands[tn.player].length;
 
@@ -189,7 +196,8 @@ export function tsConfig(sc, cards, { threads = 1, accuracy = 0.5, maxIter = 500
     });
   }
   L.push(
-    `set_allin_threshold ${sc.allInThreshold}`, 'build_tree',
+    // TexasSolver counts the opening bet as a raise too (needs the set_raise_limit patch).
+    `set_allin_threshold ${sc.allInThreshold}`, `set_raise_limit ${sc.maxRaises + 1}`, 'build_tree',
     `set_thread_num ${threads}`, `set_accuracy ${accuracy}`, `set_max_iteration ${maxIter}`,
     'set_print_interval 10', 'set_use_isomorphism 1', 'start_solve', `dump_flop ${out}`,
   );
