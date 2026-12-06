@@ -84,6 +84,21 @@ node scripts/build-library.mjs --scenario 3bet-bb-btn-100 --count 300 --workers 
   lớn hơn để mở rộng (dừng giữa chừng không mất gì). `--count 1755` = toàn bộ.
 - `--workers W`: số luồng (mỗi luồng ~400–500 MB RAM với tình huống 3-bet).
 - `--target`, `--max-iter`: độ chính xác (% pot) và số vòng tối đa mỗi flop.
+
+Chia việc cho nhiều máy (mỗi máy một nhánh git riêng), rồi gộp lại:
+
+```bash
+node scripts/build-library.mjs --from 120 --shard 2/6 --time-limit 45 --no-index
+node scripts/merge-library.mjs
+```
+
+- `--shard k/N`: chỉ giải các flop thứ k, k+N, k+2N… tính từ vị trí `--from`.
+- `--time-limit M`: ngừng nhận flop mới sau M phút (để commit theo đợt); chạy lại sẽ làm tiếp.
+- `--no-index`: không ghi `index.json`; mỗi flop vẫn có file kèm `flops/CODE.json`, và
+  `merge-library.mjs` gom tất cả vào `index.json`.
+
+Host tĩnh không phục vụ file nhị phân: `node scripts/web-export.mjs` chép ứng dụng và thư viện vào
+`dist/`, đổi mỗi `.bin` thành `.b64.txt` (base64) — ứng dụng đọc được cả hai dạng.
 - Thời gian tham khảo: ~2 phút/flop/luồng trên CPU 2,3 GHz. Toàn bộ 1.755 flop với 8 luồng mất khoảng
   7–8 giờ.
 - Thêm tình huống mới: khai báo trong `js/scenarios.js` rồi chạy script với `--scenario` tương ứng.
