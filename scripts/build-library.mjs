@@ -3,6 +3,10 @@
 //
 //   node scripts/build-library.mjs --scenario 3bet-bb-btn-100 --count 100 --workers 4
 //
+// Sharded (several machines in parallel, each on its own branch):
+//   node scripts/build-library.mjs --from 120 --shard 2/6 --time-limit 100 --no-index
+// then gather everything with: node scripts/merge-library.mjs
+//
 // Flops are solved in a representative priority order (js/flops.js), so the first
 // N flops form a balanced subset. Already-solved flops are skipped: run again with a
 // larger --count to extend the library. Results go to library/<scenario>/.
@@ -21,19 +25,31 @@ import { cfgToJSON } from '../js/storage.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const a = { scenario: SCENARIOS[0].id, count: 50, workers: Math.max(1, Math.min(4, cpus().length)), target: 1.5, maxIter: 120, out: null, flops: null };
+  const a = {
+    scenario: SCENARIOS[0].id, count: null, workers: Math.max(1, Math.min(4, cpus().length)), target: 1.5, maxIter: 120,
+    out: null, flops: null, from: 0, shard: null, timeLimit: null, noIndex: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].replace(/^--/, '');
     const v = argv[i + 1];
     if (k === 'scenario') { a.scenario = v; i++; }
-    else if (k === 'count') { a.count = parseInt(v, 10); i++; }
+    else if (k === 'count') { a.count = v === 'all' ? Infinity : parseInt(v, 10); i++; }
+    else if (k === 'from') { a.from = parseInt(v, 10); i++; }
+    else if (k === 'shard') {
+      const [kk, nn] = v.split('/').map((x) => parseInt(x, 10));
+      if (!(nn >= 1 && kk >= 1 && kk <= nn)) throw new Error(`--shard phải có dạng k/N, ví dụ 2/6 (nhận: ${v})`);
+      a.shard = { k: kk, n: nn }; i++;
+    }
+    else if (k === 'time-limit') { a.timeLimit = parseFloat(v); i++; }
+    else if (k === 'no-index') { a.noIndex = true; }
     else if (k === 'workers') { a.workers = parseInt(v, 10); i++; }
     else if (k === 'target') { a.target = parseFloat(v); i++; }
     else if (k === 'max-iter') { a.maxIter = parseInt(v, 10); i++; }
     else if (k === 'out') { a.out = v; i++; }
     else if (k === 'flops') { a.flops = v.split(','); i++; }
     else if (k === 'help' || k === 'h') {
-      console.log('Tuỳ chọn: --scenario ID --count N --workers W --target PCT --max-iter N [--flops AsKs9h,...] [--out DIR]');
+      console.log('Tuỳ chọn: --scenario ID --count N|all --workers W --target PCT --max-iter N [--flops AsKs9h,...] [--out DIR]\n'
+        + '          [--from I] [--shard k/N] [--time-limit PHÚT] [--no-index]');
       process.exit(0);
     }
   }
@@ -88,6 +104,12 @@ async function main() {
   index.scenario = scenarioInfo;
   index.settings = { target: args.target, maxIter: args.maxIter };
   const done = new Set(index.flops.map((f) => f.code));
+  // Flops finished by a sharded run carry a sidecar flops/CODE.json next to the .bin.
+  for (const name of fs.readdirSync(path.join(outDir, 'flops'))) {
+    if (name.endsWith('.json') && fs.existsSync(path.join(outDir, 'flops', name.replace(/\.json$/, '.bin')))) {
+      done.add(name.replace(/\.json$/, ''));
+    }
+  }
 
   let wanted;
   if (args.flops) {
@@ -97,15 +119,27 @@ async function main() {
       return f;
     });
   } else {
-    wanted = order.slice(0, args.count);
+    const end = Math.min(order.length, args.count ?? (args.shard ? Infinity : 50));
+    wanted = [];
+    for (let i = args.from; i < end; i++) {
+      if (args.shard && (i - args.from) % args.shard.n !== args.shard.k - 1) continue;
+      wanted.push(order[i]);
+    }
   }
   const todo = wanted.filter((f) => !done.has(f.code));
-  console.log(`Scenario ${sc.id}: ${done.size} flop đã có, cần giải thêm ${todo.length} · ${args.workers} luồng · mục tiêu ${args.target}% pot, tối đa ${args.maxIter} vòng`);
-  if (!todo.length) { updateManifest(path.dirname(outDir), sc, index.flops.length); return; }
+  const shardTxt = args.shard ? ` · phần ${args.shard.k}/${args.shard.n} từ #${args.from}` : '';
+  console.log(`Scenario ${sc.id}: ${done.size} flop đã có, cần giải thêm ${todo.length}${shardTxt} · ${args.workers} luồng · mục tiêu ${args.target}% pot, tối đa ${args.maxIter} vòng`);
+  if (!todo.length) {
+    if (!args.noIndex) updateManifest(path.dirname(outDir), sc, index.flops.length);
+    console.log('REMAINING 0');
+    return;
+  }
 
   const t0 = Date.now();
+  const deadline = args.timeLimit ? t0 + args.timeLimit * 60000 : Infinity;
   let next = 0, finished = 0;
   const save = () => {
+    if (args.noIndex) return;
     index.flops.sort((a, b) => a.rank - b.rank);
     writeJSON(indexFile, index);
     updateManifest(path.dirname(outDir), sc, index.flops.length);
@@ -121,7 +155,7 @@ async function main() {
         resourceLimits: { maxOldGenerationSizeMb: 4096 },
       });
       const give = () => {
-        if (next >= todo.length) { w.terminate(); return false; }
+        if (next >= todo.length || Date.now() > deadline) { next = todo.length; w.terminate(); return false; }
         const f = todo[next++];
         w.postMessage({ code: f.code, cards: f.cards });
         return true;
@@ -131,13 +165,15 @@ async function main() {
           const f = order[rank.get(m.code)];
           const file = `flops/${m.code}.bin`;
           fs.writeFileSync(path.join(outDir, file), Buffer.from(m.bytes));
-          index.flops = index.flops.filter((x) => x.code !== m.code);
-          index.flops.push({
+          const entry = {
             code: m.code, cards: f.cards, weight: f.weight, rank: rank.get(m.code),
             group: groupKey(texture(f.cards)), file, bytes: m.bytes.byteLength,
             iter: m.iter, expl: Math.round(m.expl * 1000) / 1000, secs: Math.round(m.secs),
             ...m.summary,
-          });
+          };
+          writeJSON(path.join(outDir, 'flops', `${m.code}.json`), entry);
+          index.flops = index.flops.filter((x) => x.code !== m.code);
+          index.flops.push(entry);
           finished++;
           save();
           const el = (Date.now() - t0) / 1000;
@@ -159,6 +195,8 @@ async function main() {
     for (let i = 0; i < Math.min(args.workers, todo.length); i++) startWorker();
   });
   console.log(`Xong ${finished} flop trong ${((Date.now() - t0) / 60000).toFixed(1)} phút → ${outDir}`);
+  // Machine-readable line for scripted loops: how many flops of this selection are still unsolved.
+  console.log(`REMAINING ${todo.length - finished}`);
 }
 
 function workerLoop() {
