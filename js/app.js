@@ -1104,15 +1104,39 @@ function buildHandsFor(sparseRange, board) {
   return { combo, w };
 }
 
+// Library files come in three forms: flops/CODE.bin; flops/CODE.b64.txt (base64, for
+// hosts that only serve text); and "flops/pack-007.txt#CODE", a text pack with one
+// "CODE base64" line per flop (web-export.mjs packs flops so a host needs few files).
+const packCache = new Map();
+const b64bytes = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
+async function fetchLibText(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Không tải được ${url}`);
+  return r.text();
+}
+async function fetchLibBytes(base, file) {
+  const hash = file.indexOf('#');
+  if (hash >= 0) {
+    const url = base + file.slice(0, hash), code = file.slice(hash + 1);
+    if (!packCache.has(url)) {
+      const p = fetchLibText(url).then((t) => new Map(t.split('\n').filter(Boolean).map((l) => l.split(' '))));
+      packCache.set(url, p);
+      p.catch(() => packCache.delete(url));
+    }
+    const line = (await packCache.get(url)).get(code);
+    if (!line) throw new Error(`Không thấy ${code} trong ${file}`);
+    return b64bytes(line);
+  }
+  if (file.endsWith('.txt')) return b64bytes(await fetchLibText(base + file));
+  const r = await fetch(base + file);
+  if (!r.ok) throw new Error(`Không tải được ${file}`);
+  return new Uint8Array(await r.arrayBuffer());
+}
+
 async function openLibFlop(code) {
   const f = lib.index.flops.find((x) => x.code === code);
   setPsStatus(`Đang mở ${code}…`);
-  const r = await fetch(lib.base + f.file);
-  if (!r.ok) throw new Error(`Không tải được ${f.file}`);
-  // Hosts that cannot serve binary files get the same bytes as base64 text (*.txt).
-  const bytes = f.file.endsWith('.txt')
-    ? Uint8Array.from(atob((await r.text()).trim()), (c) => c.charCodeAt(0))
-    : new Uint8Array(await r.arrayBuffer());
+  const bytes = await fetchLibBytes(lib.base, f.file);
   const file = decodeFlopHeader(bytes);
   const board = file.header.board;
   const cfgJ = lib.index.scenario.cfg;
