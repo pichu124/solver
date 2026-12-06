@@ -1,0 +1,86 @@
+{
+ "code": "TsTh3d",
+ "cards": [
+  35,
+  34,
+  5
+ ],
+ "weight": 12,
+ "rank": 250,
+ "group": "rainbow|paired|JT|d",
+ "file": "flops/TsTh3d.bin",
+ "bytes": 13991,
+ "iter": 61,
+ "expl": 0.476,
+ "secs": 25,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.13,
+    "add": 12.13
+   },
+   {
+    "kind": "bet",
+    "to": 24.25,
+    "add": 24.25
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.9723,
+   0.026,
+   0.0006,
+   0.0011
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.13,
+    "add": 12.13
+   },
+   {
+    "kind": "bet",
+    "to": 24.25,
+    "add": 24.25
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.3318,
+   0.5579,
+   0.0946,
+   0.0157
+  ]
+ },
+ "ev": [
+  12.029,
+  36.461
+ ],
+ "eq": [
+  0.4142,
+  0.5858
+ ],
+ "nodes": 12
+}
