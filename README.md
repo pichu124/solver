@@ -80,8 +80,10 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
 - Mỗi flop lưu **mọi quyết định trên flop** (chiến lược, EV, equity từng combo, EV từng hành động),
   khoảng 20 KB/flop. Turn/river không lưu: chọn lá turn để giải tiếp ngay trong trình duyệt từ range
   của thư viện (chiến lược flop vẫn là của thư viện).
-- Tình huống (`js/scenarios.js`): **Pot 3-bet BB vs BTN**, **pot đơn (SRP) BTN mở, BB call** và
-  **pot 4-bet BTN vs BB**, 100bb. Tất cả giải bằng TexasSolver tới exploitability 0,5% pot.
+- Tình huống (`js/scenarios.js`), đều 100bb và giải bằng TexasSolver tới exploitability 0,5% pot:
+  - **Pot 3-bet BB vs BTN**, **pot 3-bet SB vs BTN**, **pot 4-bet BTN vs BB**: đủ 1755 flop.
+  - **Pot đơn (SRP) BTN mở, BB call**: đang giải dần theo đợt (thư viện ghi rõ đã có bao nhiêu flop).
+  - **SRP CO mở, BB call** và **SRP SB mở, BB call**: đã khai báo, đang giải.
 
 ### Giải thư viện bằng TexasSolver (khuyên dùng)
 
@@ -164,8 +166,7 @@ kết cấu một file, `--pack-size` để đổi) — ứng dụng đọc đư
 
 - Đối xứng chất (suit isomorphism) để giảm cây ở board đồng chất / hai chất.
 - Nén bộ nhớ (16-bit) và WebAssembly SIMD / đa luồng để giải flop nhanh hơn.
-- Thêm tình huống cho thư viện giải sẵn (pot đơn từ các vị trí khác, nhiều size cược hơn).
-- Luyện tập tiếp qua turn/river bằng lời giải nhanh trong trình duyệt.
+- Thêm tình huống cho thư viện giải sẵn (các vị trí khác, nhiều size cược hơn, stack khác 100bb).
 
 ## Dự án tương tự trên GitHub
 
