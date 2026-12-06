@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 // Copy the web app and the pre-solved libraries into dist/ for static hosts that
-// only serve text: every flops/CODE.bin becomes flops/CODE.b64.txt (base64) and
-// the library indexes point at the .txt files. The app reads both forms.
+// only serve text: every flop file is stored base64 in its compressed transport
+// form (libformat.js flopToTransport + deflate-raw, about 40% of the .bin size) and
+// the library indexes point at the .txt files. The app reads every form.
 // By default flops are bundled into text packs of --pack-size flops (one "CODE base64"
-// line each, grouped by board texture) so that the host needs few files; index entries
-// then read "flops/pack-007.txt#CODE". --pack-size 1 writes one file per flop.
+// line each, in solve order so that packs already published stay unchanged when a
+// library grows) and index entries read "flops/zpack-007.txt#CODE".
+// --pack-size 1 writes one file per flop.
 //
 //   node scripts/web-export.mjs [--out dist] [--pack-size 14]
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
+import { flopToTransport } from '../js/libformat.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv.indexOf('--out');
@@ -35,7 +39,10 @@ for (const sc of man.scenarios) {
   const idxRel = `library/${sc.path}`;
   const idx = JSON.parse(fs.readFileSync(path.join(ROOT, idxRel), 'utf8'));
   const dir = path.dirname(idxRel);
-  const b64 = (f) => fs.readFileSync(path.join(ROOT, dir, f.file)).toString('base64');
+  const b64 = (f) => {
+    const raw = new Uint8Array(fs.readFileSync(path.join(ROOT, dir, f.file)));
+    return zlib.deflateRawSync(flopToTransport(raw), { level: 9 }).toString('base64');
+  };
   fs.mkdirSync(path.join(OUT, dir, 'flops'), { recursive: true });
   if (PACK === 1) {
     for (const f of idx.flops) {
@@ -45,10 +52,10 @@ for (const sc of man.scenarios) {
       n++;
     }
   } else {
-    const sorted = idx.flops.slice().sort((a, b) => (a.group < b.group ? -1 : a.group > b.group ? 1 : a.rank - b.rank));
+    const sorted = idx.flops.slice().sort((a, b) => a.rank - b.rank);
     for (let k = 0; k * PACK < sorted.length; k++) {
       const part = sorted.slice(k * PACK, (k + 1) * PACK);
-      const rel = `flops/pack-${String(k).padStart(3, '0')}.txt`;
+      const rel = `flops/zpack-${String(k).padStart(3, '0')}.txt`;
       fs.writeFileSync(path.join(OUT, dir, rel), part.map((f) => `${f.code} ${b64(f)}\n`).join(''));
       for (const f of part) { f.file = `${rel}#${f.code}`; n++; }
     }

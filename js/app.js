@@ -4,10 +4,10 @@ import {
 } from './cards.js';
 import { parseRange, formatRange, countCombos, PRESETS } from './range.js';
 import { parseSizes, actionLabel, STREET_NAMES } from './tree.js';
-import { cfgKeyString, hashString, cfgFromJSON } from './storage.js';
+import { cfgKeyString, hashString, cfgFromJSON, inflateRaw } from './storage.js';
 import * as library from './library.js';
 import { texture } from './flops.js';
-import { decodeFlopHeader, decodeFlopNode } from './libformat.js';
+import { decodeFlopHeader, decodeFlopNode, flopFromTransport, isPlainFlopFile } from './libformat.js';
 import { scenarioUi } from './scenarios.js';
 import { classifyHand, rangeBreakdown, MADE, DRAWS } from './handclass.js';
 import { initTrainer } from './trainer.js';
@@ -1405,10 +1405,14 @@ function buildHandsFor(sparseRange, board) {
 }
 
 // Library files come in three forms: flops/CODE.bin; flops/CODE.b64.txt (base64, for
-// hosts that only serve text); and "flops/pack-007.txt#CODE", a text pack with one
+// hosts that only serve text); and "flops/zpack-007.txt#CODE", a text pack with one
 // "CODE base64" line per flop (web-export.mjs packs flops so a host needs few files).
+// Base64 content may be the compressed transport form (see libformat.js).
 const packCache = new Map();
-const b64bytes = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
+const b64bytes = async (t) => {
+  const raw = Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
+  return isPlainFlopFile(raw) ? raw : flopFromTransport(await inflateRaw(raw));
+};
 async function fetchLibText(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`Không tải được ${url}`);
