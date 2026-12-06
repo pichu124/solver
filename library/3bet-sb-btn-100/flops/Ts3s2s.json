@@ -1,0 +1,86 @@
+{
+ "code": "Ts3s2s",
+ "cards": [
+  35,
+  7,
+  3
+ ],
+ "weight": 4,
+ "rank": 1693,
+ "group": "monotone|unpaired|JT|d",
+ "file": "flops/Ts3s2s.bin",
+ "bytes": 25989,
+ "iter": 91,
+ "expl": 0.432,
+ "secs": 59,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.0014,
+   0.8343,
+   0.1643,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.7105,
+   0.2782,
+   0.0113,
+   0.0001
+  ]
+ },
+ "ev": [
+  14.334,
+  8.666
+ ],
+ "eq": [
+  0.5701,
+  0.4299
+ ],
+ "nodes": 12
+}
