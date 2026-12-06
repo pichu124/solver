@@ -1,0 +1,86 @@
+{
+ "code": "Qs6s2s",
+ "cards": [
+  43,
+  19,
+  3
+ ],
+ "weight": 4,
+ "rank": 259,
+ "group": "monotone|unpaired|Q|d",
+ "file": "flops/Qs6s2s.bin",
+ "bytes": 25414,
+ "iter": 81,
+ "expl": 0.472,
+ "secs": 67,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.0051,
+   0.9223,
+   0.0726,
+   0.0001
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.7504,
+   0.2388,
+   0.0107,
+   0.0001
+  ]
+ },
+ "ev": [
+  14.16,
+  8.84
+ ],
+ "eq": [
+  0.5804,
+  0.4196
+ ],
+ "nodes": 12
+}
