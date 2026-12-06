@@ -317,3 +317,7 @@ main.solo { grid-template-columns: minmax(0, 860px); justify-content: center; }
 .tr-end { background: rgba(0, 0, 0, .3); border-radius: 8px; padding: 10px 12px; }
 .tr-end p { margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .tr-end .card { width: 30px; height: 40px; }
+.tr-end p.msg { display: block; font-size: 15px; }
+.tr-log b.st { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-left: 4px; }
+.tr-log .card.mini { height: 20px; padding: 0 4px; font-size: 12px; }
+.tr-acts .card.mini { padding: 0 4px; font-size: 12px; vertical-align: middle; }
