@@ -179,10 +179,19 @@ index 49bd7ce..b6df264 100644
 +    return out;
 +}
 diff --git a/src/tools/CommandLineTool.cpp b/src/tools/CommandLineTool.cpp
-index fbb840a..f02b2dc 100644
+index fbb840a..84be17b 100644
 --- a/src/tools/CommandLineTool.cpp
 +++ b/src/tools/CommandLineTool.cpp
-@@ -169,6 +169,11 @@ void CommandLineTool::processCommand(string input) {
+@@ -141,6 +141,8 @@ void CommandLineTool::processCommand(string input) {
+         this->accuracy = stof(paramstr);
+     }else if(command == "set_allin_threshold"){
+         this->allin_threshold = stof(paramstr);
++    }else if(command == "set_raise_limit"){
++        this->raise_limit = stoi(paramstr);
+     }else if(command == "set_thread_num"){
+         this->thread_number = stoi(paramstr);
+     }else if(command == "build_tree"){
+@@ -169,6 +171,11 @@ void CommandLineTool::processCommand(string input) {
      }else if(command == "dump_result"){
          string output_file = paramstr;
          this->ps.dump_strategy(output_file,this->dump_rounds);

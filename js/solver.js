@@ -479,6 +479,41 @@ export class Solver {
     return res;
   }
 
+  /**
+   * For each card a chance node can deal: equity and EV (share of the pot) of player 0,
+   * and how often the first player to act there bets or raises.
+   */
+  _cardStats(node, board, reach) {
+    const pot = this.P0 + node.inv[0] + node.inv[1];
+    return node.cards.map((c, k) => {
+      const child = node.children[k];
+      const r = reach.map((x) => x.slice());
+      for (let p = 0; p < 2; p++) for (const h of this.cardHands[p][c]) r[p][h] = 0;
+      const b = board.concat([c]);
+      const comp = this._compat(0, r[1]);
+      const e = this._equity(b, 0, r[1]);
+      const v = this._value(child, 0, r[1], 'avg');
+      let sw = 0, se = 0, sv = 0;
+      for (let i = 0; i < this.n[0]; i++) {
+        sw += r[0][i] * comp[i]; se += r[0][i] * e[i]; sv += r[0][i] * v[i];
+      }
+      const st = { c, eq: sw > 0 ? se / sw : NaN, ev: sw > 0 ? (sv / sw + node.inv[0]) / pot : NaN, agg: NaN, actor: -1 };
+      if (child.t === ACTION) {
+        const p = child.player, nA = child.actions.length, n = this.n[p];
+        const avg = Solver.average(child.sum, nA, n);
+        let tot = 0, agg = 0;
+        for (let i = 0; i < n; i++) {
+          const w = r[p][i];
+          tot += w;
+          child.actions.forEach((a, j) => { if (a.kind === 'bet' || a.kind === 'raise' || a.kind === 'allin') agg += w * avg[j * n + i]; });
+        }
+        st.agg = tot > 0 ? agg / tot : NaN;
+        st.actor = p;
+      }
+      return st;
+    });
+  }
+
   /** Walk a path (action indices / dealt cards) and return details for the UI. */
   query(path) {
     if (!this.allocated) this.allocate();
@@ -559,6 +594,7 @@ export class Solver {
     } else if (node.t === CHANCE) {
       out.street = node.street;
       out.cards = node.cards.slice();
+      out.cardStats = this._cardStats(node, board, reach);
     } else if (node.t === FOLD) {
       out.winner = node.winner;
     }
