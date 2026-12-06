@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTO Solver – Poker postflop solver trên trình duyệt</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="logo">♠</span> GTO Solver</h1>
+    <span class="sub">Heads-up NLHE postflop · Discounted CFR · chạy hoàn toàn trong trình duyệt</span>
+  </header>
+
+  <main>
+    <section id="setup" class="panel">
+      <h2>1. Thiết lập spot</h2>
+
+      <div class="range-block" data-player="0">
+        <div class="row">
+          <label for="range0">Range OOP <small>(đi trước)</small></label>
+          <select class="preset" aria-label="Range mẫu OOP"></select>
+          <button type="button" class="btn small edit">Lưới…</button>
+          <span class="combos"></span>
+        </div>
+        <textarea id="range0" spellcheck="false" rows="3"></textarea>
+      </div>
+
+      <div class="range-block" data-player="1">
+        <div class="row">
+          <label for="range1">Range IP <small>(đi sau)</small></label>
+          <select class="preset" aria-label="Range mẫu IP"></select>
+          <button type="button" class="btn small edit">Lưới…</button>
+          <span class="combos"></span>
+        </div>
+        <textarea id="range1" spellcheck="false" rows="3"></textarea>
+      </div>
+
+      <div class="fields">
+        <label class="wide">Board <small>(3–5 lá)</small>
+          <span class="board-input">
+            <input id="board" value="Qs Jh 2h 8d" spellcheck="false" autocomplete="off">
+            <button type="button" class="btn small" data-random="3" title="Flop ngẫu nhiên">🎲3</button>
+            <button type="button" class="btn small" data-random="4" title="Turn ngẫu nhiên">🎲4</button>
+            <button type="button" class="btn small" data-random="5" title="River ngẫu nhiên">🎲5</button>
+          </span>
+        </label>
+        <label>Pot ban đầu <input id="pot" type="number" min="0.1" step="0.5" value="5.5"></label>
+        <label>Stack hiệu dụng <input id="stack" type="number" min="0.1" step="0.5" value="97.5"></label>
+      </div>
+      <div id="board-preview" class="board-preview"></div>
+
+      <details open class="sizes-box">
+        <summary>Size cược <small>(% pot; raise: % pot hoặc "2.5x"; "a" = all-in)</small></summary>
+        <table class="sizes">
+          <thead>
+            <tr><th></th><th>OOP bet</th><th>OOP raise</th><th>IP bet</th><th>IP raise</th></tr>
+          </thead>
+          <tbody>
+            <tr data-street="0"><th>Flop</th>
+              <td><input value="33"></td><td><input value="60"></td><td><input value="33"></td><td><input value="60"></td></tr>
+            <tr data-street="1"><th>Turn</th>
+              <td><input value="50, 100"></td><td><input value="60"></td><td><input value="50, 100"></td><td><input value="60"></td></tr>
+            <tr data-street="2"><th>River</th>
+              <td><input value="50, 100"></td><td><input value="60"></td><td><input value="50, 100"></td><td><input value="60"></td></tr>
+          </tbody>
+        </table>
+        <div class="fields">
+          <label class="check"><input id="addAllIn" type="checkbox" checked> Luôn thêm all-in</label>
+          <label>Ngưỡng all-in <small>(% stack)</small> <input id="allInThreshold" type="number" min="10" max="100" value="80"></label>
+          <label>Số raise tối đa / đường <input id="maxRaises" type="number" min="0" max="6" value="2"></label>
+        </div>
+      </details>
+
+      <div class="fields">
+        <label>Số vòng lặp tối đa <input id="maxIter" type="number" min="1" value="1000"></label>
+        <label>Dừng khi exploitability ≤ <small>(% pot)</small> <input id="target" type="number" min="0" step="0.1" value="0.5"></label>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="solve" class="btn primary">▶ Giải</button>
+        <button type="button" id="stop" class="btn" disabled>■ Dừng</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div class="progress"><div class="bar" id="progress-bar"></div></div>
+      <canvas id="chart" width="600" height="120" hidden></canvas>
+    </section>
+
+    <section id="results" class="panel">
+      <h2>2. Kết quả</h2>
+      <div id="placeholder" class="placeholder">
+        Nhập range, board và size cược rồi bấm <b>Giải</b>.<br>
+        Mẹo: spot river giải trong vài giây; turn mất từ vài chục giây; flop chỉ nên giải với cây cược rất đơn giản.
+      </div>
+      <div id="res" hidden>
+        <nav id="crumbs" class="crumbs" aria-label="Đường đi trong cây"></nav>
+        <div id="nodeinfo" class="nodeinfo"></div>
+        <div id="choices" class="choices"></div>
+        <div id="summary" class="summary"></div>
+        <div class="toolbar">
+          <div class="seg" id="viewSeg" role="group" aria-label="Xem range">
+            <button type="button" data-view="actor" class="on">Người hành động</button>
+            <button type="button" data-view="0">OOP</button>
+            <button type="button" data-view="1">IP</button>
+          </div>
+          <div class="seg" id="modeSeg" role="group" aria-label="Tô màu theo">
+            <button type="button" data-mode="strategy" class="on">Chiến lược</button>
+            <button type="button" data-mode="equity">Equity</button>
+            <button type="button" data-mode="ev">EV</button>
+          </div>
+        </div>
+        <div class="res-body">
+          <div id="grid" class="grid13" aria-label="Lưới 13x13"></div>
+          <div id="detail" class="detail"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Sửa range</h3>
+      <div class="modal-body">
+        <div id="editGrid" class="grid13 edit"></div>
+        <div class="modal-side">
+          <label>Trọng số khi tô: <b id="wval">100%</b>
+            <input id="weight" type="range" min="0" max="100" value="100">
+          </label>
+          <p class="hint">Bấm hoặc kéo chuột trên lưới để tô. Tô lên ô đã có cùng trọng số sẽ xoá ô đó.</p>
+          <div class="row">
+            <button type="button" class="btn small" id="editAll">Chọn hết</button>
+            <button type="button" class="btn small" id="editClear">Xoá hết</button>
+          </div>
+          <div class="combos" id="editCombos"></div>
+          <textarea id="editText" rows="6" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="row end">
+        <button type="button" class="btn" id="editCancel">Huỷ</button>
+        <button type="button" class="btn primary" id="editOk">Áp dụng</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Mã nguồn mở · thuật toán Discounted CFR (Brown &amp; Sandholm 2019) · Range mẫu chỉ mang tính minh hoạ.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
