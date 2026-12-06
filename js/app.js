@@ -1108,7 +1108,11 @@ async function openLibFlop(code) {
   setPsStatus(`Đang mở ${code}…`);
   const r = await fetch(lib.base + f.file);
   if (!r.ok) throw new Error(`Không tải được ${f.file}`);
-  const file = decodeFlopHeader(new Uint8Array(await r.arrayBuffer()));
+  // Hosts that cannot serve binary files get the same bytes as base64 text (*.txt).
+  const bytes = f.file.endsWith('.txt')
+    ? Uint8Array.from(atob((await r.text()).trim()), (c) => c.charCodeAt(0))
+    : new Uint8Array(await r.arrayBuffer());
+  const file = decodeFlopHeader(bytes);
   const board = file.header.board;
   const cfgJ = lib.index.scenario.cfg;
   const hands = [buildHandsFor(cfgJ.ranges[0], board), buildHandsFor(cfgJ.ranges[1], board)];
