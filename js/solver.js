@@ -68,10 +68,15 @@ export class Solver {
     this._cardW = new Float64Array(52);
     this._wO = new Float64Array(Math.max(this.n[0], this.n[1]));
     this._tmpP = new Float64Array(Math.max(this.n[0], this.n[1]));
+    this._maxN = Math.max(this.n[0], this.n[1]);
+    this._pools = [];
+    this._rootOut = [new Float32Array(this.n[0]), new Float32Array(this.n[1])];
 
     const { root, stats } = buildTree(cfg, (b) => this.getContext(b));
     this.root = root;
     this.stats = stats;
+    this._maxA = 1;
+    for (const nd of this.actionNodes()) this._maxA = Math.max(this._maxA, nd.actions.length);
     this.iteration = 0;
     this.allocated = false;
     this.viewOnly = false;
@@ -174,38 +179,56 @@ export class Solver {
     return ctx;
   }
 
-  // Sum of opponent reach over hands compatible with each of player p's hands.
-  _compat(p, rO) {
+  // ---- scratch buffers, one set per recursion depth (no allocation in hot loops)
+  _pool(d) {
+    let b = this._pools[d];
+    if (!b) {
+      const N = this._maxN, A = this._maxA;
+      b = {
+        strat: new Float32Array(A * N),
+        vals: new Float32Array(A * N),
+        cr: new Float32Array(N),
+        r2: new Float32Array(N),
+        v: new Float32Array(N),
+        views: [],
+      };
+      for (let a = 0; a < A; a++) b.views.push(b.vals.subarray(a * N, a * N + N));
+      this._pools[d] = b;
+    }
+    return b;
+  }
+
+  // Sum of opponent reach over hands compatible with each of player p's hands (into out).
+  _compatInto(p, rO, out) {
     const o = 1 - p, hP = this.hands[p], hO = this.hands[o], same = this.same[p];
     const card = this._card;
     card.fill(0);
     let total = 0;
-    for (let k = 0; k < hO.n; k++) {
+    const oc1 = hO.c1, oc2 = hO.c2, nO = hO.n;
+    for (let k = 0; k < nO; k++) {
       const w = rO[k];
       if (w === 0) continue;
-      total += w; card[hO.c1[k]] += w; card[hO.c2[k]] += w;
+      total += w; card[oc1[k]] += w; card[oc2[k]] += w;
     }
-    const res = new Float32Array(hP.n);
-    for (let i = 0; i < hP.n; i++) {
+    const pc1 = hP.c1, pc2 = hP.c2, nP = hP.n;
+    for (let i = 0; i < nP; i++) {
       const s = same[i];
-      res[i] = total - card[hP.c1[i]] - card[hP.c2[i]] + (s >= 0 ? rO[s] : 0);
+      out[i] = total - card[pc1[i]] - card[pc2[i]] + (s >= 0 ? rO[s] : 0);
     }
-    return res;
+    return out;
   }
 
-  _foldValues(p, rO, payoff) {
-    const res = this._compat(p, rO);
-    for (let i = 0; i < res.length; i++) res[i] *= payoff;
-    return res;
+  _compat(p, rO) {
+    return this._compatInto(p, rO, new Float32Array(this.n[p]));
   }
 
   // Showdown values: win * P(weaker) + tie * P(tie) - lose * P(stronger), card-removal aware.
-  _showdownCtx(ctx, p, rO, win, tie, lose) {
+  _showdownCtx(ctx, p, rO, win, tie, lose, out = new Float32Array(this.n[p])) {
     const o = 1 - p, same = this.same[p];
     const strP = ctx.str[p], strO = ctx.str[o], ordP = ctx.order[p], ordO = ctx.order[o];
     const pc1 = ctx.oc1[p], pc2 = ctx.oc2[p], oc1 = ctx.oc1[o], oc2 = ctx.oc2[o];
     const nO = ordO.length, nP = ordP.length;
-    const res = new Float32Array(this.n[p]);
+    out.fill(0, 0, this.n[p]);
     const card = this._card, cardW = this._cardW;
     const wO = this._wO;
     card.fill(0);
@@ -216,9 +239,8 @@ export class Solver {
       if (w === 0) continue;
       total += w; card[oc1[j]] += w; card[oc2[j]] += w;
     }
-    if (total === 0) return res;
+    if (total === 0) return out;
     const tmp = this._tmpP;
-    // Weaker opponent hands (ascending pass).
     cardW.fill(0);
     let acc = 0, j = 0;
     for (let q = 0; q < nP; q++) {
@@ -230,7 +252,6 @@ export class Solver {
       }
       tmp[q] = acc - cardW[pc1[q]] - cardW[pc2[q]];
     }
-    // Stronger opponent hands (descending pass).
     cardW.fill(0);
     acc = 0; j = nO - 1;
     for (let q = nP - 1; q >= 0; q--) {
@@ -245,47 +266,34 @@ export class Solver {
       const sm = same[h];
       const compat = total - card[pc1[q]] - card[pc2[q]] + (sm >= 0 ? rO[sm] : 0);
       const weaker = tmp[q];
-      res[h] = win * weaker + tie * (compat - weaker - stronger) - lose * stronger;
+      out[h] = win * weaker + tie * (compat - weaker - stronger) - lose * stronger;
     }
-    return res;
+    return out;
+  }
+
+  _terminalInto(node, p, rO, out) {
+    if (node.t === FOLD) {
+      const payoff = node.winner === p ? this.P0 + node.inv[1 - p] : -node.inv[p];
+      this._compatInto(p, rO, out);
+      const n = this.n[p];
+      for (let i = 0; i < n; i++) out[i] *= payoff;
+      return out;
+    }
+    const inv = node.inv[p];
+    return this._showdownCtx(node.ctx, p, rO, this.P0 + inv, this.P0 / 2, inv, out);
   }
 
   _terminal(node, p, rO) {
-    if (node.t === FOLD) {
-      const payoff = node.winner === p ? this.P0 + node.inv[1 - p] : -node.inv[p];
-      return this._foldValues(p, rO, payoff);
-    }
-    const inv = node.inv[p];
-    return this._showdownCtx(node.ctx, p, rO, this.P0 + inv, this.P0 / 2, inv);
+    return this._terminalInto(node, p, rO, new Float32Array(this.n[p]));
   }
 
-  _chance(node, p, rO, recurse) {
-    const o = 1 - p, nP = this.n[p];
-    const res = new Float32Array(nP);
-    const cP = this.cardHands[p], cO = this.cardHands[o];
-    for (let k = 0; k < node.cards.length; k++) {
-      const c = node.cards[k];
-      const nrO = rO.slice();
-      const lo = cO[c];
-      for (let j = 0; j < lo.length; j++) nrO[lo[j]] = 0;
-      if (isZero(nrO)) continue;
-      const v = recurse(node.children[k], nrO, c);
-      const lp = cP[c];
-      for (let j = 0; j < lp.length; j++) v[lp[j]] = 0;
-      for (let i = 0; i < nP; i++) res[i] += v[i];
-    }
-    const f = node.factor;
-    for (let i = 0; i < nP; i++) res[i] *= f;
-    return res;
-  }
-
-  static regretMatch(regret, nA, n) {
-    const strat = new Float32Array(nA * n);
+  static regretMatchInto(regret, nA, n, strat) {
     for (let i = 0; i < n; i++) {
       let sum = 0;
       for (let a = 0; a < nA; a++) { const r = regret[a * n + i]; if (r > 0) sum += r; }
       if (sum > 0) {
-        for (let a = 0; a < nA; a++) { const r = regret[a * n + i]; strat[a * n + i] = r > 0 ? r / sum : 0; }
+        const inv = 1 / sum;
+        for (let a = 0; a < nA; a++) { const r = regret[a * n + i]; strat[a * n + i] = r > 0 ? r * inv : 0; }
       } else {
         const u = 1 / nA;
         for (let a = 0; a < nA; a++) strat[a * n + i] = u;
@@ -294,67 +302,119 @@ export class Solver {
     return strat;
   }
 
-  static average(sum, nA, n) {
-    const strat = new Float32Array(nA * n);
+  static regretMatch(regret, nA, n) {
+    return Solver.regretMatchInto(regret, nA, n, new Float32Array(nA * n));
+  }
+
+  static averageInto(sum, nA, n, strat) {
     for (let i = 0; i < n; i++) {
       let s = 0;
       for (let a = 0; a < nA; a++) s += sum[a * n + i];
-      if (s > 0) for (let a = 0; a < nA; a++) strat[a * n + i] = sum[a * n + i] / s;
+      if (s > 0) { const inv = 1 / s; for (let a = 0; a < nA; a++) strat[a * n + i] = sum[a * n + i] * inv; }
       else for (let a = 0; a < nA; a++) strat[a * n + i] = 1 / nA;
     }
     return strat;
   }
 
-  // One CFR traversal for player p. rP/rO are reach vectors; returns counterfactual values.
-  _cfr(node, p, rP, rO) {
-    if (node.t === FOLD || node.t === SHOWDOWN) return this._terminal(node, p, rO);
-    if (node.t === CHANCE) {
-      const cP = this.cardHands[p];
-      return this._chance(node, p, rO, (child, nrO, c) => {
-        const nrP = rP.slice();
+  static average(sum, nA, n) {
+    return Solver.averageInto(sum, nA, n, new Float32Array(nA * n));
+  }
+
+  /**
+   * Shared recursion. kind 0 = CFR update for player p, 1 = best response, 2 = average-strategy value.
+   * Writes counterfactual values for p's hands into out.
+   */
+  _walk(kind, node, p, rP, rO, out, d) {
+    const t = node.t;
+    if (t === FOLD || t === SHOWDOWN) return this._terminalInto(node, p, rO, out);
+    const nP = this.n[p];
+    const B = this._pool(d);
+    if (t === CHANCE) {
+      const o = 1 - p;
+      const cP = this.cardHands[p], cO = this.cardHands[o];
+      const nO = this.n[o];
+      const nrO = B.cr, nrP = B.r2, v = B.v;
+      out.fill(0, 0, nP);
+      const cards = node.cards, kids = node.children;
+      for (let k = 0; k < cards.length; k++) {
+        const c = cards[k];
+        for (let i = 0; i < nO; i++) nrO[i] = rO[i];
+        const lo = cO[c];
+        for (let j = 0; j < lo.length; j++) nrO[lo[j]] = 0;
+        let any = false;
+        for (let i = 0; i < nO; i++) if (nrO[i] !== 0) { any = true; break; }
+        if (!any) continue;
         const lp = cP[c];
-        for (let j = 0; j < lp.length; j++) nrP[lp[j]] = 0;
-        return this._cfr(child, p, nrP, nrO);
-      });
+        if (kind === 0) {
+          for (let i = 0; i < nP; i++) nrP[i] = rP[i];
+          for (let j = 0; j < lp.length; j++) nrP[lp[j]] = 0;
+        }
+        this._walk(kind, kids[k], p, nrP, nrO, v, d + 1);
+        for (let j = 0; j < lp.length; j++) v[lp[j]] = 0;
+        for (let i = 0; i < nP; i++) out[i] += v[i];
+      }
+      const f = node.factor;
+      for (let i = 0; i < nP; i++) out[i] *= f;
+      return out;
     }
     const nA = node.actions.length;
     const n = this.n[node.player];
-    const strat = Solver.regretMatch(node.regret, nA, n);
+    const strat = B.strat;
+    if (kind === 0) Solver.regretMatchInto(node.regret, nA, n, strat);
+    else Solver.averageInto(node.sum, nA, n, strat);
+    const kids = node.children;
+
     if (node.player === p) {
-      const res = new Float32Array(n);
-      const vals = new Array(nA);
-      for (let a = 0; a < nA; a++) {
-        const cr = new Float32Array(n);
-        const off = a * n;
-        for (let i = 0; i < n; i++) cr[i] = rP[i] * strat[off + i];
-        const v = this._cfr(node.children[a], p, cr, rO);
-        vals[a] = v;
-        for (let i = 0; i < n; i++) res[i] += strat[off + i] * v[i];
+      const views = B.views;
+      if (kind === 0) {
+        const cr = B.cr;
+        for (let a = 0; a < nA; a++) {
+          const off = a * n;
+          for (let i = 0; i < n; i++) cr[i] = rP[i] * strat[off + i];
+          this._walk(0, kids[a], p, cr, rO, views[a], d + 1);
+        }
+      } else {
+        for (let a = 0; a < nA; a++) this._walk(kind, kids[a], p, null, rO, views[a], d + 1);
       }
-      const regret = node.regret, sum = node.sum;
-      const at = this.alphaT, bt = this.betaT, gt = this.gammaT;
-      for (let a = 0; a < nA; a++) {
-        const v = vals[a], off = a * n;
+      if (kind === 1) {
         for (let i = 0; i < n; i++) {
-          const r = regret[off + i];
-          regret[off + i] = r * (r > 0 ? at : bt) + v[i] - res[i];
-          sum[off + i] = sum[off + i] * gt + rP[i] * strat[off + i];
+          let m = views[0][i];
+          for (let a = 1; a < nA; a++) { const x = views[a][i]; if (x > m) m = x; }
+          out[i] = m;
+        }
+        return out;
+      }
+      for (let i = 0; i < n; i++) {
+        let s = 0;
+        for (let a = 0; a < nA; a++) s += strat[a * n + i] * views[a][i];
+        out[i] = s;
+      }
+      if (kind === 0) {
+        const regret = node.regret, sum = node.sum;
+        const at = this.alphaT, bt = this.betaT, gt = this.gammaT;
+        for (let a = 0; a < nA; a++) {
+          const v = views[a], off = a * n;
+          for (let i = 0; i < n; i++) {
+            const r = regret[off + i];
+            regret[off + i] = r * (r > 0 ? at : bt) + v[i] - out[i];
+            sum[off + i] = sum[off + i] * gt + rP[i] * strat[off + i];
+          }
         }
       }
-      return res;
+      return out;
     }
-    const nP = this.n[p];
-    const res = new Float32Array(nP);
+
+    const cr = B.cr, v = B.v;
+    out.fill(0, 0, nP);
     for (let a = 0; a < nA; a++) {
-      const cr = new Float32Array(n);
       const off = a * n;
       let any = false;
       for (let i = 0; i < n; i++) { const x = rO[i] * strat[off + i]; cr[i] = x; if (x !== 0) any = true; }
       if (!any) continue;
-      const v = this._cfr(node.children[a], p, rP, cr);
-      for (let i = 0; i < nP; i++) res[i] += v[i];
+      this._walk(kind, kids[a], p, rP, cr, v, d + 1);
+      for (let i = 0; i < nP; i++) out[i] += v[i];
     }
-    return res;
+    return out;
   }
 
   /**
@@ -362,34 +422,8 @@ export class Solver {
    * mode 'br': p best-responds; mode 'avg': p also plays the average strategy.
    */
   _value(node, p, rO, mode) {
-    if (node.t === FOLD || node.t === SHOWDOWN) return this._terminal(node, p, rO);
-    if (node.t === CHANCE) return this._chance(node, p, rO, (child, nrO) => this._value(child, p, nrO, mode));
-    const nA = node.actions.length;
-    const n = this.n[node.player];
-    const strat = Solver.average(node.sum, nA, n);
-    if (node.player === p) {
-      const res = new Float32Array(n);
-      if (mode === 'br') res.fill(-Infinity);
-      for (let a = 0; a < nA; a++) {
-        const v = this._value(node.children[a], p, rO, mode);
-        const off = a * n;
-        if (mode === 'br') for (let i = 0; i < n; i++) { if (v[i] > res[i]) res[i] = v[i]; }
-        else for (let i = 0; i < n; i++) res[i] += strat[off + i] * v[i];
-      }
-      return res;
-    }
-    const nP = this.n[p];
-    const res = new Float32Array(nP);
-    for (let a = 0; a < nA; a++) {
-      const cr = new Float32Array(n);
-      const off = a * n;
-      let any = false;
-      for (let i = 0; i < n; i++) { const x = rO[i] * strat[off + i]; cr[i] = x; if (x !== 0) any = true; }
-      if (!any) continue;
-      const v = this._value(node.children[a], p, cr, mode);
-      for (let i = 0; i < nP; i++) res[i] += v[i];
-    }
-    return res;
+    const out = new Float32Array(this.n[p]);
+    return this._walk(mode === 'br' ? 1 : 2, node, p, null, rO, out, 0);
   }
 
   iterate() {
@@ -401,7 +435,7 @@ export class Solver {
     this.betaT = DCFR_BETA;
     this.gammaT = Math.pow(t / (t + 1), DCFR_GAMMA);
     for (let p = 0; p < 2; p++) {
-      this._cfr(this.root, p, this.hands[p].w.slice(), this.hands[1 - p].w);
+      this._walk(0, this.root, p, this.hands[p].w, this.hands[1 - p].w, this._rootOut[p], 0);
     }
     this.iteration++;
   }

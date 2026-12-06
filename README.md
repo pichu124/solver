@@ -15,6 +15,8 @@ trong một Web Worker ngay trên máy bạn.
   ngưỡng tự all-in, số lần raise tối đa.
 - **Lưu lời giải**: tự lưu vào thư viện trong trình duyệt sau khi giải xong; bấm Giải đúng spot
   đã lưu sẽ mở ngay thay vì giải lại. Tải về / mở lời giải dưới dạng file `.zip` để chia sẻ.
+- **Thư viện flop giải sẵn**: tab riêng, xem ngay chiến lược flop của tình huống phổ biến mà không
+  phải giải; bảng tổng hợp tần suất theo flop, lọc theo kết cấu board.
 - Duyệt cây lời giải: chiến lược theo từng ô/combo, tần suất từng hành động, **EV** và **equity**
   từng combo, EV từng hành động, chọn lá turn/river.
 
@@ -41,8 +43,9 @@ Trên một CPU laptop phổ thông (đơn luồng):
 | Spot | Cây cược | Bộ nhớ | Thời gian |
 |---|---|---|---|
 | River, ~500 combo mỗi bên | 2 size + all-in, 2 raise | < 1 MB | vài giây tới < 0.5% pot |
-| Turn, ~500 combo mỗi bên | 2 size + all-in, 2 raise | ~120–160 MB | ~0.5–1 giây/vòng; vài trăm vòng cho kết quả tốt |
-| Flop, ~500 combo mỗi bên | 1 size + all-in | ~1.7 GB | quá chậm, nên thu hẹp range |
+| Turn, ~500 combo mỗi bên | 2 size + all-in, 2 raise | ~120–160 MB | ~0.3–0.5 giây/vòng; vài trăm vòng cho kết quả tốt |
+| Flop pot 3-bet, ~100 combo mỗi bên | 2 size flop, 1 size turn/river | ~400 MB | ~2 giây/vòng, ~50–60 vòng tới 1,5% pot |
+| Flop pot đơn, ~500 combo mỗi bên | 1 size + all-in | ~1.7 GB | rất chậm, nên thu hẹp range |
 
 Muốn giải flop: thu hẹp range (ví dụ pot 3-bet), giảm size cược và số lần raise. Ứng dụng báo trước
 dung lượng RAM cần và từ chối cây cần trên 2 GB.
@@ -58,6 +61,33 @@ dung lượng RAM cần và từ chối cây cần trên 2 GB.
   của mọi nút, mỗi (hành động, tay bài) 1 byte.
 - Lời giải đã mở chỉ để xem (không lưu regret); muốn giải tiếp thì bấm giải lại.
 - Dung lượng: spot river vài chục KB; spot turn khoảng 5–8 MB (so với ~120 MB RAM khi giải).
+
+## Thư viện flop giải sẵn
+
+Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trước cho một tình huống cố định, xem tức thì.
+
+- 22.100 flop gộp theo đối xứng chất còn **1.755 flop đại diện** (`js/flops.js`). Flop được giải theo
+  thứ tự ưu tiên: các nhóm kết cấu (số chất, có đôi, lá cao, liên kết) xen kẽ theo tỷ lệ xuất hiện, nên
+  N flop đầu tiên luôn là một tập con cân đối. Số liệu trung bình được tính theo trọng số của nhóm.
+- Mỗi flop lưu **mọi quyết định trên flop** (chiến lược, EV, equity từng combo, EV từng hành động),
+  khoảng 20 KB/flop. Turn/river không lưu; có nút đưa spot sang tab Tự giải.
+- Tình huống hiện có: **Pot 3-bet, BB 3-bet vs BTN call, 100bb** (`js/scenarios.js`), tạo với mục tiêu
+  exploitability 1,5% pot.
+
+### Tạo hoặc mở rộng thư viện
+
+```bash
+node scripts/build-library.mjs --scenario 3bet-bb-btn-100 --count 300 --workers 8
+```
+
+- `--count N`: giải N flop đầu tiên theo thứ tự ưu tiên; flop đã có được bỏ qua, nên chạy lại với số
+  lớn hơn để mở rộng (dừng giữa chừng không mất gì). `--count 1755` = toàn bộ.
+- `--workers W`: số luồng (mỗi luồng ~400–500 MB RAM với tình huống 3-bet).
+- `--target`, `--max-iter`: độ chính xác (% pot) và số vòng tối đa mỗi flop.
+- Thời gian tham khảo: ~2 phút/flop/luồng trên CPU 2,3 GHz. Toàn bộ 1.755 flop với 8 luồng mất khoảng
+  7–8 giờ.
+- Thêm tình huống mới: khai báo trong `js/scenarios.js` rồi chạy script với `--scenario` tương ứng.
+  Range rộng (pot đơn BTN vs BB) tốn hơn khoảng 20–30 lần, nên cần máy mạnh hoặc cây cược đơn giản.
 
 ## Quy ước
 
@@ -77,14 +107,19 @@ dung lượng RAM cần và từ chối cây cần trên 2 GB.
 | `js/worker.js` | Web Worker chạy solver, xuất/nhập lời giải |
 | `js/storage.js` | Định dạng file lời giải, zip, nhận diện spot |
 | `js/library.js` | Thư viện lời giải trong IndexedDB |
+| `js/flops.js` | 1.755 flop đại diện, kết cấu, thứ tự ưu tiên |
+| `js/scenarios.js` | Tình huống của thư viện giải sẵn |
+| `js/libformat.js`, `js/libbuild.js` | Định dạng file thư viện, trích xuất từ solver |
+| `scripts/build-library.mjs` | Script tạo thư viện (đa luồng, chạy tiếp được) |
+| `library/` | Dữ liệu thư viện giải sẵn |
 | `js/app.js`, `index.html`, `css/style.css` | Giao diện |
-| `test/` | Test bộ đánh giá bài, range, hội tụ về cân bằng lý thuyết, lưu/mở lời giải |
+| `test/` | Test bộ đánh giá bài, range, hội tụ về cân bằng lý thuyết, lưu/mở lời giải, thư viện |
 
 ## Hướng phát triển
 
 - Đối xứng chất (suit isomorphism) để giảm cây ở board đồng chất / hai chất.
 - Nén bộ nhớ (16-bit) và WebAssembly SIMD / đa luồng để giải flop nhanh hơn.
-- Thư viện lời giải giải sẵn cho các spot phổ biến; so sánh nhiều size cược.
+- Thêm tình huống cho thư viện giải sẵn; giải tiếp turn/river từ range của thư viện (hướng 3).
 
 ## Dự án tương tự trên GitHub
 

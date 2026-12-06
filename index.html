@@ -10,6 +10,10 @@
   <header>
     <h1><span class="logo">♠</span> GTO Solver</h1>
     <span class="sub">Heads-up NLHE postflop · Discounted CFR · chạy hoàn toàn trong trình duyệt</span>
+    <nav class="tabs" aria-label="Chế độ">
+      <button type="button" data-tab="setup" class="on">Tự giải</button>
+      <button type="button" data-tab="presolved">Thư viện flop giải sẵn</button>
+    </nav>
   </header>
 
   <main>
@@ -99,6 +103,38 @@
         <div id="libStatus" class="status"></div>
         <div id="libList" class="lib-list"></div>
       </details>
+    </section>
+
+    <section id="presolved" class="panel" hidden>
+      <h2>Thư viện flop giải sẵn</h2>
+      <label>Tình huống
+        <select id="psScenario"></select>
+      </label>
+      <div id="psInfo" class="ps-info"></div>
+      <div class="fields ps-filters">
+        <label>Chất
+          <select id="psSuit">
+            <option value="all">Tất cả</option><option value="rainbow">3 chất (rainbow)</option>
+            <option value="twotone">2 chất (two-tone)</option><option value="monotone">1 chất (monotone)</option>
+          </select>
+        </label>
+        <label>Đôi
+          <select id="psPair">
+            <option value="all">Tất cả</option><option value="unpaired">Không đôi</option><option value="paired">Có đôi / sám</option>
+          </select>
+        </label>
+        <label>Lá cao nhất
+          <select id="psHigh">
+            <option value="all">Tất cả</option><option value="A">A</option><option value="K">K</option>
+            <option value="Q">Q</option><option value="JT">J–T</option><option value="low">9 trở xuống</option>
+          </select>
+        </label>
+      </div>
+      <div id="psAgg" class="ps-agg"></div>
+      <div id="psStatus" class="status"></div>
+      <div class="ps-table-wrap">
+        <table id="psTable" class="ps-table"></table>
+      </div>
     </section>
 
     <section id="results" class="panel">

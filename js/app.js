@@ -6,6 +6,9 @@ import { parseRange, formatRange, countCombos, PRESETS } from './range.js';
 import { parseSizes, actionLabel, STREET_NAMES } from './tree.js';
 import { cfgKeyString, hashString } from './storage.js';
 import * as library from './library.js';
+import { texture } from './flops.js';
+import { decodeFlopHeader, decodeFlopNode } from './libformat.js';
+import { scenarioUi } from './scenarios.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -198,6 +201,8 @@ function setBusy(busy) {
 
 function newWorker() {
   if (state.worker) state.worker.terminate();
+  state.libFile = null;
+  lib.code = null;
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   state.worker = worker;
   state.pending = new Map();
@@ -387,6 +392,7 @@ function metaFromHeader(h, size) {
 }
 
 async function exportCurrent() {
+  if (state.libFile) throw new Error('Đang xem flop từ thư viện giải sẵn, không cần lưu lại.');
   if (!state.worker || !state.hands) throw new Error('Chưa có lời giải. Hãy bấm Giải trước.');
   if (state.solving) throw new Error('Đang giải, hãy đợi xong hoặc bấm Dừng.');
   return workerRequest({ type: 'export' });
@@ -591,6 +597,11 @@ function drawChart() {
 }
 
 function query() {
+  if (state.libFile) {
+    state.node = libNode(state.path);
+    renderNode();
+    return;
+  }
   if (!state.worker) return;
   state.queryId++;
   // Block further clicks until the node arrives, so labels always match the path.
@@ -616,6 +627,8 @@ function viewer() {
 function renderNode() {
   const n = state.node;
   renderCrumbs();
+  $('.toolbar').hidden = n.type === 'libend';
+  if (n.type === 'libend') { renderLibEnd(n); return; }
   renderInfo(n);
   renderChoices(n);
   renderSummary(n);
@@ -951,11 +964,251 @@ function initEditor() {
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#modal').hidden = true; });
 }
 
+// ---------------------------------------------------------------- pre-solved flop library
+const lib = { manifest: null, entry: null, index: null, base: '', weights: null, file: null, code: null, sort: { key: 'rank', dir: 1 } };
+
+function setPsStatus(msg, isError = false) {
+  const el = $('#psStatus');
+  el.textContent = msg;
+  el.classList.toggle('error', isError);
+}
+
+function switchTab(tab) {
+  $$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+  $('#setup').hidden = tab !== 'setup';
+  $('#presolved').hidden = tab !== 'presolved';
+  if (tab === 'presolved' && !lib.manifest) loadManifest();
+}
+
+async function fetchJSON(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`Không tải được ${url} (${r.status})`);
+  return r.json();
+}
+
+async function loadManifest() {
+  setPsStatus('Đang tải danh sách thư viện…');
+  try {
+    lib.manifest = await fetchJSON('library/index.json');
+  } catch (err) {
+    setPsStatus('Chưa có thư viện giải sẵn. Tạo bằng: node scripts/build-library.mjs', true);
+    return;
+  }
+  const sel = $('#psScenario');
+  sel.innerHTML = lib.manifest.scenarios.map((s, i) => `<option value="${i}">${esc(s.name)} · ${s.count} flop</option>`).join('');
+  await loadScenario(0);
+}
+
+async function loadScenario(i) {
+  const entry = lib.manifest.scenarios[i];
+  lib.entry = entry;
+  lib.base = 'library/' + entry.path.replace(/[^/]*$/, '');
+  setPsStatus('Đang tải chỉ mục…');
+  lib.index = await fetchJSON('library/' + entry.path);
+  // Each solved flop stands for its texture group's share of all 22,100 flops.
+  const perGroup = {};
+  for (const f of lib.index.flops) perGroup[f.group] = (perGroup[f.group] || 0) + 1;
+  lib.weights = new Map(lib.index.flops.map((f) => [f.code, lib.index.groups[f.group] / perGroup[f.group]]));
+  const coveredRaw = Object.keys(perGroup).reduce((s, g) => s + lib.index.groups[g], 0);
+  const sc = lib.index.scenario;
+  const sizes = sc.sizes.map((s, k) => `${STREET_NAMES[k]}: bet ${esc(s.bet)} / raise ${esc(s.raise)}`).join(' · ');
+  $('#psInfo').innerHTML = `${esc(sc.desc)}<br>` +
+    `<b>OOP</b> ${esc(sc.oop.label)}: <code>${esc(sc.oop.range)}</code><br>` +
+    `<b>IP</b> ${esc(sc.ip.label)}: <code>${esc(sc.ip.range)}</code><br>` +
+    `Size: ${sizes}${sc.addAllIn ? ' · luôn có all-in' : ''} · tối đa ${sc.maxRaises} raise/đường<br>` +
+    `<b>${lib.index.flops.length}</b>/${lib.index.totalFlops} flop đã giải (nhóm kết cấu phủ ${((coveredRaw / lib.index.totalWeight) * 100).toFixed(0)}% số flop) · ` +
+    `exploitability mục tiêu ${lib.index.settings ? lib.index.settings.target : '?'}% pot`;
+  setPsStatus('');
+  renderPsTable();
+}
+
+function psFiltered() {
+  const fs = $('#psSuit').value, fp = $('#psPair').value, fh = $('#psHigh').value;
+  return lib.index.flops.filter((f) => {
+    const t = texture(f.cards);
+    if (fs !== 'all' && t.suit !== fs) return false;
+    if (fp === 'unpaired' && t.pair !== 'unpaired') return false;
+    if (fp === 'paired' && t.pair === 'unpaired') return false;
+    if (fh !== 'all' && t.high !== fh) return false;
+    return true;
+  });
+}
+
+function miniBar(actions, freq) {
+  const colors = actionColors(actions);
+  return `<div class="mini-bar" title="${actions.map((a, i) => `${actionLabel(a)} ${pct(freq[i])}`).join(' · ')}">` +
+    freq.map((f, i) => (f > 0.002 ? `<div style="width:${f * 100}%;background:${colors[i]}"></div>` : '')).join('') + '</div>';
+}
+
+function aggBar(title, actions, freq) {
+  const colors = actionColors(actions);
+  return `<div><span class="lbl">${title}</span><div class="freqbar">` + freq.map((f, i) =>
+    f > 0.002 ? `<div style="width:${f * 100}%;background:${colors[i]}" title="${actionLabel(actions[i])}: ${pct(f)}">${f > 0.1 ? actionLabel(actions[i]) + ' ' + pct(f, 0) : ''}</div>` : '',
+  ).join('') + '</div></div>';
+}
+
+function renderPsTable() {
+  const rows = psFiltered();
+  const W = lib.weights;
+  const aggressive = (s) => s.freq.reduce((acc, f, i) => acc + (s.actions[i].kind === 'check' ? 0 : f), 0);
+  // Weighted aggregates over the filtered flops.
+  let html = '';
+  if (rows.length) {
+    const sumW = rows.reduce((s, f) => s + W.get(f.code), 0);
+    const avg = (get) => rows.reduce((s, f) => s + W.get(f.code) * get(f), 0) / sumW;
+    const rootActs = rows[0].root.actions;
+    const rootF = rootActs.map((_, i) => avg((f) => f.root.freq[i]));
+    html += aggBar(`OOP (${esc(lib.index.scenario.oop.label)}) hành động đầu tiên, trung bình ${rows.length} flop:`, rootActs, rootF);
+    const withIp = rows.filter((f) => f.ipCheck);
+    if (withIp.length) {
+      const ipActs = withIp[0].ipCheck.actions;
+      const sw = withIp.reduce((s, f) => s + W.get(f.code), 0);
+      const ipF = ipActs.map((_, i) => withIp.reduce((s, f) => s + W.get(f.code) * f.ipCheck.freq[i], 0) / sw);
+      html += aggBar(`IP (${esc(lib.index.scenario.ip.label)}) khi OOP check:`, ipActs, ipF);
+    }
+    html += `<div class="lbl">Equity OOP trung bình <b>${pct(avg((f) => f.eq[0]))}</b> · EV OOP <b>${fmt(avg((f) => f.ev[0]))}</b> / pot ${fmt(lib.index.scenario.pot, 1)}</div>`;
+  } else {
+    html = '<span class="hint">Không có flop nào khớp bộ lọc.</span>';
+  }
+  $('#psAgg').innerHTML = html;
+
+  const keyFns = {
+    rank: (f) => f.rank,
+    board: (f) => -(f.cards[0] * 2704 + f.cards[1] * 52 + f.cards[2]),
+    check: (f) => f.root.freq[0],
+    bet: (f) => aggressive(f.root),
+    ip: (f) => (f.ipCheck ? aggressive(f.ipCheck) : -1),
+    eq: (f) => f.eq[0],
+    ev: (f) => f.ev[0],
+  };
+  const { key, dir } = lib.sort;
+  const sorted = rows.slice().sort((a, b) => (keyFns[key](a) - keyFns[key](b)) * dir);
+  const th = (k, label) => `<th data-k="${k}" class="${key === k ? 'sorted' : ''}">${label}${key === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+  $('#psTable').innerHTML = `<thead><tr>${th('board', 'Flop')}${th('bet', 'OOP')}${th('check', 'Check')}${th('ip', 'IP khi bị check')}${th('eq', 'Eq OOP')}${th('ev', 'EV OOP')}</tr></thead><tbody>` +
+    sorted.map((f) => `<tr data-code="${esc(f.code)}" class="${f.code === lib.code ? 'cur' : ''}">
+      <td><span class="ps-flop">${f.cards.map((c) => cardHTML(c, 'mini')).join('')}</span></td>
+      <td>${miniBar(f.root.actions, f.root.freq)}</td>
+      <td class="num">${pct(f.root.freq[0], 0)}</td>
+      <td>${f.ipCheck ? miniBar(f.ipCheck.actions, f.ipCheck.freq) : '–'}</td>
+      <td class="num">${pct(f.eq[0])}</td>
+      <td class="num">${fmt(f.ev[0])}</td></tr>`).join('') + '</tbody>';
+}
+
+function buildHandsFor(sparseRange, board) {
+  const combo = [], w = [];
+  for (const [idx, weight] of sparseRange) {
+    const a = COMBO_CARDS[idx * 2], b = COMBO_CARDS[idx * 2 + 1];
+    if (weight > 0 && !board.includes(a) && !board.includes(b)) { combo.push(idx); w.push(weight); }
+  }
+  return { combo, w };
+}
+
+async function openLibFlop(code) {
+  const f = lib.index.flops.find((x) => x.code === code);
+  setPsStatus(`Đang mở ${code}…`);
+  const r = await fetch(lib.base + f.file);
+  if (!r.ok) throw new Error(`Không tải được ${f.file}`);
+  const file = decodeFlopHeader(new Uint8Array(await r.arrayBuffer()));
+  const board = file.header.board;
+  const cfgJ = lib.index.scenario.cfg;
+  const hands = [buildHandsFor(cfgJ.ranges[0], board), buildHandsFor(cfgJ.ranges[1], board)];
+  if (hands[0].combo.length !== file.header.hands[0] || hands[1].combo.length !== file.header.hands[1]) {
+    throw new Error('File flop không khớp với range của tình huống');
+  }
+  if (state.worker && state.solving) throw new Error('Solver đang chạy, hãy dừng trước');
+  file.cache = new Map();
+  lib.file = file;
+  lib.code = code;
+  state.libFile = file;
+  state.hands = hands;
+  state.handIndex = hands.map((h) => {
+    const idx = new Int32Array(NUM_COMBOS).fill(-1);
+    h.combo.forEach((c, k) => { idx[c] = k; });
+    return idx;
+  });
+  state.cfg = { pot: lib.index.scenario.pot, stack: lib.index.scenario.stack, board };
+  setPsStatus(`${code}: ${f.iter} vòng, exploitability ${f.expl.toFixed(2)}% pot · lượt flop có sẵn, turn/river cần giải thêm.`);
+  $$('#psTable tr').forEach((tr) => tr.classList.toggle('cur', tr.dataset.code === code));
+  showResults();
+}
+
+function libDecoded(k) {
+  const file = state.libFile;
+  if (!file.cache.has(k)) file.cache.set(k, decodeFlopNode(file, k));
+  return file.cache.get(k);
+}
+
+function libNode(path) {
+  const file = state.libFile, H = file.header;
+  const reach = state.hands.map((h) => Float32Array.from(h.w));
+  let k = 0;
+  for (let s = 0; s < path.length; s++) {
+    const nd = H.nodes[k];
+    const d = libDecoded(k);
+    const n = reach[nd.player].length;
+    const a = path[s];
+    for (let i = 0; i < n; i++) reach[nd.player][i] *= d.strategy[a * n + i];
+    const kid = nd.kids[a];
+    if (kid.k !== 'n') {
+      const lastActor = nd.player;
+      return { type: 'libend', kind: kid.k, winner: kid.w, actor: lastActor, board: H.board, reach };
+    }
+    k = kid.i;
+  }
+  const nd = H.nodes[k];
+  const d = libDecoded(k);
+  return {
+    type: 'action', board: H.board, reach, inv: nd.inv, pot: nd.pot, stacks: nd.stacks,
+    ev: d.ev, eq: d.eq, summary: nd.summary, player: nd.player, street: nd.street,
+    actions: nd.actions, strategy: d.strategy, actionEv: d.actionEv,
+  };
+}
+
+function renderLibEnd(n) {
+  let msg;
+  if (n.kind === 'f') msg = `${PLAYER[1 - n.winner]} fold – ${PLAYER[n.winner]} thắng pot.`;
+  else if (n.kind === 'c') msg = 'Lượt flop kết thúc. Turn và river không lưu trong thư viện (chỉ lưu các quyết định trên flop).';
+  else msg = 'Hai bên all-in, chia bài tới showdown.';
+  $('#nodeinfo').innerHTML = `<div class="board">${n.board.map((c) => cardHTML(c)).join('')}</div><span class="who">Kết thúc phần có trong thư viện</span>`;
+  $('#choices').innerHTML = `<div class="libend">${msg}<br>
+    <button type="button" class="btn small" id="libToSolver">Mở spot này trong tab Tự giải</button>
+    <span class="hint">(giải lại toàn bộ cây từ flop, sẽ chậm)</span></div>`;
+  $('#libToSolver').addEventListener('click', libToSolver);
+  $('#summary').innerHTML = '';
+  $('#grid').innerHTML = '';
+  $('#detail').innerHTML = '';
+}
+
+function libToSolver() {
+  const sc = lib.index.scenario;
+  applySnapshot(scenarioUi(sc, boardText(state.cfg.board).replace(/(..)(?=.)/g, '$1 ')));
+  switchTab('setup');
+  setStatus('Đã điền spot từ thư viện vào form. Lưu ý: giải cả cây từ flop sẽ mất nhiều phút.');
+}
+
+function initPresolved() {
+  $$('.tabs button').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  $('#psScenario').addEventListener('change', (e) => loadScenario(+e.target.value).catch((err) => setPsStatus(err.message, true)));
+  for (const id of ['#psSuit', '#psPair', '#psHigh']) $(id).addEventListener('change', () => lib.index && renderPsTable());
+  $('#psTable').addEventListener('click', (e) => {
+    const th = e.target.closest('th[data-k]');
+    if (th) {
+      const k = th.dataset.k;
+      lib.sort = { key: k, dir: lib.sort.key === k ? -lib.sort.dir : (k === 'board' || k === 'rank' ? 1 : -1) };
+      renderPsTable();
+      return;
+    }
+    const tr = e.target.closest('tr[data-code]');
+    if (tr) openLibFlop(tr.dataset.code).catch((err) => setPsStatus(err.message, true));
+  });
+}
+
 // ---------------------------------------------------------------- init
 initRangeBlocks();
 initResults();
 initEditor();
 initLibrary();
+initPresolved();
 updateBoardPreview();
 $('#board').addEventListener('input', updateBoardPreview);
 $$('[data-random]').forEach((b) => b.addEventListener('click', () => randomBoard(+b.dataset.random)));
