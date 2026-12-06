@@ -90,3 +90,80 @@ export function decodeFlopNode(file, k) {
   for (let i = 0; i < actionEv.length; i++) actionEv[i] = rd16();
   return { strategy, ev, eq, actionEv };
 }
+
+// Transport form for hosting (web-export.mjs): the header region stays as is, then
+// every u8 field of every node, then the i16 fields as per-array deltas split into
+// a low-byte plane and a high-byte plane. The result is deflate-raw compressed,
+// which shrinks a flop file to roughly 40% (plain deflate gets about 49%).
+function nodeLayout(header) {
+  const [n0, n1] = header.hands;
+  return header.nodes.map((nd) => {
+    const nSA = nd.actions.length * header.hands[nd.player];
+    return { off: nd.off, nSA, nH: n0 + n1 };
+  });
+}
+
+function countI16(layout) {
+  return layout.reduce((s, l) => s + l.nH + l.nSA, 0);
+}
+
+export function flopToTransport(bytes) {
+  const { header, base, dv } = decodeFlopHeader(bytes);
+  const layout = nodeLayout(header);
+  const nI = countI16(layout);
+  const nU = bytes.length - base - 2 * nI;
+  const out = new Uint8Array(bytes.length);
+  out.set(bytes.subarray(0, base), 0);
+  let u = base, lo = base + nU, hi = base + nU + nI;
+  const i16s = (o, n) => {
+    let prev = 0;
+    for (let i = 0; i < n; i++) {
+      const v = dv.getInt16(o + 2 * i, true);
+      const d = (v - prev) & 0xffff;
+      out[lo++] = d & 255; out[hi++] = d >> 8;
+      prev = v;
+    }
+    return o + 2 * n;
+  };
+  for (const l of layout) {
+    let o = base + l.off;
+    out.set(bytes.subarray(o, o + l.nSA), u); u += l.nSA; o += l.nSA;
+    o = i16s(o, l.nH);
+    out.set(bytes.subarray(o, o + l.nH), u); u += l.nH; o += l.nH;
+    i16s(o, l.nSA);
+  }
+  return out;
+}
+
+export function flopFromTransport(t) {
+  const { header, base } = decodeFlopHeader(t);
+  const layout = nodeLayout(header);
+  const nI = countI16(layout);
+  const nU = t.length - base - 2 * nI;
+  const out = new Uint8Array(t.length);
+  const dv = new DataView(out.buffer);
+  out.set(t.subarray(0, base), 0);
+  let u = base, lo = base + nU, hi = base + nU + nI;
+  const i16s = (o, n) => {
+    let prev = 0;
+    for (let i = 0; i < n; i++) {
+      const v = (prev + (t[lo++] | (t[hi++] << 8))) & 0xffff;
+      dv.setUint16(o + 2 * i, v, true);
+      prev = v;
+    }
+    return o + 2 * n;
+  };
+  for (const l of layout) {
+    let o = base + l.off;
+    out.set(t.subarray(u, u + l.nSA), o); u += l.nSA; o += l.nSA;
+    o = i16s(o, l.nH);
+    out.set(t.subarray(u, u + l.nH), o); u += l.nH; o += l.nH;
+    i16s(o, l.nSA);
+  }
+  return out;
+}
+
+/** True when bytes start with the plain flop-file magic (not compressed). */
+export function isPlainFlopFile(bytes) {
+  return bytes.length >= 4 && MAGIC.every((m, i) => bytes[i] === m);
+}

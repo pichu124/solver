@@ -4,7 +4,9 @@ import { Solver } from '../js/solver.js';
 import { allFlops, orderedFlops, canonicalFlop, flopCode } from '../js/flops.js';
 import { parseBoard } from '../js/cards.js';
 import { extractFlop } from '../js/libbuild.js';
-import { decodeFlopHeader, decodeFlopNode } from '../js/libformat.js';
+import { decodeFlopHeader, decodeFlopNode, flopToTransport, flopFromTransport, isPlainFlopFile } from '../js/libformat.js';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
 import { getScenario, scenarioCfg } from '../js/scenarios.js';
 
 test('1755 canonical flops covering all 22100', () => {
@@ -36,4 +38,19 @@ test('library file round-trips the solver output', () => {
       }
     }
   });
+});
+
+test('compressed transport form restores library files byte for byte', () => {
+  const man = JSON.parse(fs.readFileSync(new URL('../library/index.json', import.meta.url)));
+  for (const sc of man.scenarios.slice(0, 3)) {
+    const idx = JSON.parse(fs.readFileSync(new URL(`../library/${sc.path}`, import.meta.url)));
+    const dir = new URL(`../library/${sc.path.replace(/[^/]+$/, '')}`, import.meta.url);
+    for (const f of idx.flops.slice(0, 3)) {
+      const raw = new Uint8Array(fs.readFileSync(new URL(f.file, dir)));
+      const t = flopToTransport(raw);
+      const z = new Uint8Array(zlib.deflateRawSync(t));
+      assert.ok(!isPlainFlopFile(z) && isPlainFlopFile(raw));
+      assert.deepEqual(flopFromTransport(new Uint8Array(zlib.inflateRawSync(z))), raw);
+    }
+  }
 });
