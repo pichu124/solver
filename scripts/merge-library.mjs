@@ -49,12 +49,15 @@ index.scenario = { ...sc, cfg: cfgToJSON(scenarioCfg(sc, [])) };
 
 const byCode = new Map();
 let fromIndex = 0, fromSidecar = 0, wroteSidecar = 0, missingBin = 0;
+// The sidecar is the authoritative record of a flop (a later run may have replaced
+// the .bin, e.g. a TexasSolver re-solve); index entries only fill in missing ones.
 for (const e of index.flops) {
   if (!fs.existsSync(path.join(outDir, e.file))) { missingBin++; continue; }
+  const side = path.join(flopDir, `${e.code}.json`);
+  if (fs.existsSync(side)) continue;
   byCode.set(e.code, e);
   fromIndex++;
-  const side = path.join(flopDir, `${e.code}.json`);
-  if (!fs.existsSync(side)) { writeJSON(side, e); wroteSidecar++; }
+  writeJSON(side, e); wroteSidecar++;
 }
 for (const name of fs.readdirSync(flopDir)) {
   if (!name.endsWith('.json')) continue;
@@ -76,6 +79,14 @@ man.scenarios.push({ id: sc.id, name: sc.name, path: `${sc.id}/index.json`, coun
 writeJSON(manFile, man);
 
 const weight = index.flops.reduce((s, f) => s + f.weight, 0);
+const bySolver = {};
+for (const f of index.flops) bySolver[f.solver || 'built-in'] = (bySolver[f.solver || 'built-in'] || 0) + 1;
 console.log(`${index.flops.length}/${order.length} flop (${(weight / 221).toFixed(1)}% số flop thực tế) · `
   + `${fromIndex} từ index.json, ${fromSidecar} từ file kèm theo, viết thêm ${wroteSidecar} file kèm theo`
-  + (missingBin ? `, bỏ qua ${missingBin} mục thiếu file .bin` : ''));
+  + (missingBin ? `, bỏ qua ${missingBin} mục thiếu file .bin` : '')
+  + ` · theo solver: ${JSON.stringify(bySolver)}`);
+const ts = index.flops.filter((f) => f.solver === 'texassolver');
+if (ts.length) {
+  index.settings = { solver: ts.length === index.flops.length ? 'texassolver' : 'mixed', target: Math.max(...ts.map((f) => f.expl)) };
+  writeJSON(indexFile, index);
+}
