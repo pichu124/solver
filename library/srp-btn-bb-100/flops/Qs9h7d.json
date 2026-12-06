@@ -1,0 +1,74 @@
+{
+ "code": "Qs9h7d",
+ "cards": [
+  43,
+  30,
+  21
+ ],
+ "weight": 24,
+ "rank": 194,
+ "group": "rainbow|unpaired|Q|d",
+ "file": "flops/Qs9h7d.bin",
+ "bytes": 82728,
+ "iter": 81,
+ "expl": 0.364,
+ "secs": 472,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9643,
+   0.0275,
+   0.0082
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.5492,
+   0.0701,
+   0.3807
+  ]
+ },
+ "ev": [
+  2.226,
+  3.274
+ ],
+ "eq": [
+  0.4809,
+  0.5191
+ ],
+ "nodes": 10
+}
