@@ -1,0 +1,74 @@
+{
+ "code": "As7h2d",
+ "cards": [
+  51,
+  22,
+  1
+ ],
+ "weight": 24,
+ "rank": 508,
+ "group": "rainbow|unpaired|A|d",
+ "file": "flops/As7h2d.bin",
+ "bytes": 43332,
+ "iter": 91,
+ "expl": 0.42,
+ "secs": 407,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9818,
+   0.0023,
+   0.0159
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4502,
+   0.2725,
+   0.2773
+  ]
+ },
+ "ev": [
+  1.864,
+  3.636
+ ],
+ "eq": [
+  0.4274,
+  0.5726
+ ],
+ "nodes": 10
+}
