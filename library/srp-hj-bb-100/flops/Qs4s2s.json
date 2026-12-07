@@ -1,0 +1,74 @@
+{
+ "code": "Qs4s2s",
+ "cards": [
+  43,
+  11,
+  3
+ ],
+ "weight": 4,
+ "rank": 1656,
+ "group": "monotone|unpaired|Q|d",
+ "file": "flops/Qs4s2s.bin",
+ "bytes": 44765,
+ "iter": 71,
+ "expl": 0.471,
+ "secs": 76,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9289,
+   0.0202,
+   0.0509
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.5157,
+   0.2183,
+   0.266
+  ]
+ },
+ "ev": [
+  2.204,
+  3.296
+ ],
+ "eq": [
+  0.4634,
+  0.5366
+ ],
+ "nodes": 10
+}

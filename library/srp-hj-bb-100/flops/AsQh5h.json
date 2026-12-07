@@ -1,0 +1,74 @@
+{
+ "code": "AsQh5h",
+ "cards": [
+  51,
+  42,
+  14
+ ],
+ "weight": 12,
+ "rank": 1024,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/AsQh5h.bin",
+ "bytes": 41668,
+ "iter": 81,
+ "expl": 0.43,
+ "secs": 224,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9888,
+   0.0059,
+   0.0053
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4543,
+   0.0195,
+   0.5262
+  ]
+ },
+ "ev": [
+  1.831,
+  3.669
+ ],
+ "eq": [
+  0.4466,
+  0.5534
+ ],
+ "nodes": 10
+}
