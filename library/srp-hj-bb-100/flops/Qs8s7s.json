@@ -1,0 +1,74 @@
+{
+ "code": "Qs8s7s",
+ "cards": [
+  43,
+  27,
+  23
+ ],
+ "weight": 4,
+ "rank": 1539,
+ "group": "monotone|unpaired|Q|d",
+ "file": "flops/Qs8s7s.bin",
+ "bytes": 43806,
+ "iter": 81,
+ "expl": 0.404,
+ "secs": 84,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9476,
+   0.0087,
+   0.0437
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4873,
+   0.1318,
+   0.3809
+  ]
+ },
+ "ev": [
+  2.207,
+  3.293
+ ],
+ "eq": [
+  0.4728,
+  0.5272
+ ],
+ "nodes": 10
+}
