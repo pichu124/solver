@@ -1,0 +1,74 @@
+{
+ "code": "Qs5h4s",
+ "cards": [
+  43,
+  14,
+  11
+ ],
+ "weight": 12,
+ "rank": 754,
+ "group": "twotone|unpaired|Q|d",
+ "file": "flops/Qs5h4s.bin",
+ "bytes": 83372,
+ "iter": 71,
+ "expl": 0.386,
+ "secs": 331,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.98,
+    "add": 1.98
+   },
+   {
+    "kind": "bet",
+    "to": 4.5,
+    "add": 4.5
+   }
+  ],
+  "freq": [
+   0.6312,
+   0.2751,
+   0.0937
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.98,
+    "add": 1.98
+   },
+   {
+    "kind": "bet",
+    "to": 4.5,
+    "add": 4.5
+   }
+  ],
+  "freq": [
+   0.5273,
+   0.2089,
+   0.2637
+  ]
+ },
+ "ev": [
+  3.011,
+  2.989
+ ],
+ "eq": [
+  0.5334,
+  0.4666
+ ],
+ "nodes": 10
+}
