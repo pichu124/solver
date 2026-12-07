@@ -1,0 +1,74 @@
+{
+ "code": "4s2h2d",
+ "cards": [
+  11,
+  2,
+  1
+ ],
+ "weight": 12,
+ "rank": 1153,
+ "group": "rainbow|paired|low|d",
+ "file": "flops/4s2h2d.bin",
+ "bytes": 87085,
+ "iter": 81,
+ "expl": 0.47,
+ "secs": 444,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.98,
+    "add": 1.98
+   },
+   {
+    "kind": "bet",
+    "to": 4.5,
+    "add": 4.5
+   }
+  ],
+  "freq": [
+   0.4086,
+   0.3936,
+   0.1978
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.98,
+    "add": 1.98
+   },
+   {
+    "kind": "bet",
+    "to": 4.5,
+    "add": 4.5
+   }
+  ],
+  "freq": [
+   0.5148,
+   0.0035,
+   0.4817
+  ]
+ },
+ "ev": [
+  3.26,
+  2.74
+ ],
+ "eq": [
+  0.5511,
+  0.4489
+ ],
+ "nodes": 10
+}
