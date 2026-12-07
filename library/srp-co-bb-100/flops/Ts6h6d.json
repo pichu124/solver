@@ -1,0 +1,74 @@
+{
+ "code": "Ts6h6d",
+ "cards": [
+  35,
+  18,
+  17
+ ],
+ "weight": 12,
+ "rank": 1241,
+ "group": "rainbow|paired|JT|d",
+ "file": "flops/Ts6h6d.bin",
+ "bytes": 51872,
+ "iter": 101,
+ "expl": 0.433,
+ "secs": 289,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9341,
+   0.0212,
+   0.0448
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4941,
+   0.1173,
+   0.3885
+  ]
+ },
+ "ev": [
+  2.201,
+  3.299
+ ],
+ "eq": [
+  0.4734,
+  0.5266
+ ],
+ "nodes": 10
+}
