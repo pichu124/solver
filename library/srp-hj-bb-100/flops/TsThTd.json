@@ -1,0 +1,74 @@
+{
+ "code": "TsThTd",
+ "cards": [
+  35,
+  34,
+  33
+ ],
+ "weight": 4,
+ "rank": 1751,
+ "group": "rainbow|trips|JT|d",
+ "file": "flops/TsThTd.bin",
+ "bytes": 41670,
+ "iter": 101,
+ "expl": 0.498,
+ "secs": 177,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9839,
+   0.0006,
+   0.0155
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4142,
+   0.3844,
+   0.2014
+  ]
+ },
+ "ev": [
+  1.971,
+  3.529
+ ],
+ "eq": [
+  0.4525,
+  0.5475
+ ],
+ "nodes": 10
+}
