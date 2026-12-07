@@ -128,6 +128,133 @@ export const SCENARIOS = [
     allInThreshold: 0.67,
     maxRaises: 1,
   },
+  // Expansion, most frequent spots first (6-max 100bb cash): HJ and UTG single-raised pots,
+  // then 3-bet pots against a CO open, then the BTN flat vs CO.
+  {
+    id: 'srp-hj-bb-100',
+    name: 'Pot thường (SRP): HJ mở, BB call (100bb)',
+    desc: 'HJ mở 2.5bb, CO, BTN và SB fold, BB call. Pot 5.5bb, stack còn 97.5bb (SPR ≈ 18).',
+    oop: {
+      label: 'BB (call)',
+      range: '22-99, TT:0.75, JJ:0.6, QQ:0.25, A2s-A9s, ATs:0.8, AJs:0.7, AQs:0.5, K6s-KJs, KQs:0.7, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 64s+, 54s, '
+        + 'A9o-AJo, AQo:0.6, KTo-KQo, QJo, QTo:0.6, JTo:0.6',
+    },
+    ip: {
+      label: 'HJ (mở)',
+      range: '22+, A2s+, K7s+, Q9s+, J9s+, T8s+, 97s+, 87s, 76s, 65s, 54s:0.5, ATo+, KJo+, QJo, A9o:0.5, KTo:0.5',
+    },
+    pot: 5.5,
+    stack: 97.5,
+    sizes: [
+      { bet: '33, 75', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-btn-co-100',
+    name: 'Pot 3-bet: BTN 3-bet, CO call (100bb)',
+    desc: 'CO mở 2.5bb, BTN 3-bet lên 8bb, SB và BB fold, CO call. Pot 17.5bb, stack còn 92bb (SPR ≈ 5.3). CO đánh trước sau flop.',
+    oop: { label: 'CO (call 3-bet)', range: '22-TT, JJ:0.6, QQ:0.3, A9s-AJs, AQs:0.6, A5s:0.5, KTs+, QTs+, J9s+, T9s, 98s, 87s, 76s, 65s, AJo:0.6, AQo:0.6, KQo:0.6' },
+    ip: {
+      label: 'BTN (3-bet)',
+      range: 'QQ+, JJ:0.6, TT:0.3, AKs, AQs, AJs:0.6, ATs:0.4, A5s-A4s, A3s:0.5, KQs, KJs:0.6, KTs:0.4, QJs:0.4, JTs:0.4, T9s:0.3, 98s:0.3, AKo, AQo:0.7, AJo:0.3, KQo:0.4',
+    },
+    pot: 17.5,
+    stack: 92,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: 'srp-utg-bb-100',
+    name: 'Pot thường (SRP): UTG mở, BB call (100bb)',
+    desc: 'UTG mở 2.5bb, mọi người fold tới BB, BB call. Pot 5.5bb, stack còn 97.5bb (SPR ≈ 18).',
+    oop: {
+      label: 'BB (call)',
+      range: '22-99, TT:0.8, JJ:0.7, QQ:0.3, A2s-A9s, ATs:0.9, AJs:0.8, AQs:0.6, K7s-KJs, KQs:0.8, Q9s+, J9s+, T8s+, 98s, 87s, 76s, 65s, 54s, '
+        + 'ATo-AJo, AQo:0.7, KJo-KQo, QJo:0.7',
+    },
+    ip: {
+      label: 'UTG (mở)',
+      range: '22+, A2s+, K9s+, QTs+, JTs, T9s, 98s, 87s:0.5, 76s:0.5, AJo+, KQo, ATo:0.5, KJo:0.5',
+    },
+    pot: 5.5,
+    stack: 97.5,
+    sizes: [
+      { bet: '33, 75', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-bb-co-100',
+    name: 'Pot 3-bet: BB 3-bet, CO call (100bb)',
+    desc: 'CO mở 2.5bb, BTN và SB fold, BB 3-bet lên 11bb, CO call. Pot 22.5bb, stack còn 89bb (SPR ≈ 4).',
+    oop: {
+      label: 'BB (3-bet)',
+      range: 'QQ+, JJ:0.7, TT:0.4, AKs, AQs, AJs:0.6, ATs:0.4, A5s-A4s, A3s:0.5, KQs, KJs:0.5, KTs:0.3, QJs:0.4, JTs:0.4, 76s:0.3, 65s:0.3, AKo, AQo:0.6, AJo:0.3, KQo:0.3',
+    },
+    ip: { label: 'CO (call 3-bet)', range: '22-TT, JJ:0.6, QQ:0.3, A9s-AJs, AQs:0.6, A5s:0.5, KTs+, QTs+, J9s+, T9s, 98s, 87s, 76s, 65s, AJo:0.7, AQo:0.6, KQo:0.7, KJo:0.3' },
+    pot: 22.5,
+    stack: 89,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: 'srp-co-btn-100',
+    name: 'Pot thường (SRP): CO mở, BTN call (100bb)',
+    desc: 'CO mở 2.5bb, BTN call, SB và BB fold. Pot 6.5bb, stack còn 97.5bb (SPR ≈ 15). CO đánh trước sau flop.',
+    oop: { label: 'CO (mở)', range: '22+, A2s+, K5s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, A8o+, KTo+, QTo+, JTo' },
+    ip: {
+      label: 'BTN (call)',
+      range: '22-99, TT:0.6, JJ:0.4, A2s-A9s, ATs:0.6, AJs:0.4, AQs:0.3, K9s-KJs, KQs:0.5, Q9s+, J9s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, ATo-AJo, AQo:0.3, KJo-KQo, QJo',
+    },
+    pot: 6.5,
+    stack: 97.5,
+    sizes: [
+      { bet: '33, 75', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-sb-co-100',
+    name: 'Pot 3-bet: SB 3-bet, CO call (100bb)',
+    desc: 'CO mở 2.5bb, BTN fold, SB 3-bet lên 11bb, BB fold, CO call. Pot 23bb, stack còn 89bb (SPR ≈ 3.9).',
+    oop: { label: 'SB (3-bet)', range: 'TT+, 99:0.5, AJs+, ATs:0.6, A5s-A4s, KQs, KJs:0.6, QJs:0.5, JTs:0.4, AQo+, AJo:0.4, KQo:0.3' },
+    ip: { label: 'CO (call 3-bet)', range: '22-TT, JJ:0.6, QQ:0.3, A9s-AJs, AQs:0.6, A5s:0.5, KTs+, QTs+, J9s+, T9s, 98s, 87s, 76s, 65s, AJo:0.6, AQo:0.6, KQo:0.6' },
+    pot: 23,
+    stack: 89,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
 ];
 
 export function getScenario(id) {
