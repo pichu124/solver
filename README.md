@@ -36,7 +36,11 @@ Module Worker cần trang được mở qua `http(s)://`, không mở trực ti�
 python3 -m http.server 8080
 ```
 
-Rồi mở <http://localhost:8080>. Cũng có thể đưa thư mục này lên GitHub Pages.
+Rồi mở <http://localhost:8080>.
+
+Bản web công khai: <https://pichu124.github.io/solver/>. Mỗi lần push lên nhánh `main`, workflow
+`.github/workflows/pages.yml` chạy test, xuất trang bằng `node scripts/web-export.mjs --binary` rồi
+triển khai lên GitHub Pages.
 
 Chạy test (Node 18+):
 
@@ -123,9 +127,13 @@ node scripts/merge-library.mjs
 - `--no-index`: không ghi `index.json`; mỗi flop vẫn có file kèm `flops/CODE.json`, và
   `merge-library.mjs` gom tất cả vào `index.json`.
 
-Host tĩnh không phục vụ file nhị phân: `node scripts/web-export.mjs` chép ứng dụng và thư viện vào
-`dist/`, gom các flop thành file văn bản `flops/pack-NNN.txt` (mỗi dòng `CODE base64`, 14 flop cùng
-kết cấu một file, `--pack-size` để đổi) — ứng dụng đọc được cả `.bin`, `.b64.txt` và pack.
+`node scripts/web-export.mjs` chép ứng dụng và thư viện vào `dist/`. Mỗi flop được lưu ở dạng nén
+(sắp lại các trường rồi deflate, còn khoảng 40% kích thước `.bin`):
+- `--binary`: mỗi flop một file `flops/CODE.zbin` — cho host phục vụ mọi loại file (GitHub Pages).
+- mặc định: gom flop thành file văn bản `flops/zpack-NNN.txt` (mỗi dòng `CODE base64`, theo thứ tự giải,
+  khoảng 1,5 MB/file) — cho host chỉ phục vụ văn bản.
+
+Ứng dụng đọc được mọi dạng (`.bin`, `.zbin`, `.b64.txt`, pack).
 - Thời gian tham khảo: ~2 phút/flop/luồng trên CPU 2,3 GHz. Toàn bộ 1.755 flop với 8 luồng mất khoảng
   7–8 giờ.
 - Thêm tình huống mới: khai báo trong `js/scenarios.js` rồi chạy script với `--scenario` tương ứng.
