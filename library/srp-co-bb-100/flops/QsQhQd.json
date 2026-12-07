@@ -1,0 +1,74 @@
+{
+ "code": "QsQhQd",
+ "cards": [
+  43,
+  42,
+  41
+ ],
+ "weight": 4,
+ "rank": 1752,
+ "group": "rainbow|trips|Q|d",
+ "file": "flops/QsQhQd.bin",
+ "bytes": 48847,
+ "iter": 101,
+ "expl": 0.472,
+ "secs": 163,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9979,
+   0.0006,
+   0.0015
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.3485,
+   0.4291,
+   0.2225
+  ]
+ },
+ "ev": [
+  1.838,
+  3.662
+ ],
+ "eq": [
+  0.4478,
+  0.5522
+ ],
+ "nodes": 10
+}
