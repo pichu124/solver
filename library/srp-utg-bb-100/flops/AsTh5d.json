@@ -1,0 +1,74 @@
+{
+ "code": "AsTh5d",
+ "cards": [
+  51,
+  34,
+  13
+ ],
+ "weight": 24,
+ "rank": 222,
+ "group": "rainbow|unpaired|A|d",
+ "file": "flops/AsTh5d.bin",
+ "bytes": 33396,
+ "iter": 91,
+ "expl": 0.419,
+ "secs": 188,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9426,
+   0.0026,
+   0.0548
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.5003,
+   0.0081,
+   0.4916
+  ]
+ },
+ "ev": [
+  1.853,
+  3.648
+ ],
+ "eq": [
+  0.4234,
+  0.5766
+ ],
+ "nodes": 10
+}
