@@ -1,0 +1,74 @@
+{
+ "code": "Qs4h3d",
+ "cards": [
+  43,
+  10,
+  5
+ ],
+ "weight": 24,
+ "rank": 149,
+ "group": "rainbow|unpaired|Q|d",
+ "file": "flops/Qs4h3d.bin",
+ "bytes": 83986,
+ "iter": 81,
+ "expl": 0.453,
+ "secs": 549,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.98,
+    "add": 1.98
+   },
+   {
+    "kind": "bet",
+    "to": 4.5,
+    "add": 4.5
+   }
+  ],
+  "freq": [
+   0.5831,
+   0.299,
+   0.118
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.98,
+    "add": 1.98
+   },
+   {
+    "kind": "bet",
+    "to": 4.5,
+    "add": 4.5
+   }
+  ],
+  "freq": [
+   0.5364,
+   0.1953,
+   0.2683
+  ]
+ },
+ "ev": [
+  3.141,
+  2.859
+ ],
+ "eq": [
+  0.5433,
+  0.4567
+ ],
+ "nodes": 10
+}
