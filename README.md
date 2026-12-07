@@ -89,9 +89,8 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
   khoảng 20 KB/flop. Turn/river không lưu: chọn lá turn để giải tiếp ngay trong trình duyệt từ range
   của thư viện (chiến lược flop vẫn là của thư viện).
 - Tình huống (`js/scenarios.js`), đều 100bb và giải bằng TexasSolver tới exploitability 0,5% pot:
-  - **Pot 3-bet BB vs BTN**, **pot 3-bet SB vs BTN**, **pot 4-bet BTN vs BB**, **pot đơn (SRP) BTN mở,
-    BB call**, **SRP CO mở, BB call**: đủ 1755 flop.
-  - **SRP SB mở, BB call**: đang giải dần theo đợt (thư viện ghi rõ đã có bao nhiêu flop).
+  - Cả 6 tình huống đều đủ 1755 flop: **pot 3-bet BB vs BTN**, **pot 3-bet SB vs BTN**, **pot 4-bet
+    BTN vs BB**, **pot đơn (SRP) BTN mở, BB call**, **SRP CO mở, BB call**, **SRP SB mở, BB call**.
 
 ### Giải thư viện bằng TexasSolver (khuyên dùng)
 
