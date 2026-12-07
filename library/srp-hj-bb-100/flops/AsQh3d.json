@@ -1,0 +1,74 @@
+{
+ "code": "AsQh3d",
+ "cards": [
+  51,
+  42,
+  5
+ ],
+ "weight": 24,
+ "rank": 406,
+ "group": "rainbow|unpaired|A|d",
+ "file": "flops/AsQh3d.bin",
+ "bytes": 42025,
+ "iter": 81,
+ "expl": 0.445,
+ "secs": 224,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9872,
+   0.0045,
+   0.0083
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4938,
+   0.0053,
+   0.5009
+  ]
+ },
+ "ev": [
+  1.762,
+  3.738
+ ],
+ "eq": [
+  0.4388,
+  0.5612
+ ],
+ "nodes": 10
+}

@@ -1,0 +1,74 @@
+{
+ "code": "Qs4s3h",
+ "cards": [
+  43,
+  11,
+  6
+ ],
+ "weight": 12,
+ "rank": 402,
+ "group": "twotone|unpaired|Q|d",
+ "file": "flops/Qs4s3h.bin",
+ "bytes": 44778,
+ "iter": 61,
+ "expl": 0.445,
+ "secs": 168,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9839,
+   0.005,
+   0.0111
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4447,
+   0.1996,
+   0.3557
+  ]
+ },
+ "ev": [
+  1.978,
+  3.522
+ ],
+ "eq": [
+  0.4561,
+  0.5439
+ ],
+ "nodes": 10
+}

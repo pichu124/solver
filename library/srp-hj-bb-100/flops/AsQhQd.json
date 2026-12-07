@@ -1,0 +1,74 @@
+{
+ "code": "AsQhQd",
+ "cards": [
+  51,
+  42,
+  41
+ ],
+ "weight": 12,
+ "rank": 1219,
+ "group": "rainbow|paired|A|d",
+ "file": "flops/AsQhQd.bin",
+ "bytes": 40220,
+ "iter": 91,
+ "expl": 0.436,
+ "secs": 149,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9861,
+   0.0032,
+   0.0106
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4258,
+   0.2466,
+   0.3276
+  ]
+ },
+ "ev": [
+  2.006,
+  3.494
+ ],
+ "eq": [
+  0.4467,
+  0.5533
+ ],
+ "nodes": 10
+}

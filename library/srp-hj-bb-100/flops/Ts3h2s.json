@@ -1,0 +1,74 @@
+{
+ "code": "Ts3h2s",
+ "cards": [
+  35,
+  6,
+  3
+ ],
+ "weight": 12,
+ "rank": 640,
+ "group": "twotone|unpaired|JT|d",
+ "file": "flops/Ts3h2s.bin",
+ "bytes": 45118,
+ "iter": 61,
+ "expl": 0.484,
+ "secs": 159,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9808,
+   0.0075,
+   0.0117
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4515,
+   0.1804,
+   0.3681
+  ]
+ },
+ "ev": [
+  2.102,
+  3.398
+ ],
+ "eq": [
+  0.4667,
+  0.5333
+ ],
+ "nodes": 10
+}
