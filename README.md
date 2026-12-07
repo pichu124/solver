@@ -25,6 +25,10 @@ trong một Web Worker ngay trên máy bạn.
   52 lá tô màu theo equity/EV/tần suất cược.
 - **Phân tích theo nhóm tay bài** (set, top pair, draw thùng…) kèm chiến lược từng nhóm, bấm để lọc
   lưới; **ma trận chất 4×4** cho từng ô.
+- **Range preflop**: tab riêng hiện range preflop hai bên của từng tình huống trong thư viện trên lưới
+  13×13 (tần suất từng tay, số combo, % tay bài, chia đôi / đồng chất / khác chất); một bấm để mở
+  thư viện flop của tình huống đó hoặc điền range vào tab Tự giải. Đây là range giả định đầu vào của
+  thư viện, không phải kết quả solver preflop.
 - **Chế độ luyện tập**: chơi flop với đối thủ theo đúng chiến lược GTO, mỗi quyết định được chấm theo
   EV mất đi so với hành động tốt nhất cho tay đó; thống kê độ chính xác lưu lại trong trình duyệt.
 
@@ -164,6 +168,7 @@ node scripts/merge-library.mjs
 | `js/handclass.js` | Phân loại tay bài theo board (set, top pair, draw…) |
 | `js/equity.js`, `js/eqworker.js` | Equity range vs range theo từng lá tiếp theo |
 | `js/trainer.js` | Chế độ luyện tập |
+| `js/preflop.js` | Tab range preflop của các tình huống |
 | `scripts/build-library.mjs`, `scripts/build-library-ts.mjs` | Tạo thư viện bằng solver JS / TexasSolver |
 | `scripts/merge-library.mjs`, `scripts/web-export.mjs` | Gộp các phần thư viện, xuất bản web tĩnh |
 | `library/` | Dữ liệu thư viện giải sẵn |

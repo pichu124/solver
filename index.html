@@ -14,6 +14,7 @@
       <button type="button" data-tab="setup" class="on">Tự giải</button>
       <button type="button" data-tab="presolved">Thư viện flop giải sẵn</button>
       <button type="button" data-tab="trainer">Luyện tập</button>
+      <button type="button" data-tab="preflop">Range preflop</button>
     </nav>
   </header>
 
@@ -163,6 +164,15 @@
       <div id="trStats" class="tr-stats"></div>
       <div id="trStatus" class="status"></div>
       <div id="trTable" class="tr-table"></div>
+    </section>
+
+    <section id="preflop" class="panel" hidden>
+      <h2>Range preflop</h2>
+      <p class="hint">Range preflop của hai người chơi trong từng tình huống của thư viện (100bb, cash 6-max).
+        Đây là range <b>giả định đầu vào</b> mà thư viện flop đã giải theo, đơn giản hoá từ các bảng range phổ biến,
+        không phải kết quả của solver preflop. Phần tô màu trong mỗi ô là tần suất tay đó có trong range;
+        số nhỏ ở góc là % khi tay chỉ có một phần. Rê chuột lên ô để xem số combo.</p>
+      <div id="pfList"></div>
     </section>
 
     <section id="results" class="panel">

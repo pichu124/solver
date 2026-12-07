@@ -11,6 +11,7 @@ import { decodeFlopHeader, decodeFlopNode, flopFromTransport, isPlainFlopFile } 
 import { scenarioUi } from './scenarios.js';
 import { classifyHand, rangeBreakdown, MADE, DRAWS } from './handclass.js';
 import { initTrainer } from './trainer.js';
+import { initPreflop } from './preflop.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1158,8 +1159,10 @@ function switchTab(tab) {
   $('#setup').hidden = tab !== 'setup';
   $('#presolved').hidden = tab !== 'presolved';
   $('#trainer').hidden = tab !== 'trainer';
-  $('#results').hidden = tab === 'trainer';
-  $('main').classList.toggle('solo', tab === 'trainer');
+  $('#preflop').hidden = tab !== 'preflop';
+  const solo = tab === 'trainer' || tab === 'preflop';
+  $('#results').hidden = solo;
+  $('main').classList.toggle('solo', solo);
   if (tab === 'presolved' && !lib.manifest) return loadManifest();
   if (tab === 'trainer') trainer.show();
   return Promise.resolve();
@@ -1692,6 +1695,23 @@ function initPresolved() {
       return manifestP;
     },
     fetchJSON, fetchLibBytes, buildHandsFor, actionColors, openInLibrary,
+  });
+  initPreflop({
+    openLibrary: async (id) => {
+      await switchTab('presolved');
+      if (!lib.manifest) return;
+      const i = lib.manifest.scenarios.findIndex((e) => e.id === id);
+      if (i < 0) { setPsStatus('Tình huống này chưa có trong thư viện.', true); return; }
+      if (lib.manifest.scenarios[i] !== lib.entry) {
+        $('#psScenario').value = String(i);
+        await loadScenario(i);
+      }
+    },
+    useInSolver: (sc) => {
+      applySnapshot(scenarioUi(sc, $('#board').value));
+      switchTab('setup');
+      setStatus(`Đã điền range, pot, stack và size cược của tình huống "${sc.name}" vào form. Board giữ nguyên.`);
+    },
   });
   $$('.tabs button').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   $('#psScenario').addEventListener('change', (e) => loadScenario(+e.target.value).catch((err) => setPsStatus(err.message, true)));
