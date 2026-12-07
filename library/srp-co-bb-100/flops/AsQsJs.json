@@ -1,0 +1,74 @@
+{
+ "code": "AsQsJs",
+ "cards": [
+  51,
+  43,
+  39
+ ],
+ "weight": 4,
+ "rank": 1694,
+ "group": "monotone|unpaired|A|c",
+ "file": "flops/AsQsJs.bin",
+ "bytes": 47866,
+ "iter": 81,
+ "expl": 0.438,
+ "secs": 144,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.8966,
+   0.0607,
+   0.0427
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.5234,
+   0.2123,
+   0.2643
+  ]
+ },
+ "ev": [
+  2.238,
+  3.262
+ ],
+ "eq": [
+  0.4602,
+  0.5398
+ ],
+ "nodes": 10
+}

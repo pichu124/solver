@@ -1,0 +1,74 @@
+{
+ "code": "Ks4s4h",
+ "cards": [
+  47,
+  11,
+  10
+ ],
+ "weight": 12,
+ "rank": 1366,
+ "group": "twotone|paired|K|d",
+ "file": "flops/Ks4s4h.bin",
+ "bytes": 53189,
+ "iter": 91,
+ "expl": 0.433,
+ "secs": 265,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9948,
+   0.0025,
+   0.0027
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4174,
+   0.4083,
+   0.1743
+  ]
+ },
+ "ev": [
+  1.996,
+  3.505
+ ],
+ "eq": [
+  0.4513,
+  0.5487
+ ],
+ "nodes": 10
+}
