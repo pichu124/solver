@@ -9,8 +9,10 @@
 // 14/28/56/112 flops that keeps a pack near 1.5 MB, judged on the first 28 flops in
 // solve order (so it does not change as the library grows). --pack-size N forces N;
 // --pack-size 1 writes one file per flop.
+// --binary (for hosts that serve any file, such as GitHub Pages) writes each flop as
+// its own compressed binary flops/CODE.zbin instead, with no base64 and no packs.
 //
-//   node scripts/web-export.mjs [--out dist] [--pack-size 14]
+//   node scripts/web-export.mjs [--out dist] [--pack-size 14 | --binary]
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +26,7 @@ const OUT = path.resolve(outArg > 0 ? process.argv[outArg + 1] : path.join(ROOT,
 const packArg = process.argv.indexOf('--pack-size');
 const PACK_ARG = packArg > 0 ? Math.max(1, parseInt(process.argv[packArg + 1], 10)) : 0;
 const PACK_TARGET = 1.5e6;
+const BINARY = process.argv.includes('--binary');
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const copy = (rel) => {
@@ -42,11 +45,22 @@ for (const sc of man.scenarios) {
   const idxRel = `library/${sc.path}`;
   const idx = JSON.parse(fs.readFileSync(path.join(ROOT, idxRel), 'utf8'));
   const dir = path.dirname(idxRel);
-  const b64 = (f) => {
+  const packed = (f) => {
     const raw = new Uint8Array(fs.readFileSync(path.join(ROOT, dir, f.file)));
-    return zlib.deflateRawSync(flopToTransport(raw), { level: 9 }).toString('base64');
+    return zlib.deflateRawSync(flopToTransport(raw), { level: 9 });
   };
+  const b64 = (f) => packed(f).toString('base64');
   fs.mkdirSync(path.join(OUT, dir, 'flops'), { recursive: true });
+  if (BINARY) {
+    for (const f of idx.flops) {
+      const rel = `flops/${f.code}.zbin`;
+      fs.writeFileSync(path.join(OUT, dir, rel), packed(f));
+      f.file = rel;
+      n++;
+    }
+    fs.writeFileSync(path.join(OUT, idxRel), JSON.stringify(idx));
+    continue;
+  }
   const byRank = idx.flops.slice().sort((a, b) => a.rank - b.rank);
   const encoded = new Map(byRank.map((f) => [f.code, b64(f)]));
   let PACK = PACK_ARG;

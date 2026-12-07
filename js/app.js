@@ -1407,12 +1407,11 @@ function buildHandsFor(sparseRange, board) {
 // Library files come in three forms: flops/CODE.bin; flops/CODE.b64.txt (base64, for
 // hosts that only serve text); and "flops/zpack-007.txt#CODE", a text pack with one
 // "CODE base64" line per flop (web-export.mjs packs flops so a host needs few files).
-// Base64 content may be the compressed transport form (see libformat.js).
+// Any of them may hold the compressed transport form (see libformat.js), as the
+// flops/CODE.zbin files of web-export.mjs --binary do.
 const packCache = new Map();
-const b64bytes = async (t) => {
-  const raw = Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
-  return isPlainFlopFile(raw) ? raw : flopFromTransport(await inflateRaw(raw));
-};
+const unpackFlop = async (raw) => (isPlainFlopFile(raw) ? raw : flopFromTransport(await inflateRaw(raw)));
+const b64bytes = (t) => unpackFlop(Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)));
 async function fetchLibText(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`Không tải được ${url}`);
@@ -1434,7 +1433,7 @@ async function fetchLibBytes(base, file) {
   if (file.endsWith('.txt')) return b64bytes(await fetchLibText(base + file));
   const r = await fetch(base + file);
   if (!r.ok) throw new Error(`Không tải được ${file}`);
-  return new Uint8Array(await r.arrayBuffer());
+  return unpackFlop(new Uint8Array(await r.arrayBuffer()));
 }
 
 async function openLibFlop(code) {
