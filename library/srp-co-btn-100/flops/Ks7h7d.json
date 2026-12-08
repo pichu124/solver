@@ -1,0 +1,74 @@
+{
+ "code": "Ks7h7d",
+ "cards": [
+  47,
+  22,
+  21
+ ],
+ "weight": 12,
+ "rank": 151,
+ "group": "rainbow|paired|K|d",
+ "file": "flops/Ks7h7d.bin",
+ "bytes": 42938,
+ "iter": 131,
+ "expl": 0.395,
+ "secs": 264,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6028,
+   0.173,
+   0.2242
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5732,
+   0.0969,
+   0.3299
+  ]
+ },
+ "ev": [
+  3.393,
+  3.108
+ ],
+ "eq": [
+  0.5262,
+  0.4738
+ ],
+ "nodes": 10
+}

@@ -1,0 +1,74 @@
+{
+ "code": "As9h4h",
+ "cards": [
+  51,
+  30,
+  10
+ ],
+ "weight": 12,
+ "rank": 104,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/As9h4h.bin",
+ "bytes": 41642,
+ "iter": 81,
+ "expl": 0.441,
+ "secs": 251,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6894,
+   0.1648,
+   0.1458
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6112,
+   0.1215,
+   0.2673
+  ]
+ },
+ "ev": [
+  3.236,
+  3.264
+ ],
+ "eq": [
+  0.5107,
+  0.4893
+ ],
+ "nodes": 10
+}
