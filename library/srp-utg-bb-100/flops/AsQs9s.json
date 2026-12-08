@@ -1,0 +1,74 @@
+{
+ "code": "AsQs9s",
+ "cards": [
+  51,
+  43,
+  31
+ ],
+ "weight": 4,
+ "rank": 488,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/AsQs9s.bin",
+ "bytes": 32709,
+ "iter": 81,
+ "expl": 0.402,
+ "secs": 59,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9314,
+   0.0148,
+   0.0538
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4981,
+   0.1823,
+   0.3196
+  ]
+ },
+ "ev": [
+  2.194,
+  3.306
+ ],
+ "eq": [
+  0.4523,
+  0.5477
+ ],
+ "nodes": 10
+}
