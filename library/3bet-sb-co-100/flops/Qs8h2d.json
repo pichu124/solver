@@ -1,0 +1,86 @@
+{
+ "code": "Qs8h2d",
+ "cards": [
+  43,
+  26,
+  1
+ ],
+ "weight": 24,
+ "rank": 852,
+ "group": "rainbow|unpaired|Q|d",
+ "file": "flops/Qs8h2d.bin",
+ "bytes": 27336,
+ "iter": 81,
+ "expl": 0.475,
+ "secs": 92,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.001,
+   0.0722,
+   0.9268,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.6634,
+   0.2071,
+   0.1295,
+   0.0001
+  ]
+ },
+ "ev": [
+  15.509,
+  7.492
+ ],
+ "eq": [
+  0.5928,
+  0.4072
+ ],
+ "nodes": 12
+}
