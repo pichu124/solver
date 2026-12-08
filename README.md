@@ -95,7 +95,7 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
     **SRP UTG mở, BB call**, **3-bet SB vs CO**, **SRP CO mở, BTN call**.
   - Mở rộng tiếp theo thứ tự hay gặp nhất (range đã có trong tab Range preflop, thư viện giải dần):
     **3-bet BB vs SB** (đang giải) → **SRP HJ mở, BTN call** (đang giải) → **3-bet BTN vs HJ** (đang giải) →
-    **3-bet BB vs HJ** → **SRP UTG mở, BTN call** → **3-bet BTN vs UTG**.
+    **3-bet BB vs HJ** (đang giải) → **SRP UTG mở, BTN call** → **3-bet BTN vs UTG**.
 
 ### Giải thư viện bằng TexasSolver (khuyên dùng)
 
