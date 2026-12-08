@@ -92,9 +92,10 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
   - Đủ 1755 flop: **pot 3-bet BB vs BTN**, **pot 3-bet SB vs BTN**, **pot 4-bet BTN vs BB**,
     **pot đơn (SRP) BTN mở, BB call**, **SRP CO mở, BB call**, **SRP SB mở, BB call**,
     **SRP HJ mở, BB call**, **3-bet BTN vs CO**, **3-bet BB vs CO**,
-    **SRP UTG mở, BB call**, **3-bet SB vs CO**, **SRP CO mở, BTN call**.
+    **SRP UTG mở, BB call**, **3-bet SB vs CO**, **SRP CO mở, BTN call**,
+    **3-bet BB vs SB**.
   - Mở rộng tiếp theo thứ tự hay gặp nhất (range đã có trong tab Range preflop, thư viện giải dần):
-    **3-bet BB vs SB** (đang giải) → **SRP HJ mở, BTN call** (đang giải) → **3-bet BTN vs HJ** (đang giải) →
+    **SRP HJ mở, BTN call** (đang giải) → **3-bet BTN vs HJ** (đang giải) →
     **3-bet BB vs HJ** (đang giải) → **SRP UTG mở, BTN call** → **3-bet BTN vs UTG**.
 
 ### Giải thư viện bằng TexasSolver (khuyên dùng)
