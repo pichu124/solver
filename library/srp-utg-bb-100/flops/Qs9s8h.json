@@ -1,0 +1,74 @@
+{
+ "code": "Qs9s8h",
+ "cards": [
+  43,
+  31,
+  26
+ ],
+ "weight": 12,
+ "rank": 1549,
+ "group": "twotone|unpaired|Q|c",
+ "file": "flops/Qs9s8h.bin",
+ "bytes": 34706,
+ "iter": 101,
+ "expl": 0.424,
+ "secs": 161,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9285,
+   0.0238,
+   0.0476
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.5595,
+   0.0249,
+   0.4156
+  ]
+ },
+ "ev": [
+  2.255,
+  3.245
+ ],
+ "eq": [
+  0.4773,
+  0.5227
+ ],
+ "nodes": 10
+}
