@@ -1,0 +1,74 @@
+{
+ "code": "Ts9s5s",
+ "cards": [
+  35,
+  31,
+  15
+ ],
+ "weight": 4,
+ "rank": 1596,
+ "group": "monotone|unpaired|JT|d",
+ "file": "flops/Ts9s5s.bin",
+ "bytes": 33989,
+ "iter": 71,
+ "expl": 0.433,
+ "secs": 97,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.4836,
+   0.4143,
+   0.1021
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.586,
+   0.0513,
+   0.3626
+  ]
+ },
+ "ev": [
+  3.368,
+  3.132
+ ],
+ "eq": [
+  0.5095,
+  0.4905
+ ],
+ "nodes": 10
+}
