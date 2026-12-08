@@ -1,0 +1,74 @@
+{
+ "code": "Qs7h2s",
+ "cards": [
+  43,
+  22,
+  3
+ ],
+ "weight": 12,
+ "rank": 1138,
+ "group": "twotone|unpaired|Q|d",
+ "file": "flops/Qs7h2s.bin",
+ "bytes": 43361,
+ "iter": 91,
+ "expl": 0.448,
+ "secs": 204,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.7139,
+   0.1441,
+   0.1419
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5257,
+   0.25,
+   0.2243
+  ]
+ },
+ "ev": [
+  3.105,
+  3.395
+ ],
+ "eq": [
+  0.5039,
+  0.4961
+ ],
+ "nodes": 10
+}

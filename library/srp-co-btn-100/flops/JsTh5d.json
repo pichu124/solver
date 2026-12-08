@@ -1,0 +1,74 @@
+{
+ "code": "JsTh5d",
+ "cards": [
+  39,
+  34,
+  13
+ ],
+ "weight": 24,
+ "rank": 460,
+ "group": "rainbow|unpaired|JT|d",
+ "file": "flops/JsTh5d.bin",
+ "bytes": 41631,
+ "iter": 61,
+ "expl": 0.49,
+ "secs": 160,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.7065,
+   0.1108,
+   0.1827
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.616,
+   0.0496,
+   0.3344
+  ]
+ },
+ "ev": [
+  3.168,
+  3.332
+ ],
+ "eq": [
+  0.5143,
+  0.4857
+ ],
+ "nodes": 10
+}

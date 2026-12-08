@@ -1,0 +1,74 @@
+{
+ "code": "KsJs7s",
+ "cards": [
+  47,
+  39,
+  23
+ ],
+ "weight": 4,
+ "rank": 542,
+ "group": "monotone|unpaired|K|d",
+ "file": "flops/KsJs7s.bin",
+ "bytes": 41568,
+ "iter": 81,
+ "expl": 0.493,
+ "secs": 93,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.8249,
+   0.1304,
+   0.0447
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6168,
+   0.04,
+   0.3432
+  ]
+ },
+ "ev": [
+  3.154,
+  3.346
+ ],
+ "eq": [
+  0.526,
+  0.474
+ ],
+ "nodes": 10
+}
