@@ -1,0 +1,74 @@
+{
+ "code": "Js9s3s",
+ "cards": [
+  39,
+  31,
+  7
+ ],
+ "weight": 4,
+ "rank": 509,
+ "group": "monotone|unpaired|JT|d",
+ "file": "flops/Js9s3s.bin",
+ "bytes": 35127,
+ "iter": 81,
+ "expl": 0.443,
+ "secs": 94,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9294,
+   0.0243,
+   0.0463
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.4825,
+   0.2309,
+   0.2865
+  ]
+ },
+ "ev": [
+  2.328,
+  3.172
+ ],
+ "eq": [
+  0.4761,
+  0.5239
+ ],
+ "nodes": 10
+}

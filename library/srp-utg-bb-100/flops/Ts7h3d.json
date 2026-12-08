@@ -1,0 +1,74 @@
+{
+ "code": "Ts7h3d",
+ "cards": [
+  35,
+  22,
+  5
+ ],
+ "weight": 24,
+ "rank": 90,
+ "group": "rainbow|unpaired|JT|d",
+ "file": "flops/Ts7h3d.bin",
+ "bytes": 35734,
+ "iter": 71,
+ "expl": 0.432,
+ "secs": 193,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9974,
+   0.0014,
+   0.0012
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.3731,
+   0.2606,
+   0.3664
+  ]
+ },
+ "ev": [
+  1.996,
+  3.505
+ ],
+ "eq": [
+  0.4506,
+  0.5494
+ ],
+ "nodes": 10
+}
