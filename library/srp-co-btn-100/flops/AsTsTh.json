@@ -1,0 +1,74 @@
+{
+ "code": "AsTsTh",
+ "cards": [
+  51,
+  35,
+  34
+ ],
+ "weight": 12,
+ "rank": 1534,
+ "group": "twotone|paired|A|d",
+ "file": "flops/AsTsTh.bin",
+ "bytes": 39702,
+ "iter": 101,
+ "expl": 0.434,
+ "secs": 280,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.3461,
+   0.5082,
+   0.1457
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6482,
+   0.0163,
+   0.3355
+  ]
+ },
+ "ev": [
+  3.816,
+  2.685
+ ],
+ "eq": [
+  0.5634,
+  0.4366
+ ],
+ "nodes": 10
+}
