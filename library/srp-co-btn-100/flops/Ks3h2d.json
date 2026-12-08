@@ -1,0 +1,74 @@
+{
+ "code": "Ks3h2d",
+ "cards": [
+  47,
+  6,
+  1
+ ],
+ "weight": 24,
+ "rank": 54,
+ "group": "rainbow|unpaired|K|d",
+ "file": "flops/Ks3h2d.bin",
+ "bytes": 44049,
+ "iter": 101,
+ "expl": 0.435,
+ "secs": 442,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5814,
+   0.2313,
+   0.1872
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5678,
+   0.1249,
+   0.3074
+  ]
+ },
+ "ev": [
+  3.378,
+  3.123
+ ],
+ "eq": [
+  0.5289,
+  0.4711
+ ],
+ "nodes": 10
+}
