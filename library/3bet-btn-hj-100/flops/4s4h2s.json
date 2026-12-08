@@ -1,0 +1,86 @@
+{
+ "code": "4s4h2s",
+ "cards": [
+  11,
+  10,
+  3
+ ],
+ "weight": 12,
+ "rank": 1310,
+ "group": "twotone|paired|low|d",
+ "file": "flops/4s4h2s.bin",
+ "bytes": 28458,
+ "iter": 101,
+ "expl": 0.498,
+ "secs": 97,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.6419,
+   0.3581,
+   0,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.0009,
+   0.1426,
+   0.8432,
+   0.0134
+  ]
+ },
+ "ev": [
+  3.824,
+  13.7
+ ],
+ "eq": [
+  0.4085,
+  0.5915
+ ],
+ "nodes": 12
+}
