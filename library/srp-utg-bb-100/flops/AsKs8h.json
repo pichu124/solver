@@ -1,0 +1,74 @@
+{
+ "code": "AsKs8h",
+ "cards": [
+  51,
+  47,
+  26
+ ],
+ "weight": 12,
+ "rank": 918,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/AsKs8h.bin",
+ "bytes": 32637,
+ "iter": 71,
+ "expl": 0.452,
+ "secs": 79,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9971,
+   0.0019,
+   0.001
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.3529,
+   0.0172,
+   0.63
+  ]
+ },
+ "ev": [
+  1.687,
+  3.813
+ ],
+ "eq": [
+  0.4377,
+  0.5623
+ ],
+ "nodes": 10
+}
