@@ -1,0 +1,74 @@
+{
+ "code": "Js8s5s",
+ "cards": [
+  39,
+  27,
+  15
+ ],
+ "weight": 4,
+ "rank": 1700,
+ "group": "monotone|unpaired|JT|d",
+ "file": "flops/Js8s5s.bin",
+ "bytes": 42400,
+ "iter": 91,
+ "expl": 0.42,
+ "secs": 109,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.7739,
+   0.1749,
+   0.0512
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5407,
+   0.093,
+   0.3663
+  ]
+ },
+ "ev": [
+  3.042,
+  3.458
+ ],
+ "eq": [
+  0.5049,
+  0.4951
+ ],
+ "nodes": 10
+}

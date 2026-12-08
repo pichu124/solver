@@ -1,0 +1,74 @@
+{
+ "code": "AsKsTs",
+ "cards": [
+  51,
+  47,
+  35
+ ],
+ "weight": 4,
+ "rank": 1542,
+ "group": "monotone|unpaired|A|c",
+ "file": "flops/AsKsTs.bin",
+ "bytes": 39578,
+ "iter": 81,
+ "expl": 0.438,
+ "secs": 95,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.8482,
+   0.0962,
+   0.0556
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6464,
+   0.0963,
+   0.2573
+  ]
+ },
+ "ev": [
+  3.162,
+  3.338
+ ],
+ "eq": [
+  0.5339,
+  0.4661
+ ],
+ "nodes": 10
+}
