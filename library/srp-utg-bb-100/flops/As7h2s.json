@@ -1,0 +1,74 @@
+{
+ "code": "As7h2s",
+ "cards": [
+  51,
+  22,
+  3
+ ],
+ "weight": 12,
+ "rank": 297,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/As7h2s.bin",
+ "bytes": 34221,
+ "iter": 81,
+ "expl": 0.404,
+ "secs": 149,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.9345,
+   0.0018,
+   0.0637
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.82,
+    "add": 1.82
+   },
+   {
+    "kind": "bet",
+    "to": 4.13,
+    "add": 4.13
+   }
+  ],
+  "freq": [
+   0.5308,
+   0.0667,
+   0.4025
+  ]
+ },
+ "ev": [
+  1.943,
+  3.558
+ ],
+ "eq": [
+  0.4235,
+  0.5765
+ ],
+ "nodes": 10
+}
