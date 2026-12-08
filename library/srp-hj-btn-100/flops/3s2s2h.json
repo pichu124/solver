@@ -1,0 +1,74 @@
+{
+ "code": "3s2s2h",
+ "cards": [
+  7,
+  3,
+  2
+ ],
+ "weight": 12,
+ "rank": 1469,
+ "group": "twotone|paired|low|d",
+ "file": "flops/3s2s2h.bin",
+ "bytes": 36251,
+ "iter": 91,
+ "expl": 0.458,
+ "secs": 159,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.7541,
+   0.0637,
+   0.1821
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5035,
+   0.1691,
+   0.3274
+  ]
+ },
+ "ev": [
+  2.979,
+  3.527
+ ],
+ "eq": [
+  0.5044,
+  0.4956
+ ],
+ "nodes": 10
+}
