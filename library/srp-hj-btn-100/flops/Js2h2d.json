@@ -1,0 +1,74 @@
+{
+ "code": "Js2h2d",
+ "cards": [
+  39,
+  2,
+  1
+ ],
+ "weight": 12,
+ "rank": 1016,
+ "group": "rainbow|paired|JT|d",
+ "file": "flops/Js2h2d.bin",
+ "bytes": 34801,
+ "iter": 91,
+ "expl": 0.449,
+ "secs": 187,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.4996,
+   0.0381,
+   0.4623
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5217,
+   0.228,
+   0.2503
+  ]
+ },
+ "ev": [
+  3.687,
+  2.813
+ ],
+ "eq": [
+  0.5183,
+  0.4817
+ ],
+ "nodes": 10
+}
