@@ -1,0 +1,74 @@
+{
+ "code": "KsJh5d",
+ "cards": [
+  47,
+  38,
+  13
+ ],
+ "weight": 24,
+ "rank": 301,
+ "group": "rainbow|unpaired|K|d",
+ "file": "flops/KsJh5d.bin",
+ "bytes": 33013,
+ "iter": 81,
+ "expl": 0.437,
+ "secs": 249,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.2495,
+   0.5844,
+   0.166
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6282,
+   0.0233,
+   0.3485
+  ]
+ },
+ "ev": [
+  3.777,
+  2.724
+ ],
+ "eq": [
+  0.5415,
+  0.4585
+ ],
+ "nodes": 10
+}
