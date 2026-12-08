@@ -1,0 +1,74 @@
+{
+ "code": "KsQh2h",
+ "cards": [
+  47,
+  42,
+  2
+ ],
+ "weight": 12,
+ "rank": 295,
+ "group": "twotone|unpaired|K|d",
+ "file": "flops/KsQh2h.bin",
+ "bytes": 28189,
+ "iter": 71,
+ "expl": 0.499,
+ "secs": 109,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.3078,
+   0.5595,
+   0.1327
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6355,
+   0.0095,
+   0.355
+  ]
+ },
+ "ev": [
+  3.804,
+  2.697
+ ],
+ "eq": [
+  0.5548,
+  0.4452
+ ],
+ "nodes": 10
+}
