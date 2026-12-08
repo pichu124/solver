@@ -1,0 +1,74 @@
+{
+ "code": "AsTs8s",
+ "cards": [
+  51,
+  35,
+  27
+ ],
+ "weight": 4,
+ "rank": 1635,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/AsTs8s.bin",
+ "bytes": 32462,
+ "iter": 91,
+ "expl": 0.409,
+ "secs": 102,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.4347,
+   0.4955,
+   0.0698
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5728,
+   0.0216,
+   0.4057
+  ]
+ },
+ "ev": [
+  3.607,
+  2.893
+ ],
+ "eq": [
+  0.5495,
+  0.4505
+ ],
+ "nodes": 10
+}
