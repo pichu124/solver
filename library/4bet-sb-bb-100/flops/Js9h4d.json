@@ -1,0 +1,86 @@
+{
+ "code": "Js9h4d",
+ "cards": [
+  39,
+  30,
+  9
+ ],
+ "weight": 24,
+ "rank": 810,
+ "group": "rainbow|unpaired|JT|d",
+ "file": "flops/Js9h4d.bin",
+ "bytes": 17119,
+ "iter": 61,
+ "expl": 0.383,
+ "secs": 32,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.2179,
+   0.3857,
+   0.3932,
+   0.0033
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.5628,
+   0.3314,
+   0.105,
+   0.0007
+  ]
+ },
+ "ev": [
+  24.331,
+  19.666
+ ],
+ "eq": [
+  0.5417,
+  0.4583
+ ],
+ "nodes": 12
+}
