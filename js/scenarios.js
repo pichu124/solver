@@ -3,13 +3,24 @@
 import { parseRange } from './range.js';
 import { parseSizes } from './tree.js';
 
+// Ranges shared by a standard spot and its version with more bet sizes.
+const SRP_BTN_BB = {
+  oop: '22-99, TT:0.6, JJ:0.4, QQ:0.15, A2s-ATs, AJs:0.7, AQs:0.4, K2s-KTs, KJs:0.7, KQs:0.5, Q2s+, J4s+, T6s+, 96s+, 85s+, 74s+, 63s+, 52s+, 42s+, 32s, '
+    + 'A2o-ATo, AJo:0.8, AQo:0.5, K7o-KJo, KQo:0.6, Q8o+, J8o+, T8o+, 97o+, 87o, 76o, 65o:0.5',
+  ip: '22+, A2s+, K2s+, Q3s+, J5s+, T6s+, 96s+, 85s+, 74s+, 63s+, 53s+, 43s, A2o+, K8o+, Q9o+, J9o+, T8o+, 98o, 87o:0.5',
+};
+const BET3_BB_BTN = {
+  oop: 'TT+, AQs+, AKo, A5s-A4s, KJs+, QJs, JTs, 76s, 65s',
+  ip: '22-JJ, AJs-AQs, ATs, KQs, KJs, QJs, JTs, T9s, 98s, 87s, AQo, AJo, KQo',
+};
+
 export const SCENARIOS = [
   {
     id: '3bet-bb-btn-100',
     name: 'Pot 3-bet: BB 3-bet, BTN call (100bb)',
     desc: 'BTN mở 2.5bb, BB 3-bet lên 11bb, BTN call. Pot 22.5bb, stack còn 89bb (SPR ≈ 4).',
-    oop: { label: 'BB (3-bet)', range: 'TT+, AQs+, AKo, A5s-A4s, KJs+, QJs, JTs, 76s, 65s' },
-    ip: { label: 'BTN (call 3-bet)', range: '22-JJ, AJs-AQs, ATs, KQs, KJs, QJs, JTs, T9s, 98s, 87s, AQo, AJo, KQo' },
+    oop: { label: 'BB (3-bet)', range: BET3_BB_BTN.oop },
+    ip: { label: 'BTN (call 3-bet)', range: BET3_BB_BTN.ip },
     pot: 22.5,
     stack: 89,
     // [flop, turn, river] x {bet, raise}; same for both players.
@@ -28,12 +39,11 @@ export const SCENARIOS = [
     desc: 'BTN mở 2.5bb, SB fold, BB call. Pot 5.5bb, stack còn 97.5bb (SPR ≈ 18).',
     oop: {
       label: 'BB (call)',
-      range: '22-99, TT:0.6, JJ:0.4, QQ:0.15, A2s-ATs, AJs:0.7, AQs:0.4, K2s-KTs, KJs:0.7, KQs:0.5, Q2s+, J4s+, T6s+, 96s+, 85s+, 74s+, 63s+, 52s+, 42s+, 32s, '
-        + 'A2o-ATo, AJo:0.8, AQo:0.5, K7o-KJo, KQo:0.6, Q8o+, J8o+, T8o+, 97o+, 87o, 76o, 65o:0.5',
+      range: SRP_BTN_BB.oop,
     },
     ip: {
       label: 'BTN (mở)',
-      range: '22+, A2s+, K2s+, Q3s+, J5s+, T6s+, 96s+, 85s+, 74s+, 63s+, 53s+, 43s, A2o+, K8o+, Q9o+, J9o+, T8o+, 98o, 87o:0.5',
+      range: SRP_BTN_BB.ip,
     },
     pot: 5.5,
     stack: 97.5,
@@ -658,6 +668,42 @@ export const SCENARIOS = [
     stack: 37.5,
     sizes: [
       { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  // More flop bet sizes (small bets and an overbet) for the two most played spots, kept
+  // apart from the standard versions. Turn and river sizes stay the same.
+  {
+    id: 'srp-btn-bb-100-sz',
+    name: 'Pot thường (SRP): BTN mở, BB call (100bb, nhiều size flop)',
+    desc: 'Như SRP BTN–BB nhưng flop có 4 mức cược 25%, 50%, 75%, 125% pot (overbet). BTN mở 2.5bb, BB call. Pot 5.5bb, stack còn 97.5bb.',
+    oop: { label: 'BB (call)', range: SRP_BTN_BB.oop },
+    ip: { label: 'BTN (mở)', range: SRP_BTN_BB.ip },
+    pot: 5.5,
+    stack: 97.5,
+    sizes: [
+      { bet: '25, 50, 75, 125', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-bb-btn-100-sz',
+    name: 'Pot 3-bet: BB 3-bet, BTN call (100bb, nhiều size flop)',
+    desc: 'Như 3-bet BB vs BTN nhưng flop có 3 mức cược 25%, 50%, 75% pot (cùng all-in). Pot 22.5bb, stack còn 89bb.',
+    oop: { label: 'BB (3-bet)', range: BET3_BB_BTN.oop },
+    ip: { label: 'BTN (call 3-bet)', range: BET3_BB_BTN.ip },
+    pot: 22.5,
+    stack: 89,
+    sizes: [
+      { bet: '25, 50, 75', raise: 'a' },
       { bet: '66', raise: 'a' },
       { bet: '75', raise: 'a' },
     ],

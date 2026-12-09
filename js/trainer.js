@@ -10,6 +10,7 @@ import { actionLabel, STREET_NAMES } from './tree.js';
 import { decodeFlopHeader, decodeFlopNode } from './libformat.js';
 import { texture } from './flops.js';
 import { cfgFromJSON } from './storage.js';
+import { libIndexUrl, libBaseUrl } from './libpath.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -86,8 +87,8 @@ async function loadScenario(i) {
   const m = await T.ctx.getManifest();
   const entry = m.scenarios[i];
   T.scIdx = i;
-  T.base = 'library/' + entry.path.replace(/[^/]*$/, '');
-  T.index = await T.ctx.fetchJSON('library/' + entry.path);
+  T.base = libBaseUrl(entry);
+  T.index = await T.ctx.fetchJSON(libIndexUrl(entry));
   const perGroup = {};
   for (const f of T.index.flops) perGroup[f.group] = (perGroup[f.group] || 0) + 1;
   T.weights = T.index.flops.map((f) => T.index.groups[f.group] / perGroup[f.group]);

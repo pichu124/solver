@@ -12,7 +12,12 @@
 // --binary (for hosts that serve any file, such as GitHub Pages) writes each flop as
 // its own compressed binary flops/CODE.zbin instead, with no base64 and no packs.
 //
-//   node scripts/web-export.mjs [--out dist] [--pack-size 14 | --binary]
+// Scenarios listed in library/remote.json are hosted elsewhere (a Hugging Face dataset)
+// to keep the site under the GitHub Pages size limit: with --remote-out DIR (needs
+// --binary) their files are written to DIR/<id>/ for upload, and their manifest entries
+// get the absolute `url` of their index.json; without it they are left out of the site.
+//
+//   node scripts/web-export.mjs [--out dist] [--pack-size 14 | --binary] [--remote-out DIR]
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,6 +32,9 @@ const packArg = process.argv.indexOf('--pack-size');
 const PACK_ARG = packArg > 0 ? Math.max(1, parseInt(process.argv[packArg + 1], 10)) : 0;
 const PACK_TARGET = 1.5e6;
 const BINARY = process.argv.includes('--binary');
+const remoteArg = process.argv.indexOf('--remote-out');
+const REMOTE_OUT = remoteArg > 0 ? path.resolve(process.argv[remoteArg + 1]) : null;
+if (REMOTE_OUT && !BINARY) throw new Error('--remote-out cần --binary');
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const copy = (rel) => {
@@ -39,12 +47,33 @@ for (const f of fs.readdirSync(path.join(ROOT, 'js'))) if (f.endsWith('.js')) co
 
 const libRoot = path.join(ROOT, 'library');
 const man = JSON.parse(fs.readFileSync(path.join(libRoot, 'index.json'), 'utf8'));
-copy('library/index.json');
+let remote = { base: '', scenarios: [] };
+try { remote = JSON.parse(fs.readFileSync(path.join(libRoot, 'remote.json'), 'utf8')); } catch { /* none */ }
+const isRemote = (id) => remote.scenarios.includes(id);
+if (REMOTE_OUT) fs.rmSync(REMOTE_OUT, { recursive: true, force: true });
+man.scenarios = man.scenarios.filter((sc) => !isRemote(sc.id) || REMOTE_OUT);
+fs.mkdirSync(path.join(OUT, 'library'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'library', 'index.json'), JSON.stringify(man, null, 1));
 let n = 0;
 for (const sc of man.scenarios) {
   const idxRel = `library/${sc.path}`;
   const idx = JSON.parse(fs.readFileSync(path.join(ROOT, idxRel), 'utf8'));
   const dir = path.dirname(idxRel);
+  if (isRemote(sc.id)) {
+    // Same layout as the site, under REMOTE_OUT/<id>/, served from remote.base.
+    const rdir = path.join(REMOTE_OUT, sc.id);
+    fs.mkdirSync(path.join(rdir, 'flops'), { recursive: true });
+    for (const f of idx.flops) {
+      const raw = new Uint8Array(fs.readFileSync(path.join(ROOT, dir, f.file)));
+      const rel = `flops/${f.code}.zbin`;
+      fs.writeFileSync(path.join(rdir, rel), zlib.deflateRawSync(flopToTransport(raw), { level: 9 }));
+      f.file = rel;
+      n++;
+    }
+    fs.writeFileSync(path.join(rdir, 'index.json'), JSON.stringify(idx));
+    sc.url = `${remote.base}${sc.id}/index.json`;
+    continue;
+  }
   const packed = (f) => {
     const raw = new Uint8Array(fs.readFileSync(path.join(ROOT, dir, f.file)));
     return zlib.deflateRawSync(flopToTransport(raw), { level: 9 });
@@ -87,4 +116,6 @@ for (const sc of man.scenarios) {
   }
   fs.writeFileSync(path.join(OUT, idxRel), JSON.stringify(idx));
 }
-console.log(`dist: ${n} flop → ${OUT}`);
+// Rewrite the manifest now that remote entries carry their url.
+fs.writeFileSync(path.join(OUT, 'library', 'index.json'), JSON.stringify(man, null, 1));
+console.log(`dist: ${n} flop → ${OUT}${REMOTE_OUT ? ` (+ ${remote.scenarios.length} tình huống ngoài → ${REMOTE_OUT})` : ''}`);
