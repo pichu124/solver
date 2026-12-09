@@ -1,0 +1,86 @@
+{
+ "code": "Js4s4h",
+ "cards": [
+  39,
+  11,
+  10
+ ],
+ "weight": 12,
+ "rank": 1499,
+ "group": "twotone|paired|JT|d",
+ "file": "flops/Js4s4h.bin",
+ "bytes": 17355,
+ "iter": 61,
+ "expl": 0.42,
+ "secs": 24,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.1192,
+   0.1708,
+   0.6438,
+   0.0661
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.6349,
+   0.2781,
+   0.083,
+   0.004
+  ]
+ },
+ "ev": [
+  29.067,
+  14.947
+ ],
+ "eq": [
+  0.5731,
+  0.4269
+ ],
+ "nodes": 12
+}
