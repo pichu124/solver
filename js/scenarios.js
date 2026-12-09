@@ -407,6 +407,24 @@ export const SCENARIOS = [
     allInThreshold: 0.67,
     maxRaises: 1,
   },
+  // Third expansion, run on GitHub Actions (.github/workflows/solve-library.yml).
+  {
+    id: '4bet-co-btn-100',
+    name: 'Pot 4-bet: CO 4-bet, BTN call (100bb)',
+    desc: 'CO mở 2.5bb, BTN 3-bet 8bb, SB và BB fold, CO 4-bet 20bb, BTN call. Pot 41.5bb, stack còn 80bb (SPR ≈ 1.9). CO đánh trước sau flop.',
+    oop: { label: 'CO (4-bet)', range: 'QQ+, JJ:0.4, AKs, AKo, AQs:0.3, A5s:0.5, A4s:0.4, KQs:0.2' },
+    ip: { label: 'BTN (call 4-bet)', range: 'KK:0.2, QQ:0.7, JJ:0.6, TT:0.3, AKs:0.5, AKo:0.4, AQs:0.7, AJs:0.3, KQs:0.4, A5s:0.3' },
+    pot: 41.5,
+    stack: 80,
+    sizes: [
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
 ];
 
 export function getScenario(id) {
