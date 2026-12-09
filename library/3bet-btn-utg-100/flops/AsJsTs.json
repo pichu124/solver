@@ -1,0 +1,86 @@
+{
+ "code": "AsJsTs",
+ "cards": [
+  51,
+  39,
+  35
+ ],
+ "weight": 4,
+ "rank": 1673,
+ "group": "monotone|unpaired|A|c",
+ "file": "flops/AsJsTs.bin",
+ "bytes": 22329,
+ "iter": 111,
+ "expl": 0.458,
+ "secs": 73,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.5688,
+   0.4308,
+   0.0003,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.0003,
+   0.9988,
+   0.0009,
+   0
+  ]
+ },
+ "ev": [
+  4.859,
+  12.641
+ ],
+ "eq": [
+  0.329,
+  0.671
+ ],
+ "nodes": 12
+}
