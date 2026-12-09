@@ -1,0 +1,74 @@
+{
+ "code": "5s4s2s",
+ "cards": [
+  15,
+  11,
+  3
+ ],
+ "weight": 4,
+ "rank": 1639,
+ "group": "monotone|unpaired|low|c",
+ "file": "flops/5s4s2s.bin",
+ "bytes": 67866,
+ "iter": 111,
+ "expl": 0.42,
+ "secs": 268,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.8599,
+   0.1179,
+   0.0222
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.4867,
+   0.2409,
+   0.2724
+  ]
+ },
+ "ev": [
+  3.39,
+  4.61
+ ],
+ "eq": [
+  0.4752,
+  0.5248
+ ],
+ "nodes": 10
+}

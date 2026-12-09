@@ -1,0 +1,74 @@
+{
+ "code": "6s4h2s",
+ "cards": [
+  19,
+  10,
+  3
+ ],
+ "weight": 12,
+ "rank": 1252,
+ "group": "twotone|unpaired|low|c",
+ "file": "flops/6s4h2s.bin",
+ "bytes": 67723,
+ "iter": 71,
+ "expl": 0.459,
+ "secs": 292,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9624,
+   0.0052,
+   0.0324
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.4308,
+   0.2602,
+   0.309
+  ]
+ },
+ "ev": [
+  3.136,
+  4.864
+ ],
+ "eq": [
+  0.4696,
+  0.5304
+ ],
+ "nodes": 10
+}

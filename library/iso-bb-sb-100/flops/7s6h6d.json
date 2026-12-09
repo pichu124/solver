@@ -1,0 +1,74 @@
+{
+ "code": "7s6h6d",
+ "cards": [
+  23,
+  18,
+  17
+ ],
+ "weight": 12,
+ "rank": 1527,
+ "group": "rainbow|paired|low|d",
+ "file": "flops/7s6h6d.bin",
+ "bytes": 66345,
+ "iter": 131,
+ "expl": 0.46,
+ "secs": 476,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9191,
+   0.0018,
+   0.0791
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.3791,
+   0.5341,
+   0.0868
+  ]
+ },
+ "ev": [
+  3.077,
+  4.923
+ ],
+ "eq": [
+  0.4618,
+  0.5382
+ ],
+ "nodes": 10
+}
