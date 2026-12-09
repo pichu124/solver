@@ -1,0 +1,74 @@
+{
+ "code": "QsJhJd",
+ "cards": [
+  43,
+  38,
+  37
+ ],
+ "weight": 12,
+ "rank": 714,
+ "group": "rainbow|paired|Q|d",
+ "file": "flops/QsJhJd.bin",
+ "bytes": 61918,
+ "iter": 81,
+ "expl": 0.442,
+ "secs": 341,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9748,
+   0.0027,
+   0.0225
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.2242,
+   0.7257,
+   0.0501
+  ]
+ },
+ "ev": [
+  2.701,
+  5.299
+ ],
+ "eq": [
+  0.4412,
+  0.5588
+ ],
+ "nodes": 10
+}
