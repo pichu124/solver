@@ -20,7 +20,7 @@ rm -f "$tmp" "$tmp.pairs"
 npm test 2>&1 | grep -E "^# (pass|fail)"
 git add -A library
 if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-summary=$(for SC in "$@"; do f="library/$SC/index.json"; [ -f "$f" ] && echo "$SC $(node -e "console.log(require('./$f').flops.length)")"; done | paste -sd, -)
+summary=$(for SC in "$@"; do f="library/$SC/index.json"; if git diff --cached --quiet -- "library/$SC"; then continue; fi; echo "$SC $(node -e "console.log(require('./$f').flops.length)")"; done | paste -sd, -)
 git commit -qm "Library from GitHub Actions: $summary${COMMIT_TRAILER:+
 
 $COMMIT_TRAILER}"
