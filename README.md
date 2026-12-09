@@ -95,6 +95,7 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
     - **CO mở**: SRP CO–BTN, SRP CO–BB, 3-bet BTN vs CO, 3-bet SB vs CO, 3-bet BB vs CO.
     - **BTN mở**: SRP BTN–BB, 3-bet SB vs BTN, 3-bet BB vs BTN, 4-bet BTN vs BB.
     - **SB mở**: SRP SB–BB, 3-bet BB vs SB.
+    - **BB raise sau khi SB limp**: SB limp, BB raise 4bb, SB call (đang giải).
 
 ### Giải thư viện bằng TexasSolver (khuyên dùng)
 

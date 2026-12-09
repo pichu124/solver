@@ -64,14 +64,14 @@ function rangeCard(side) {
 
 export function initPreflop(ctx) {
   const root = document.getElementById('pfList');
-  // Grouped by the opener's position (UTG … SB); SRP, 3-bet, 4-bet within each.
+  // Grouped by the first raiser's position (UTG … BB); SRP, 3-bet, 4-bet within each.
   let html = '';
   let opener = '';
   for (const sc of sortScenarios(SCENARIOS)) {
     const spot = scenarioSpot(sc.id);
     if (spot.opener !== opener) {
       opener = spot.opener;
-      html += `<h3 class="pf-kind">${esc(opener)} mở</h3>`;
+      html += `<h3 class="pf-kind">${spot.kind === 'iso' ? `${esc(opener)} raise sau khi SB limp` : `${esc(opener)} mở`}</h3>`;
     }
     html += `<article class="pf-spot" data-id="${esc(sc.id)}">
       <h4>${esc(sc.name)}</h4>
