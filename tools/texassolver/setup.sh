@@ -11,6 +11,6 @@ cd src
 git checkout -q "$COMMIT"
 git apply --check ../flopdump.patch 2>/dev/null && git apply ../flopdump.patch || echo "patch already applied"
 mkdir -p build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release > cmake.log
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 > cmake.log
 make -j"$(nproc)" console_solver > make.log
 echo "built: $(pwd)/console_solver"
