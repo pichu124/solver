@@ -12,6 +12,7 @@ import { scenarioUi, sortScenarios } from './scenarios.js';
 import { classifyHand, rangeBreakdown, MADE, DRAWS } from './handclass.js';
 import { initTrainer } from './trainer.js';
 import { initPreflop } from './preflop.js';
+import { libIndexUrl, libBaseUrl } from './libpath.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1224,9 +1225,9 @@ async function loadManifest() {
 async function loadScenario(i) {
   const entry = lib.manifest.scenarios[i];
   lib.entry = entry;
-  lib.base = 'library/' + entry.path.replace(/[^/]*$/, '');
+  lib.base = libBaseUrl(entry);
   setPsStatus('Đang tải chỉ mục…');
-  lib.index = await fetchJSON('library/' + entry.path);
+  lib.index = await fetchJSON(libIndexUrl(entry));
   // Each solved flop stands for its texture group's share of all 22,100 flops.
   const perGroup = {};
   for (const f of lib.index.flops) perGroup[f.group] = (perGroup[f.group] || 0) + 1;
