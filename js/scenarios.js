@@ -623,8 +623,8 @@ export const SCENARIOS = [
     pot: 19,
     stack: 31,
     sizes: [
-      { bet: '33, 75', raise: 'a' },
-      { bet: '66', raise: 'a' },
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
       { bet: '75', raise: 'a' },
     ],
     addAllIn: true,
@@ -640,8 +640,8 @@ export const SCENARIOS = [
     pot: 18.5,
     stack: 31,
     sizes: [
-      { bet: '33, 75', raise: 'a' },
-      { bet: '66', raise: 'a' },
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
       { bet: '75', raise: 'a' },
     ],
     addAllIn: true,
