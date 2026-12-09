@@ -1,0 +1,86 @@
+{
+ "code": "As8s5s",
+ "cards": [
+  51,
+  27,
+  15
+ ],
+ "weight": 4,
+ "rank": 1630,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/As8s5s.bin",
+ "bytes": 23086,
+ "iter": 141,
+ "expl": 0.436,
+ "secs": 105,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.6273,
+   0.3642,
+   0.0085,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.0056,
+   0.9942,
+   0.0002,
+   0
+  ]
+ },
+ "ev": [
+  5.311,
+  12.189
+ ],
+ "eq": [
+  0.3258,
+  0.6742
+ ],
+ "nodes": 12
+}
