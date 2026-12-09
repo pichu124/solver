@@ -1,0 +1,86 @@
+{
+ "code": "Ts6s5h",
+ "cards": [
+  35,
+  19,
+  14
+ ],
+ "weight": 12,
+ "rank": 895,
+ "group": "twotone|unpaired|JT|d",
+ "file": "flops/Ts6s5h.bin",
+ "bytes": 17618,
+ "iter": 61,
+ "expl": 0.363,
+ "secs": 20,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.1472,
+   0.3849,
+   0.3455,
+   0.1224
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.6338,
+   0.2685,
+   0.0957,
+   0.002
+  ]
+ },
+ "ev": [
+  27.09,
+  16.907
+ ],
+ "eq": [
+  0.5707,
+  0.4293
+ ],
+ "nodes": 12
+}
