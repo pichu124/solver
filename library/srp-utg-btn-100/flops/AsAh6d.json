@@ -1,0 +1,74 @@
+{
+ "code": "AsAh6d",
+ "cards": [
+  51,
+  50,
+  17
+ ],
+ "weight": 12,
+ "rank": 1430,
+ "group": "rainbow|paired|A|d",
+ "file": "flops/AsAh6d.bin",
+ "bytes": 26475,
+ "iter": 101,
+ "expl": 0.401,
+ "secs": 166,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.0002,
+   0.8743,
+   0.1255
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.8535,
+   0.0262,
+   0.1203
+  ]
+ },
+ "ev": [
+  4.894,
+  1.606
+ ],
+ "eq": [
+  0.6088,
+  0.3912
+ ],
+ "nodes": 10
+}
