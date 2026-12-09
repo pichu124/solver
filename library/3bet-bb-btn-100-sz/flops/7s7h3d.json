@@ -1,0 +1,98 @@
+{
+ "code": "7s7h3d",
+ "cards": [
+  23,
+  22,
+  5
+ ],
+ "weight": 12,
+ "rank": 1215,
+ "group": "rainbow|paired|low|d",
+ "file": "flops/7s7h3d.bin",
+ "bytes": 30695,
+ "iter": 81,
+ "expl": 0.475,
+ "secs": 73,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.63,
+    "add": 5.63
+   },
+   {
+    "kind": "bet",
+    "to": 11.25,
+    "add": 11.25
+   },
+   {
+    "kind": "bet",
+    "to": 16.88,
+    "add": 16.88
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.0001,
+   0.006,
+   0.5887,
+   0.4051,
+   0.0001
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.63,
+    "add": 5.63
+   },
+   {
+    "kind": "bet",
+    "to": 11.25,
+    "add": 11.25
+   },
+   {
+    "kind": "bet",
+    "to": 16.88,
+    "add": 16.88
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.6985,
+   0.2728,
+   0.021,
+   0.0032,
+   0.0046
+  ]
+ },
+ "ev": [
+  17.714,
+  4.79
+ ],
+ "eq": [
+  0.5842,
+  0.4158
+ ],
+ "nodes": 16
+}
