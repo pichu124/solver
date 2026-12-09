@@ -1,0 +1,74 @@
+{
+ "code": "Qs7h3d",
+ "cards": [
+  43,
+  22,
+  5
+ ],
+ "weight": 24,
+ "rank": 804,
+ "group": "rainbow|unpaired|Q|d",
+ "file": "flops/Qs7h3d.bin",
+ "bytes": 28873,
+ "iter": 101,
+ "expl": 0.387,
+ "secs": 212,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6826,
+   0.1356,
+   0.1818
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5334,
+   0.0584,
+   0.4082
+  ]
+ },
+ "ev": [
+  3.044,
+  3.457
+ ],
+ "eq": [
+  0.4977,
+  0.5023
+ ],
+ "nodes": 10
+}
