@@ -1,0 +1,86 @@
+{
+ "code": "Js6s5s",
+ "cards": [
+  39,
+  19,
+  15
+ ],
+ "weight": 4,
+ "rank": 1001,
+ "group": "monotone|unpaired|JT|d",
+ "file": "flops/Js6s5s.bin",
+ "bytes": 26535,
+ "iter": 51,
+ "expl": 0.366,
+ "secs": 18,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 4.75,
+    "add": 4.75
+   },
+   {
+    "kind": "bet",
+    "to": 9.5,
+    "add": 9.5
+   },
+   {
+    "kind": "allin",
+    "to": 31,
+    "add": 31
+   }
+  ],
+  "freq": [
+   0.1195,
+   0.5766,
+   0.2874,
+   0.0165
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 4.75,
+    "add": 4.75
+   },
+   {
+    "kind": "bet",
+    "to": 9.5,
+    "add": 9.5
+   },
+   {
+    "kind": "allin",
+    "to": 31,
+    "add": 31
+   }
+  ],
+  "freq": [
+   0.6614,
+   0.3249,
+   0.0131,
+   0.0007
+  ]
+ },
+ "ev": [
+  11.477,
+  7.523
+ ],
+ "eq": [
+  0.5739,
+  0.4261
+ ],
+ "nodes": 12
+}
