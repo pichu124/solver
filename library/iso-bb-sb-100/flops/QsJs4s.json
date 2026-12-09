@@ -1,0 +1,74 @@
+{
+ "code": "QsJs4s",
+ "cards": [
+  43,
+  39,
+  11
+ ],
+ "weight": 4,
+ "rank": 1684,
+ "group": "monotone|unpaired|Q|d",
+ "file": "flops/QsJs4s.bin",
+ "bytes": 63585,
+ "iter": 81,
+ "expl": 0.43,
+ "secs": 228,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9503,
+   0.0042,
+   0.0455
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.4862,
+   0.1093,
+   0.4045
+  ]
+ },
+ "ev": [
+  2.989,
+  5.011
+ ],
+ "eq": [
+  0.4561,
+  0.5439
+ ],
+ "nodes": 10
+}
