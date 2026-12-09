@@ -1,15 +1,12 @@
 // "Range preflop" tab: the two preflop ranges behind every library scenario, drawn as
 // 13x13 charts. These are the inputs the flop library was solved for (simplified 100bb
 // cash ranges), not the output of a preflop solver.
-import { SCENARIOS } from './scenarios.js';
+import { SCENARIOS, sortScenarios, scenarioSpot } from './scenarios.js';
 import { parseRange, countCombos } from './range.js';
 import { CLASS_COMBOS, className, NUM_COMBOS } from './cards.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Pot type order: single-raised pots first, then 3-bet and 4-bet pots.
-const KIND = (id) => (id.startsWith('srp') ? 0 : id.startsWith('3bet') ? 1 : 2);
-const KIND_NAMES = ['Pot thường (SRP)', 'Pot 3-bet', 'Pot 4-bet'];
 
 function classWeights(weights) {
   const out = new Float32Array(169);
@@ -67,13 +64,14 @@ function rangeCard(side) {
 
 export function initPreflop(ctx) {
   const root = document.getElementById('pfList');
-  const order = SCENARIOS.map((sc, i) => ({ sc, i })).sort((a, b) => KIND(a.sc.id) - KIND(b.sc.id) || a.i - b.i);
+  // Grouped by the opener's position (UTG … SB); SRP, 3-bet, 4-bet within each.
   let html = '';
-  let kind = -1;
-  for (const { sc } of order) {
-    if (KIND(sc.id) !== kind) {
-      kind = KIND(sc.id);
-      html += `<h3 class="pf-kind">${KIND_NAMES[kind]}</h3>`;
+  let opener = '';
+  for (const sc of sortScenarios(SCENARIOS)) {
+    const spot = scenarioSpot(sc.id);
+    if (spot.opener !== opener) {
+      opener = spot.opener;
+      html += `<h3 class="pf-kind">${esc(opener)} mở</h3>`;
     }
     html += `<article class="pf-spot" data-id="${esc(sc.id)}">
       <h4>${esc(sc.name)}</h4>

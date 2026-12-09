@@ -414,3 +414,37 @@ export function scenarioUi(sc, boardText) {
     addAllIn: sc.addAllIn, allInThreshold: String(Math.round(sc.allInThreshold * 100)), maxRaises: String(sc.maxRaises),
   };
 }
+
+// ---------------------------------------------------------------- ordering
+// Spots are listed by the position that opened the pot (UTG first, SB last), and
+// within one opener as SRP, then 3-bet, then 4-bet, then by the other player's seat.
+export const POSITIONS = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
+const KINDS = ['srp', '3bet', '4bet'];
+
+/** { kind, opener, other } from an id like "3bet-btn-utg-100" (BTN 3-bets a UTG open). */
+export function scenarioSpot(id) {
+  const [kind, a, b] = id.split('-');
+  const up = (s) => (s || '').toUpperCase();
+  // A 3-bet id names the 3-bettor first; SRP and 4-bet ids name the opener first.
+  return kind === '3bet' ? { kind, opener: up(b), other: up(a) } : { kind, opener: up(a), other: up(b) };
+}
+
+function rank(list, v) {
+  const i = list.indexOf(v);
+  return i < 0 ? list.length : i;
+}
+
+/** Sort comparator for objects with an `id` (scenarios or manifest entries). */
+export function compareScenarios(x, y) {
+  const a = scenarioSpot(x.id);
+  const b = scenarioSpot(y.id);
+  return rank(POSITIONS, a.opener) - rank(POSITIONS, b.opener)
+    || rank(KINDS, a.kind) - rank(KINDS, b.kind)
+    || rank(POSITIONS, a.other) - rank(POSITIONS, b.other)
+    || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+}
+
+/** A sorted copy, in display order. */
+export function sortScenarios(list) {
+  return list.slice().sort(compareScenarios);
+}
