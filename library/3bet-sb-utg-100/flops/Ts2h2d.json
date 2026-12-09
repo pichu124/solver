@@ -1,0 +1,86 @@
+{
+ "code": "Ts2h2d",
+ "cards": [
+  35,
+  2,
+  1
+ ],
+ "weight": 12,
+ "rank": 985,
+ "group": "rainbow|paired|JT|d",
+ "file": "flops/Ts2h2d.bin",
+ "bytes": 23809,
+ "iter": 101,
+ "expl": 0.439,
+ "secs": 86,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.0002,
+   0.1781,
+   0.8217,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.7556,
+   0.2229,
+   0.0168,
+   0.0046
+  ]
+ },
+ "ev": [
+  18.307,
+  4.692
+ ],
+ "eq": [
+  0.577,
+  0.423
+ ],
+ "nodes": 12
+}

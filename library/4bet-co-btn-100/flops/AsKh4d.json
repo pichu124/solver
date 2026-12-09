@@ -1,0 +1,86 @@
+{
+ "code": "AsKh4d",
+ "cards": [
+  51,
+  46,
+  9
+ ],
+ "weight": 24,
+ "rank": 576,
+ "group": "rainbow|unpaired|A|d",
+ "file": "flops/AsKh4d.bin",
+ "bytes": 12154,
+ "iter": 51,
+ "expl": 0.308,
+ "secs": 18,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 10.38,
+    "add": 10.38
+   },
+   {
+    "kind": "bet",
+    "to": 20.75,
+    "add": 20.75
+   },
+   {
+    "kind": "allin",
+    "to": 80,
+    "add": 80
+   }
+  ],
+  "freq": [
+   0.0081,
+   0.3924,
+   0.5982,
+   0.0012
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 10.38,
+    "add": 10.38
+   },
+   {
+    "kind": "bet",
+    "to": 20.75,
+    "add": 20.75
+   },
+   {
+    "kind": "allin",
+    "to": 80,
+    "add": 80
+   }
+  ],
+  "freq": [
+   0.9159,
+   0.0809,
+   0.0025,
+   0.0007
+  ]
+ },
+ "ev": [
+  33.436,
+  8.064
+ ],
+ "eq": [
+  0.7004,
+  0.2996
+ ],
+ "nodes": 12
+}

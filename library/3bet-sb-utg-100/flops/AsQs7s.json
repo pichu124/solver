@@ -1,0 +1,86 @@
+{
+ "code": "AsQs7s",
+ "cards": [
+  51,
+  43,
+  23
+ ],
+ "weight": 4,
+ "rank": 1554,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/AsQs7s.bin",
+ "bytes": 20703,
+ "iter": 91,
+ "expl": 0.33,
+ "secs": 41,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.0009,
+   0.1055,
+   0.8936,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.7594,
+   0.2056,
+   0.0347,
+   0.0003
+  ]
+ },
+ "ev": [
+  16.522,
+  6.478
+ ],
+ "eq": [
+  0.6812,
+  0.3188
+ ],
+ "nodes": 12
+}
