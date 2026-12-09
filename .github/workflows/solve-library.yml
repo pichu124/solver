@@ -1,0 +1,179 @@
+# Solve a pre-solved flop library with TexasSolver on GitHub-hosted runners.
+# Run it by hand (Actions → Solve library → Run workflow) after adding the scenario
+# to js/scenarios.js. The 1755 flops are split across parallel jobs; each job solves
+# its share and uploads the results as an artifact; a final job merges them into
+# library/<scenario>, runs the tests, pushes to main and redeploys GitHub Pages.
+# Re-running for the same scenario only solves the flops that are still missing.
+name: Solve library
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Scenario id from js/scenarios.js (e.g. 4bet-co-btn-100)
+        required: true
+      shards:
+        description: Number of parallel jobs (max 20 run at once)
+        default: '20'
+      procs:
+        description: Solver processes per job (runner has 4 cores)
+        default: '2'
+      threads:
+        description: Threads per solver process
+        default: '2'
+      accuracy:
+        description: Target exploitability (% of pot)
+        default: '0.5'
+      time_limit:
+        description: Stop starting new flops after this many minutes per job
+        default: '320'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: solve-${{ inputs.scenario }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.m.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            js
+            tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check scenario and shard count
+        id: m
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          node -e "import('./js/scenarios.js').then(m => m.getScenario(process.env.SCENARIO))"
+          node -e "const n=+process.env.SHARDS; if(!(n>=1&&n<=64)) throw new Error('shards 1..64'); console.log('shards=' + JSON.stringify(Array.from({length:n},(_,i)=>i+1)))" >> "$GITHUB_OUTPUT"
+      - name: Restore TexasSolver build
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools/texassolver/src/build/console_solver
+            tools/texassolver/src/resources/compairer/card5_dic_sorted.txt
+          key: texassolver-${{ runner.os }}-${{ hashFiles('tools/texassolver/setup.sh', 'tools/texassolver/flopdump.patch') }}
+      - name: Build TexasSolver
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: bash tools/texassolver/setup.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: console_solver
+          path: |
+            tools/texassolver/src/build/console_solver
+            tools/texassolver/src/resources/compairer/card5_dic_sorted.txt
+          retention-days: 1
+
+  solve:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.prepare.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            js
+            scripts
+            tools
+            library/${{ inputs.scenario }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: console_solver
+          path: tools/texassolver/src
+      - name: Solve shard ${{ matrix.shard }}
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          SHARD: ${{ matrix.shard }}/${{ inputs.shards }}
+          PROCS: ${{ inputs.procs }}
+          THREADS: ${{ inputs.threads }}
+          ACCURACY: ${{ inputs.accuracy }}
+          TIME_LIMIT: ${{ inputs.time_limit }}
+        run: |
+          chmod +x tools/texassolver/src/build/console_solver
+          mkdir -p tools/texassolver/resources/outputs
+          mkdir -p "library/$SCENARIO/flops"
+          ls "library/$SCENARIO/flops" | sort > /tmp/before.txt
+          node scripts/build-library-ts.mjs --scenario "$SCENARIO" --from 0 --count all \
+            --shard "$SHARD" --procs "$PROCS" --threads "$THREADS" \
+            --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index
+          # Keep only the files this job wrote.
+          mkdir -p /tmp/out
+          ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt
+          echo "new files: $(wc -l < /tmp/new.txt)"
+          (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
+          touch /tmp/out/.keep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flops-${{ matrix.shard }}
+          path: /tmp/out
+          include-hidden-files: true
+          retention-days: 3
+          compression-level: 0
+
+  merge:
+    needs: solve
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flops-*
+          path: /tmp/flops
+          merge-multiple: true
+      - name: Merge, test, commit and push
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+        run: |
+          dir="library/$SCENARIO/flops"
+          mkdir -p "$dir"
+          # Only take complete pairs (.bin + .json sidecar).
+          for j in /tmp/flops/*.json; do
+            [ -e "$j" ] || continue
+            b="${j%.json}.bin"
+            [ -e "$b" ] && cp "$j" "$b" "$dir/"
+          done
+          node scripts/merge-library.mjs --scenario "$SCENARIO"
+          npm test
+          n=$(node -e "console.log(require('./library/$SCENARIO/index.json').flops.length)")
+          total=$(node -e "console.log(require('./library/$SCENARIO/index.json').totalFlops)")
+          label=$([ "$n" -ge "$total" ] && echo complete || echo progress)
+          echo "## $SCENARIO: $n / $total flops ($label)" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A library
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -qm "Library: $SCENARIO $label ($n flops)"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep $((i * 10))
+          done
+          git push -q origin HEAD:claude/peaceful-brahmagupta-7pvuxs || echo "dev branch not fast-forward; skipped"
+      - name: Redeploy GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

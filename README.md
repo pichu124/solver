@@ -96,6 +96,7 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
     - **BTN mở**: SRP BTN–BB, 3-bet SB vs BTN, 3-bet BB vs BTN, 4-bet BTN vs BB.
     - **SB mở**: SRP SB–BB, 3-bet BB vs SB.
     - **BB raise sau khi SB limp**: SB limp, BB raise 4bb, SB call (đang giải).
+  - Đang giải trên GitHub Actions: 4-bet CO vs BTN (CO mở, BTN 3-bet, CO 4-bet, BTN call).
 
 ### Giải thư viện bằng TexasSolver (khuyên dùng)
 
@@ -111,6 +112,20 @@ node scripts/merge-library.mjs --scenario srp-btn-bb-100
 - Cùng các tuỳ chọn `--count`, `--from`, `--shard`, `--time-limit`, `--no-index` như bên dưới;
   `--procs` × `--threads` = số tiến trình × số luồng mỗi tiến trình.
 - Tham khảo (4 nhân): pot 3-bet / 4-bet ~1 phút/flop; pot đơn ~8 phút/flop, ~3 GB RAM mỗi tiến trình.
+
+### Giải thư viện trên GitHub Actions
+
+Workflow `.github/workflows/solve-library.yml` (chạy tay: Actions → *Solve library* → *Run workflow*)
+giải một tình huống đã khai báo trong `js/scenarios.js`, không cần máy riêng:
+
+- Build TexasSolver một lần (có cache), chia 1755 flop cho `shards` job song song (mặc định 20,
+  mỗi job 2 tiến trình × 2 luồng trên máy 4 nhân), mỗi job dừng nhận flop mới sau `time_limit` phút.
+- Job cuối gộp kết quả vào `library/<id>`, chạy `npm test`, đẩy lên `main` và deploy lại GitHub Pages.
+- Chạy lại cùng tình huống chỉ giải những flop còn thiếu.
+
+```bash
+gh workflow run solve-library.yml -f scenario=4bet-co-btn-100
+```
 
 ### Tạo hoặc mở rộng thư viện bằng solver JS
 
