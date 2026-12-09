@@ -1,0 +1,74 @@
+{
+ "code": "7s5h2s",
+ "cards": [
+  23,
+  14,
+  3
+ ],
+ "weight": 12,
+ "rank": 374,
+ "group": "twotone|unpaired|low|d",
+ "file": "flops/7s5h2s.bin",
+ "bytes": 67241,
+ "iter": 61,
+ "expl": 0.493,
+ "secs": 286,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9861,
+   0.0025,
+   0.0114
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.3562,
+   0.3104,
+   0.3334
+  ]
+ },
+ "ev": [
+  2.89,
+  5.109
+ ],
+ "eq": [
+  0.4567,
+  0.5433
+ ],
+ "nodes": 10
+}

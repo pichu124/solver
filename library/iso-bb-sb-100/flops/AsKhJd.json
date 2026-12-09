@@ -1,0 +1,74 @@
+{
+ "code": "AsKhJd",
+ "cards": [
+  51,
+  46,
+  37
+ ],
+ "weight": 24,
+ "rank": 516,
+ "group": "rainbow|unpaired|A|c",
+ "file": "flops/AsKhJd.bin",
+ "bytes": 58893,
+ "iter": 71,
+ "expl": 0.46,
+ "secs": 279,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.999,
+   0.0004,
+   0.0006
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.2285,
+   0.0188,
+   0.7527
+  ]
+ },
+ "ev": [
+  2.238,
+  5.762
+ ],
+ "eq": [
+  0.4293,
+  0.5707
+ ],
+ "nodes": 10
+}
