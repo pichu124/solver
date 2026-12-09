@@ -1,0 +1,74 @@
+{
+ "code": "KsQsJs",
+ "cards": [
+  47,
+  43,
+  39
+ ],
+ "weight": 4,
+ "rank": 913,
+ "group": "monotone|unpaired|K|c",
+ "file": "flops/KsQsJs.bin",
+ "bytes": 61510,
+ "iter": 81,
+ "expl": 0.418,
+ "secs": 116,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9649,
+   0.003,
+   0.0321
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.4368,
+   0.3439,
+   0.2193
+  ]
+ },
+ "ev": [
+  3.044,
+  4.956
+ ],
+ "eq": [
+  0.4561,
+  0.5439
+ ],
+ "nodes": 10
+}

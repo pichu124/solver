@@ -1,0 +1,74 @@
+{
+ "code": "JsJh8s",
+ "cards": [
+  39,
+  38,
+  27
+ ],
+ "weight": 12,
+ "rank": 519,
+ "group": "twotone|paired|JT|d",
+ "file": "flops/JsJh8s.bin",
+ "bytes": 62752,
+ "iter": 101,
+ "expl": 0.447,
+ "secs": 371,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9432,
+   0.0264,
+   0.0304
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.3283,
+   0.5664,
+   0.1054
+  ]
+ },
+ "ev": [
+  2.901,
+  5.101
+ ],
+ "eq": [
+  0.4478,
+  0.5522
+ ],
+ "nodes": 10
+}

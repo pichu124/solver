@@ -1,0 +1,74 @@
+{
+ "code": "TsTh5s",
+ "cards": [
+  35,
+  34,
+  15
+ ],
+ "weight": 12,
+ "rank": 786,
+ "group": "twotone|paired|JT|d",
+ "file": "flops/TsTh5s.bin",
+ "bytes": 62954,
+ "iter": 81,
+ "expl": 0.4,
+ "secs": 207,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9755,
+   0.008,
+   0.0165
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.2148,
+   0.7811,
+   0.0041
+  ]
+ },
+ "ev": [
+  2.677,
+  5.325
+ ],
+ "eq": [
+  0.4326,
+  0.5674
+ ],
+ "nodes": 10
+}

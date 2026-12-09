@@ -1,0 +1,74 @@
+{
+ "code": "KsKhKd",
+ "cards": [
+  47,
+  46,
+  45
+ ],
+ "weight": 4,
+ "rank": 1753,
+ "group": "rainbow|trips|K|d",
+ "file": "flops/KsKhKd.bin",
+ "bytes": 60616,
+ "iter": 161,
+ "expl": 0.452,
+ "secs": 251,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9934,
+   0.0002,
+   0.0064
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.291,
+   0.6437,
+   0.0653
+  ]
+ },
+ "ev": [
+  2.416,
+  5.584
+ ],
+ "eq": [
+  0.4415,
+  0.5585
+ ],
+ "nodes": 10
+}
