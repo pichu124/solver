@@ -129,11 +129,13 @@ giải một tình huống đã khai báo trong `js/scenarios.js`, không cần 
 
 - Build TexasSolver một lần (có cache), chia 1755 flop cho `shards` job song song (mặc định 20,
   mỗi job 2 tiến trình × 2 luồng trên máy 4 nhân), mỗi job dừng nhận flop mới sau `time_limit` phút.
-- Job cuối gộp kết quả vào `library/<id>`, chạy `npm test`, đẩy lên `main` và deploy lại GitHub Pages.
-- Chạy lại cùng tình huống chỉ giải những flop còn thiếu.
+- Mỗi job giải xong đẩy ngay các flop mới lên nhánh `solve/<id>`. Gộp vào nhánh hiện tại (cập nhật
+  chỉ mục, chạy test, commit) bằng `scripts/merge-solve-branch.sh`, rồi đẩy lên `main` để deploy.
+- Chạy lại cùng tình huống chỉ giải những flop chưa có trên `main` hay nhánh `solve/<id>`.
 
 ```bash
 gh workflow run solve-library.yml -f scenario=4bet-co-btn-100
+bash scripts/merge-solve-branch.sh 4bet-co-btn-100 3bet-sb-utg-100
 ```
 
 ### Tạo hoặc mở rộng thư viện bằng solver JS
