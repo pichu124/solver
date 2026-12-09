@@ -1,0 +1,74 @@
+{
+ "code": "AsTs4s",
+ "cards": [
+  51,
+  35,
+  11
+ ],
+ "weight": 4,
+ "rank": 1676,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/AsTs4s.bin",
+ "bytes": 27910,
+ "iter": 91,
+ "expl": 0.4,
+ "secs": 63,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.5916,
+   0.4069,
+   0.0014
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6117,
+   0.0079,
+   0.3804
+  ]
+ },
+ "ev": [
+  3.531,
+  2.969
+ ],
+ "eq": [
+  0.5746,
+  0.4254
+ ],
+ "nodes": 10
+}
