@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getScenario, scenarioCfg, SCENARIOS } from '../js/scenarios.js';
+import { getScenario, scenarioCfg, SCENARIOS, sortScenarios } from '../js/scenarios.js';
 import { orderedFlops, allFlops, texture } from '../js/flops.js';
 import { cfgToJSON } from '../js/storage.js';
 
@@ -76,6 +76,7 @@ let man = { format: 1, scenarios: [] };
 try { man = JSON.parse(fs.readFileSync(manFile, 'utf8')); } catch { /* new */ }
 man.scenarios = man.scenarios.filter((s) => s.id !== sc.id);
 man.scenarios.push({ id: sc.id, name: sc.name, path: `${sc.id}/index.json`, count: index.flops.length });
+man.scenarios = sortScenarios(man.scenarios);
 writeJSON(manFile, man);
 
 const weight = index.flops.reduce((s, f) => s + f.weight, 0);

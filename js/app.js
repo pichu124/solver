@@ -8,7 +8,7 @@ import { cfgKeyString, hashString, cfgFromJSON, inflateRaw } from './storage.js'
 import * as library from './library.js';
 import { texture } from './flops.js';
 import { decodeFlopHeader, decodeFlopNode, flopFromTransport, isPlainFlopFile } from './libformat.js';
-import { scenarioUi } from './scenarios.js';
+import { scenarioUi, sortScenarios } from './scenarios.js';
 import { classifyHand, rangeBreakdown, MADE, DRAWS } from './handclass.js';
 import { initTrainer } from './trainer.js';
 import { initPreflop } from './preflop.js';
@@ -1201,10 +1201,17 @@ async function fetchJSON(url) {
   return r.json();
 }
 
+/** The library manifest, its scenarios in display order (by opener position). */
+async function fetchManifest() {
+  const m = await fetchJSON('library/index.json');
+  m.scenarios = sortScenarios(m.scenarios);
+  return m;
+}
+
 async function loadManifest() {
   setPsStatus('Đang tải danh sách thư viện…');
   try {
-    lib.manifest = await fetchJSON('library/index.json');
+    lib.manifest = await fetchManifest();
   } catch (err) {
     setPsStatus('Chưa có thư viện giải sẵn. Tạo bằng: node scripts/build-library.mjs', true);
     return;
@@ -1691,7 +1698,7 @@ function initPresolved() {
   initPsChart();
   trainer = initTrainer({
     getManifest: () => {
-      if (!manifestP) { manifestP = fetchJSON('library/index.json'); manifestP.catch(() => { manifestP = null; }); }
+      if (!manifestP) { manifestP = fetchManifest(); manifestP.catch(() => { manifestP = null; }); }
       return manifestP;
     },
     fetchJSON, fetchLibBytes, buildHandsFor, actionColors, openInLibrary,
