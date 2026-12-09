@@ -1,0 +1,86 @@
+{
+ "code": "AsKs2s",
+ "cards": [
+  51,
+  47,
+  3
+ ],
+ "weight": 4,
+ "rank": 1718,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/AsKs2s.bin",
+ "bytes": 24849,
+ "iter": 91,
+ "expl": 0.474,
+ "secs": 59,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.5434,
+   0.4563,
+   0.0003,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.0005,
+   0.6209,
+   0.3787,
+   0
+  ]
+ },
+ "ev": [
+  4.044,
+  13.456
+ ],
+ "eq": [
+  0.3125,
+  0.6875
+ ],
+ "nodes": 12
+}
