@@ -1,0 +1,86 @@
+{
+ "code": "9s4h4d",
+ "cards": [
+  31,
+  10,
+  9
+ ],
+ "weight": 12,
+ "rank": 1335,
+ "group": "rainbow|paired|low|d",
+ "file": "flops/9s4h4d.bin",
+ "bytes": 15213,
+ "iter": 61,
+ "expl": 0.364,
+ "secs": 15,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.25,
+    "add": 12.25
+   },
+   {
+    "kind": "bet",
+    "to": 24.5,
+    "add": 24.5
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.991,
+   0.0073,
+   0.0009,
+   0.0008
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.25,
+    "add": 12.25
+   },
+   {
+    "kind": "bet",
+    "to": 24.5,
+    "add": 24.5
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.2831,
+   0.4876,
+   0.1381,
+   0.0912
+  ]
+ },
+ "ev": [
+  10.556,
+  38.437
+ ],
+ "eq": [
+  0.4046,
+  0.5954
+ ],
+ "nodes": 12
+}
