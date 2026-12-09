@@ -89,15 +89,15 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
   khoảng 20 KB/flop. Turn/river không lưu: chọn lá turn để giải tiếp ngay trong trình duyệt từ range
   của thư viện (chiến lược flop vẫn là của thư viện).
 - Tình huống (`js/scenarios.js`), giải bằng TexasSolver tới exploitability 0,5% pot:
-  - Đủ 1755 flop cho 21 tình huống, xếp theo vị trí mở (cùng thứ tự trong ứng dụng):
-    - **UTG mở**: SRP UTG–BTN, SRP UTG–BB, 3-bet BTN vs UTG, 3-bet SB vs UTG.
+  - Đủ 1755 flop cho 22 tình huống, xếp theo vị trí mở (cùng thứ tự trong ứng dụng):
+    - **UTG mở**: SRP UTG–BTN, SRP UTG–BB, 3-bet CO vs UTG, 3-bet BTN vs UTG, 3-bet SB vs UTG.
     - **HJ mở**: SRP HJ–BTN, SRP HJ–BB, 3-bet BTN vs HJ, 3-bet SB vs HJ, 3-bet BB vs HJ.
     - **CO mở**: SRP CO–BTN, SRP CO–BB, 3-bet BTN vs CO, 3-bet SB vs CO, 3-bet BB vs CO, 4-bet CO vs BTN.
     - **BTN mở**: SRP BTN–BB, 3-bet SB vs BTN, 3-bet BB vs BTN, 4-bet BTN vs BB.
     - **SB mở**: SRP SB–BB, 3-bet BB vs SB.
     - **BB raise sau khi SB limp**: SB limp, BB raise 4bb, SB call (đang giải).
   - Đang giải trên GitHub Actions (100bb):
-    - 3-bet: HJ vs UTG, CO vs UTG, BB vs UTG, CO vs HJ.
+    - 3-bet: HJ vs UTG, BB vs UTG, CO vs HJ.
     - 4-bet: BTN vs SB, SB vs BB.
     - Pot limp: SB limp, BB check.
   - Đang giải, stack 40bb (không ante, cho giải đấu): SRP CO–BB, SRP BTN–BB, SRP SB–BB, 3-bet SB vs BTN,
