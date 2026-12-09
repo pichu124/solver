@@ -133,7 +133,7 @@ jobs:
 
   merge:
     needs: solve
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.solve.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -161,6 +161,7 @@ jobs:
           npm test
           n=$(node -e "console.log(require('./library/$SCENARIO/index.json').flops.length)")
           total=$(node -e "console.log(require('./library/$SCENARIO/index.json').totalFlops)")
+          if [ "$n" -eq 0 ]; then echo "no flops solved"; exit 1; fi
           label=$([ "$n" -ge "$total" ] && echo complete || echo progress)
           echo "## $SCENARIO: $n / $total flops ($label)" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
