@@ -1,0 +1,74 @@
+{
+ "code": "AsAhAd",
+ "cards": [
+  51,
+  50,
+  49
+ ],
+ "weight": 4,
+ "rank": 1754,
+ "group": "rainbow|trips|A|d",
+ "file": "flops/AsAhAd.bin",
+ "bytes": 53788,
+ "iter": 111,
+ "expl": 0.404,
+ "secs": 271,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9973,
+   0.0024,
+   0.0003
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.1592,
+   0.8386,
+   0.0023
+  ]
+ },
+ "ev": [
+  2.603,
+  5.397
+ ],
+ "eq": [
+  0.4396,
+  0.5604
+ ],
+ "nodes": 10
+}
