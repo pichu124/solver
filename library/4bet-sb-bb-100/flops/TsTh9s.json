@@ -1,0 +1,86 @@
+{
+ "code": "TsTh9s",
+ "cards": [
+  35,
+  34,
+  31
+ ],
+ "weight": 12,
+ "rank": 574,
+ "group": "twotone|paired|JT|d",
+ "file": "flops/TsTh9s.bin",
+ "bytes": 17027,
+ "iter": 61,
+ "expl": 0.349,
+ "secs": 27,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.2804,
+   0.3809,
+   0.2862,
+   0.0524
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.5884,
+   0.2787,
+   0.0991,
+   0.0338
+  ]
+ },
+ "ev": [
+  24.959,
+  19.052
+ ],
+ "eq": [
+  0.5455,
+  0.4545
+ ],
+ "nodes": 12
+}

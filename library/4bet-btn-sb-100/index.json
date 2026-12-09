@@ -2303,6 +2303,92 @@
    "nodes": 12
   },
   {
+   "code": "As9h8d",
+   "cards": [
+    51,
+    30,
+    25
+   ],
+   "weight": 24,
+   "rank": 19,
+   "group": "rainbow|unpaired|A|d",
+   "file": "flops/As9h8d.bin",
+   "bytes": 13876,
+   "iter": 61,
+   "expl": 0.354,
+   "secs": 20,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9438,
+     0.0549,
+     0.0011,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.171,
+     0.8252,
+     0.0034,
+     0.0004
+    ]
+   },
+   "ev": [
+    12.171,
+    36.826
+   ],
+   "eq": [
+    0.3278,
+    0.6722
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js6h5s",
    "cards": [
     39,
@@ -3933,6 +4019,92 @@
    "eq": [
     0.329,
     0.671
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ts9h4s",
+   "cards": [
+    35,
+    30,
+    11
+   ],
+   "weight": 12,
+   "rank": 39,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Ts9h4s.bin",
+   "bytes": 14961,
+   "iter": 61,
+   "expl": 0.408,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7575,
+     0.2201,
+     0.01,
+     0.0124
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.527,
+     0.3748,
+     0.0407,
+     0.0574
+    ]
+   },
+   "ev": [
+    18.463,
+    30.529
+   ],
+   "eq": [
+    0.46,
+    0.54
    ],
    "nodes": 12
   },
@@ -5571,6 +5743,92 @@
    "nodes": 12
   },
   {
+   "code": "QsJh2s",
+   "cards": [
+    43,
+    38,
+    3
+   ],
+   "weight": 12,
+   "rank": 59,
+   "group": "twotone|unpaired|Q|d",
+   "file": "flops/QsJh2s.bin",
+   "bytes": 14130,
+   "iter": 61,
+   "expl": 0.367,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2206,
+     0.6731,
+     0.0241,
+     0.0822
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6427,
+     0.196,
+     0.0556,
+     0.1057
+    ]
+   },
+   "ev": [
+    28.599,
+    20.403
+   ],
+   "eq": [
+    0.5661,
+    0.4339
+   ],
+   "nodes": 12
+  },
+  {
    "code": "AsKh5s",
    "cards": [
     51,
@@ -7201,6 +7459,92 @@
    "eq": [
     0.428,
     0.572
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "9s6h2d",
+   "cards": [
+    31,
+    18,
+    1
+   ],
+   "weight": 24,
+   "rank": 79,
+   "group": "rainbow|unpaired|low|d",
+   "file": "flops/9s6h2d.bin",
+   "bytes": 15371,
+   "iter": 71,
+   "expl": 0.459,
+   "secs": 25,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8269,
+     0.1684,
+     0.0042,
+     0.0004
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4563,
+     0.3942,
+     0.1082,
+     0.0413
+    ]
+   },
+   "ev": [
+    13.353,
+    35.643
+   ],
+   "eq": [
+    0.4352,
+    0.5648
    ],
    "nodes": 12
   },
@@ -8839,6 +9183,92 @@
    "nodes": 12
   },
   {
+   "code": "AsJs9h",
+   "cards": [
+    51,
+    39,
+    30
+   ],
+   "weight": 12,
+   "rank": 99,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/AsJs9h.bin",
+   "bytes": 13371,
+   "iter": 51,
+   "expl": 0.395,
+   "secs": 14,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6063,
+     0.2599,
+     0.133,
+     0.0008
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.3271,
+     0.6685,
+     0.0037,
+     0.0007
+    ]
+   },
+   "ev": [
+    22.484,
+    26.507
+   ],
+   "eq": [
+    0.4381,
+    0.5619
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Ts8h2s",
    "cards": [
     35,
@@ -10469,6 +10899,92 @@
    "eq": [
     0.4674,
     0.5326
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "QsJs7s",
+   "cards": [
+    43,
+    39,
+    23
+   ],
+   "weight": 4,
+   "rank": 119,
+   "group": "monotone|unpaired|Q|d",
+   "file": "flops/QsJs7s.bin",
+   "bytes": 14133,
+   "iter": 51,
+   "expl": 0.486,
+   "secs": 11,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5642,
+     0.4279,
+     0.0058,
+     0.002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5307,
+     0.4239,
+     0.0407,
+     0.0047
+    ]
+   },
+   "ev": [
+    23.381,
+    25.619
+   ],
+   "eq": [
+    0.523,
+    0.477
    ],
    "nodes": 12
   },
@@ -12107,6 +12623,92 @@
    "nodes": 12
   },
   {
+   "code": "AsTs9h",
+   "cards": [
+    51,
+    35,
+    30
+   ],
+   "weight": 12,
+   "rank": 139,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/AsTs9h.bin",
+   "bytes": 13547,
+   "iter": 61,
+   "expl": 0.336,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7764,
+     0.1565,
+     0.0665,
+     0.0005
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.3397,
+     0.6586,
+     0.0013,
+     0.0004
+    ]
+   },
+   "ev": [
+    18.016,
+    30.977
+   ],
+   "eq": [
+    0.402,
+    0.598
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Ts8h3d",
    "cards": [
     35,
@@ -13737,6 +14339,92 @@
    "eq": [
     0.4379,
     0.5621
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ts8s3h",
+   "cards": [
+    35,
+    27,
+    6
+   ],
+   "weight": 12,
+   "rank": 159,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Ts8s3h.bin",
+   "bytes": 15048,
+   "iter": 61,
+   "expl": 0.367,
+   "secs": 18,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7621,
+     0.2128,
+     0.0034,
+     0.0218
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5493,
+     0.289,
+     0.0516,
+     0.1101
+    ]
+   },
+   "ev": [
+    18.31,
+    30.683
+   ],
+   "eq": [
+    0.4642,
+    0.5358
    ],
    "nodes": 12
   },
@@ -15375,6 +16063,92 @@
    "nodes": 12
   },
   {
+   "code": "8s5h2d",
+   "cards": [
+    27,
+    14,
+    1
+   ],
+   "weight": 24,
+   "rank": 179,
+   "group": "rainbow|unpaired|low|d",
+   "file": "flops/8s5h2d.bin",
+   "bytes": 15295,
+   "iter": 71,
+   "expl": 0.367,
+   "secs": 26,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8807,
+     0.0776,
+     0.0405,
+     0.0012
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4568,
+     0.3696,
+     0.0409,
+     0.1327
+    ]
+   },
+   "ev": [
+    12.261,
+    36.737
+   ],
+   "eq": [
+    0.4248,
+    0.5752
+   ],
+   "nodes": 12
+  },
+  {
    "code": "KsJs5h",
    "cards": [
     47,
@@ -17005,6 +17779,92 @@
    "eq": [
     0.4756,
     0.5244
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "8s7h5h",
+   "cards": [
+    27,
+    22,
+    14
+   ],
+   "weight": 12,
+   "rank": 199,
+   "group": "twotone|unpaired|low|c",
+   "file": "flops/8s7h5h.bin",
+   "bytes": 15286,
+   "iter": 71,
+   "expl": 0.45,
+   "secs": 20,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8277,
+     0.0383,
+     0.062,
+     0.0719
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4643,
+     0.2234,
+     0.0732,
+     0.2391
+    ]
+   },
+   "ev": [
+    13.374,
+    35.625
+   ],
+   "eq": [
+    0.4337,
+    0.5663
    ],
    "nodes": 12
   },
@@ -18643,6 +19503,92 @@
    "nodes": 12
   },
   {
+   "code": "Qs7h2d",
+   "cards": [
+    43,
+    22,
+    1
+   ],
+   "weight": 24,
+   "rank": 219,
+   "group": "rainbow|unpaired|Q|d",
+   "file": "flops/Qs7h2d.bin",
+   "bytes": 14702,
+   "iter": 61,
+   "expl": 0.375,
+   "secs": 23,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1597,
+     0.8338,
+     0.0055,
+     0.001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5436,
+     0.3502,
+     0.0867,
+     0.0195
+    ]
+   },
+   "ev": [
+    22.347,
+    26.651
+   ],
+   "eq": [
+    0.5263,
+    0.4737
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Ks6s2h",
    "cards": [
     47,
@@ -20273,6 +21219,92 @@
    "eq": [
     0.3258,
     0.6742
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "9s9h4s",
+   "cards": [
+    31,
+    30,
+    11
+   ],
+   "weight": 12,
+   "rank": 239,
+   "group": "twotone|paired|low|d",
+   "file": "flops/9s9h4s.bin",
+   "bytes": 15211,
+   "iter": 61,
+   "expl": 0.438,
+   "secs": 18,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9726,
+     0.0092,
+     0.0025,
+     0.0157
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4282,
+     0.1905,
+     0.1258,
+     0.2555
+    ]
+   },
+   "ev": [
+    12.305,
+    36.706
+   ],
+   "eq": [
+    0.4192,
+    0.5808
    ],
    "nodes": 12
   },
@@ -21911,6 +22943,92 @@
    "nodes": 12
   },
   {
+   "code": "Qs6s2s",
+   "cards": [
+    43,
+    19,
+    3
+   ],
+   "weight": 4,
+   "rank": 259,
+   "group": "monotone|unpaired|Q|d",
+   "file": "flops/Qs6s2s.bin",
+   "bytes": 14718,
+   "iter": 71,
+   "expl": 0.411,
+   "secs": 13,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7871,
+     0.2127,
+     0.0002,
+     0.0001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4086,
+     0.4595,
+     0.1312,
+     0.0007
+    ]
+   },
+   "ev": [
+    19.029,
+    29.971
+   ],
+   "eq": [
+    0.4902,
+    0.5098
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Qs9s7h",
    "cards": [
     43,
@@ -23541,6 +24659,92 @@
    "eq": [
     0.318,
     0.682
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "AsAh9d",
+   "cards": [
+    51,
+    50,
+    29
+   ],
+   "weight": 12,
+   "rank": 279,
+   "group": "rainbow|paired|A|d",
+   "file": "flops/AsAh9d.bin",
+   "bytes": 12454,
+   "iter": 61,
+   "expl": 0.315,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9417,
+     0.0355,
+     0.0226,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0315,
+     0.9564,
+     0.0103,
+     0.0017
+    ]
+   },
+   "ev": [
+    12.183,
+    36.815
+   ],
+   "eq": [
+    0.3111,
+    0.6889
    ],
    "nodes": 12
   },
@@ -25179,6 +26383,92 @@
    "nodes": 12
   },
   {
+   "code": "Ts4s2h",
+   "cards": [
+    35,
+    11,
+    2
+   ],
+   "weight": 12,
+   "rank": 299,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Ts4s2h.bin",
+   "bytes": 15049,
+   "iter": 61,
+   "expl": 0.458,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7793,
+     0.0336,
+     0.0515,
+     0.1356
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4912,
+     0.3055,
+     0.0571,
+     0.1462
+    ]
+   },
+   "ev": [
+    17.352,
+    31.648
+   ],
+   "eq": [
+    0.4493,
+    0.5507
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js8h6d",
    "cards": [
     39,
@@ -26809,6 +28099,92 @@
    "eq": [
     0.4603,
     0.5397
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "KsTs6s",
+   "cards": [
+    47,
+    35,
+    19
+   ],
+   "weight": 4,
+   "rank": 319,
+   "group": "monotone|unpaired|K|d",
+   "file": "flops/KsTs6s.bin",
+   "bytes": 13799,
+   "iter": 51,
+   "expl": 0.465,
+   "secs": 10,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.992,
+     0.0066,
+     0.0009,
+     0.0005
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1727,
+     0.565,
+     0.184,
+     0.0782
+    ]
+   },
+   "ev": [
+    16.139,
+    32.861
+   ],
+   "eq": [
+    0.426,
+    0.574
    ],
    "nodes": 12
   },
@@ -28447,6 +29823,92 @@
    "nodes": 12
   },
   {
+   "code": "5s3h2d",
+   "cards": [
+    15,
+    6,
+    1
+   ],
+   "weight": 24,
+   "rank": 339,
+   "group": "rainbow|unpaired|low|c",
+   "file": "flops/5s3h2d.bin",
+   "bytes": 15207,
+   "iter": 51,
+   "expl": 0.471,
+   "secs": 19,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9282,
+     0.0024,
+     0.0056,
+     0.0638
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0338,
+     0.0724,
+     0.1626,
+     0.7311
+    ]
+   },
+   "ev": [
+    5.585,
+    43.407
+   ],
+   "eq": [
+    0.3776,
+    0.6224
+   ],
+   "nodes": 12
+  },
+  {
    "code": "7s4h2d",
    "cards": [
     23,
@@ -30077,6 +31539,92 @@
    "eq": [
     0.4473,
     0.5527
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "As5s5h",
+   "cards": [
+    51,
+    15,
+    14
+   ],
+   "weight": 12,
+   "rank": 359,
+   "group": "twotone|paired|A|d",
+   "file": "flops/As5s5h.bin",
+   "bytes": 13798,
+   "iter": 61,
+   "expl": 0.295,
+   "secs": 16,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9919,
+     0.006,
+     0.002,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1568,
+     0.8378,
+     0.0049,
+     0.0005
+    ]
+   },
+   "ev": [
+    11.893,
+    37.11
+   ],
+   "eq": [
+    0.3245,
+    0.6755
    ],
    "nodes": 12
   },
@@ -31715,6 +33263,92 @@
    "nodes": 12
   },
   {
+   "code": "KsTs6h",
+   "cards": [
+    47,
+    35,
+    18
+   ],
+   "weight": 12,
+   "rank": 379,
+   "group": "twotone|unpaired|K|d",
+   "file": "flops/KsTs6h.bin",
+   "bytes": 13805,
+   "iter": 51,
+   "expl": 0.435,
+   "secs": 14,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9932,
+     0.0052,
+     0.001,
+     0.0007
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0656,
+     0.823,
+     0.1052,
+     0.0062
+    ]
+   },
+   "ev": [
+    14.902,
+    34.099
+   ],
+   "eq": [
+    0.4116,
+    0.5884
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js8h2h",
    "cards": [
     39,
@@ -33345,6 +34979,92 @@
    "eq": [
     0.3942,
     0.6058
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ts5s2s",
+   "cards": [
+    35,
+    15,
+    3
+   ],
+   "weight": 4,
+   "rank": 399,
+   "group": "monotone|unpaired|JT|d",
+   "file": "flops/Ts5s2s.bin",
+   "bytes": 14979,
+   "iter": 71,
+   "expl": 0.381,
+   "secs": 13,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8296,
+     0.17,
+     0.0003,
+     0.0001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4556,
+     0.5092,
+     0.0295,
+     0.0057
+    ]
+   },
+   "ev": [
+    18.638,
+    30.362
+   ],
+   "eq": [
+    0.4603,
+    0.5397
    ],
    "nodes": 12
   },
@@ -34983,6 +36703,92 @@
    "nodes": 12
   },
   {
+   "code": "QsTh5s",
+   "cards": [
+    43,
+    34,
+    15
+   ],
+   "weight": 12,
+   "rank": 419,
+   "group": "twotone|unpaired|Q|d",
+   "file": "flops/QsTh5s.bin",
+   "bytes": 14213,
+   "iter": 61,
+   "expl": 0.359,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1202,
+     0.5688,
+     0.0943,
+     0.2167
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5737,
+     0.295,
+     0.0606,
+     0.0707
+    ]
+   },
+   "ev": [
+    25.095,
+    23.9
+   ],
+   "eq": [
+    0.5375,
+    0.4625
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Ts5h4d",
    "cards": [
     35,
@@ -36613,6 +38419,92 @@
    "eq": [
     0.4687,
     0.5313
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "AsKsQs",
+   "cards": [
+    51,
+    47,
+    43
+   ],
+   "weight": 4,
+   "rank": 439,
+   "group": "monotone|unpaired|A|c",
+   "file": "flops/AsKsQs.bin",
+   "bytes": 12201,
+   "iter": 71,
+   "expl": 0.363,
+   "secs": 11,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9975,
+     0.0021,
+     0.0001,
+     0.0003
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0601,
+     0.9281,
+     0.0109,
+     0.0009
+    ]
+   },
+   "ev": [
+    15.467,
+    33.533
+   ],
+   "eq": [
+    0.4124,
+    0.5876
    ],
    "nodes": 12
   },
@@ -38251,6 +40143,92 @@
    "nodes": 12
   },
   {
+   "code": "AsKh8d",
+   "cards": [
+    51,
+    46,
+    25
+   ],
+   "weight": 24,
+   "rank": 459,
+   "group": "rainbow|unpaired|A|d",
+   "file": "flops/AsKh8d.bin",
+   "bytes": 12704,
+   "iter": 61,
+   "expl": 0.361,
+   "secs": 18,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7778,
+     0.2216,
+     0.0005,
+     0.0001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0172,
+     0.8565,
+     0.1253,
+     0.001
+    ]
+   },
+   "ev": [
+    8.468,
+    40.532
+   ],
+   "eq": [
+    0.2733,
+    0.7267
+   ],
+   "nodes": 12
+  },
+  {
    "code": "JsTh5d",
    "cards": [
     39,
@@ -39881,6 +41859,92 @@
    "eq": [
     0.4257,
     0.5743
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ks9s5h",
+   "cards": [
+    47,
+    31,
+    14
+   ],
+   "weight": 12,
+   "rank": 479,
+   "group": "twotone|unpaired|K|d",
+   "file": "flops/Ks9s5h.bin",
+   "bytes": 13873,
+   "iter": 41,
+   "expl": 0.457,
+   "secs": 12,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9929,
+     0.0047,
+     0.0014,
+     0.0011
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.026,
+     0.8245,
+     0.1236,
+     0.0259
+    ]
+   },
+   "ev": [
+    8.29,
+    40.71
+   ],
+   "eq": [
+    0.3365,
+    0.6635
    ],
    "nodes": 12
   },
@@ -41519,6 +43583,92 @@
    "nodes": 12
   },
   {
+   "code": "As9s6h",
+   "cards": [
+    51,
+    31,
+    18
+   ],
+   "weight": 12,
+   "rank": 499,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/As9s6h.bin",
+   "bytes": 13887,
+   "iter": 61,
+   "expl": 0.428,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9287,
+     0.0631,
+     0.0081,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2142,
+     0.7828,
+     0.0025,
+     0.0004
+    ]
+   },
+   "ev": [
+    12.314,
+    36.685
+   ],
+   "eq": [
+    0.3254,
+    0.6746
+   ],
+   "nodes": 12
+  },
+  {
    "code": "7s3s3h",
    "cards": [
     23,
@@ -43149,6 +45299,92 @@
    "eq": [
     0.4016,
     0.5984
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "JsJh8s",
+   "cards": [
+    39,
+    38,
+    27
+   ],
+   "weight": 12,
+   "rank": 519,
+   "group": "twotone|paired|JT|d",
+   "file": "flops/JsJh8s.bin",
+   "bytes": 14460,
+   "iter": 61,
+   "expl": 0.378,
+   "secs": 16,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7145,
+     0.282,
+     0.0013,
+     0.0022
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5698,
+     0.2797,
+     0.0965,
+     0.0541
+    ]
+   },
+   "ev": [
+    19.769,
+    29.245
+   ],
+   "eq": [
+    0.4799,
+    0.5201
    ],
    "nodes": 12
   },
@@ -44787,6 +47023,92 @@
    "nodes": 12
   },
   {
+   "code": "As3h2s",
+   "cards": [
+    51,
+    6,
+    3
+   ],
+   "weight": 12,
+   "rank": 539,
+   "group": "twotone|unpaired|A|c",
+   "file": "flops/As3h2s.bin",
+   "bytes": 13876,
+   "iter": 61,
+   "expl": 0.357,
+   "secs": 16,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9703,
+     0.0277,
+     0.0019,
+     0.0001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1376,
+     0.8584,
+     0.0033,
+     0.0007
+    ]
+   },
+   "ev": [
+    11.439,
+    37.557
+   ],
+   "eq": [
+    0.327,
+    0.673
+   ],
+   "nodes": 12
+  },
+  {
    "code": "As8h5d",
    "cards": [
     51,
@@ -46417,6 +48739,92 @@
    "eq": [
     0.3301,
     0.6699
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Js5h3d",
+   "cards": [
+    39,
+    14,
+    5
+   ],
+   "weight": 24,
+   "rank": 559,
+   "group": "rainbow|unpaired|JT|d",
+   "file": "flops/Js5h3d.bin",
+   "bytes": 14636,
+   "iter": 61,
+   "expl": 0.375,
+   "secs": 21,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5464,
+     0.4485,
+     0.0029,
+     0.0021
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.3689,
+     0.6273,
+     0.0021,
+     0.0017
+    ]
+   },
+   "ev": [
+    20.844,
+    28.154
+   ],
+   "eq": [
+    0.4793,
+    0.5207
    ],
    "nodes": 12
   },
@@ -48055,6 +50463,92 @@
    "nodes": 12
   },
   {
+   "code": "KsQh3d",
+   "cards": [
+    47,
+    42,
+    5
+   ],
+   "weight": 24,
+   "rank": 579,
+   "group": "rainbow|unpaired|K|d",
+   "file": "flops/KsQh3d.bin",
+   "bytes": 13197,
+   "iter": 71,
+   "expl": 0.459,
+   "secs": 23,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.934,
+     0.0602,
+     0.0056,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0879,
+     0.9097,
+     0.0019,
+     0.0005
+    ]
+   },
+   "ev": [
+    16.983,
+    32.02
+   ],
+   "eq": [
+    0.4065,
+    0.5935
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Ts5s4h",
    "cards": [
     35,
@@ -49685,6 +52179,92 @@
    "eq": [
     0.573,
     0.427
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "QsJh9d",
+   "cards": [
+    43,
+    38,
+    29
+   ],
+   "weight": 24,
+   "rank": 599,
+   "group": "rainbow|unpaired|Q|c",
+   "file": "flops/QsJh9d.bin",
+   "bytes": 14037,
+   "iter": 61,
+   "expl": 0.487,
+   "secs": 21,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0915,
+     0.7439,
+     0.148,
+     0.0165
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7525,
+     0.1125,
+     0.0877,
+     0.0472
+    ]
+   },
+   "ev": [
+    30.304,
+    18.703
+   ],
+   "eq": [
+    0.5832,
+    0.4168
    ],
    "nodes": 12
   },
@@ -51323,6 +53903,92 @@
    "nodes": 12
   },
   {
+   "code": "Qs4h2d",
+   "cards": [
+    43,
+    10,
+    1
+   ],
+   "weight": 24,
+   "rank": 619,
+   "group": "rainbow|unpaired|Q|d",
+   "file": "flops/Qs4h2d.bin",
+   "bytes": 14620,
+   "iter": 61,
+   "expl": 0.477,
+   "secs": 22,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4129,
+     0.5649,
+     0.0196,
+     0.0026
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5235,
+     0.4054,
+     0.0663,
+     0.0047
+    ]
+   },
+   "ev": [
+    20.683,
+    28.314
+   ],
+   "eq": [
+    0.5007,
+    0.4993
+   ],
+   "nodes": 12
+  },
+  {
    "code": "KsTs8h",
    "cards": [
     47,
@@ -52953,6 +55619,92 @@
    "eq": [
     0.4378,
     0.5622
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "As6h5s",
+   "cards": [
+    51,
+    18,
+    15
+   ],
+   "weight": 12,
+   "rank": 639,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/As6h5s.bin",
+   "bytes": 13953,
+   "iter": 61,
+   "expl": 0.298,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.964,
+     0.0326,
+     0.0033,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1422,
+     0.8532,
+     0.0041,
+     0.0005
+    ]
+   },
+   "ev": [
+    11.941,
+    37.059
+   ],
+   "eq": [
+    0.3265,
+    0.6735
    ],
    "nodes": 12
   },
@@ -54591,6 +57343,92 @@
    "nodes": 12
   },
   {
+   "code": "As7h6d",
+   "cards": [
+    51,
+    22,
+    17
+   ],
+   "weight": 24,
+   "rank": 659,
+   "group": "rainbow|unpaired|A|d",
+   "file": "flops/As7h6d.bin",
+   "bytes": 13970,
+   "iter": 61,
+   "expl": 0.392,
+   "secs": 21,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9451,
+     0.0498,
+     0.0049,
+     0.0001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0931,
+     0.9037,
+     0.0028,
+     0.0004
+    ]
+   },
+   "ev": [
+    11.952,
+    37.048
+   ],
+   "eq": [
+    0.3236,
+    0.6764
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js7h2s",
    "cards": [
     39,
@@ -56221,6 +59059,92 @@
    "eq": [
     0.4239,
     0.5761
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "8s5s2h",
+   "cards": [
+    27,
+    15,
+    2
+   ],
+   "weight": 12,
+   "rank": 679,
+   "group": "twotone|unpaired|low|d",
+   "file": "flops/8s5s2h.bin",
+   "bytes": 15277,
+   "iter": 71,
+   "expl": 0.467,
+   "secs": 20,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9031,
+     0.02,
+     0.014,
+     0.063
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.417,
+     0.3226,
+     0.0425,
+     0.2179
+    ]
+   },
+   "ev": [
+    12.572,
+    36.428
+   ],
+   "eq": [
+    0.4269,
+    0.5731
    ],
    "nodes": 12
   },
@@ -57859,6 +60783,92 @@
    "nodes": 12
   },
   {
+   "code": "9s9h2s",
+   "cards": [
+    31,
+    30,
+    3
+   ],
+   "weight": 12,
+   "rank": 699,
+   "group": "twotone|paired|low|d",
+   "file": "flops/9s9h2s.bin",
+   "bytes": 15302,
+   "iter": 71,
+   "expl": 0.346,
+   "secs": 19,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9856,
+     0.0049,
+     0.0014,
+     0.0081
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.466,
+     0.1015,
+     0.1917,
+     0.2408
+    ]
+   },
+   "ev": [
+    12.739,
+    36.271
+   ],
+   "eq": [
+    0.4297,
+    0.5703
+   ],
+   "nodes": 12
+  },
+  {
    "code": "9s9h2d",
    "cards": [
     31,
@@ -59489,6 +62499,92 @@
    "eq": [
     0.4796,
     0.5204
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Js8h5h",
+   "cards": [
+    39,
+    26,
+    14
+   ],
+   "weight": 12,
+   "rank": 719,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Js8h5h.bin",
+   "bytes": 14713,
+   "iter": 61,
+   "expl": 0.437,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5761,
+     0.4195,
+     0.0026,
+     0.0018
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4906,
+     0.4468,
+     0.0511,
+     0.0115
+    ]
+   },
+   "ev": [
+    22.18,
+    26.817
+   ],
+   "eq": [
+    0.4982,
+    0.5018
    ],
    "nodes": 12
   },
@@ -61127,6 +64223,92 @@
    "nodes": 12
   },
   {
+   "code": "AsKh2s",
+   "cards": [
+    51,
+    46,
+    3
+   ],
+   "weight": 12,
+   "rank": 739,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/AsKh2s.bin",
+   "bytes": 12703,
+   "iter": 51,
+   "expl": 0.486,
+   "secs": 13,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7625,
+     0.2367,
+     0.0006,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0193,
+     0.9288,
+     0.05,
+     0.0018
+    ]
+   },
+   "ev": [
+    8.634,
+    40.367
+   ],
+   "eq": [
+    0.2803,
+    0.7197
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Ks7s6h",
    "cards": [
     47,
@@ -62757,6 +65939,92 @@
    "eq": [
     0.4989,
     0.5011
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Qs8h6d",
+   "cards": [
+    43,
+    26,
+    17
+   ],
+   "weight": 24,
+   "rank": 759,
+   "group": "rainbow|unpaired|Q|d",
+   "file": "flops/Qs8h6d.bin",
+   "bytes": 14710,
+   "iter": 61,
+   "expl": 0.4,
+   "secs": 21,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0362,
+     0.9576,
+     0.0052,
+     0.001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5633,
+     0.3699,
+     0.0528,
+     0.0139
+    ]
+   },
+   "ev": [
+    22.783,
+    26.216
+   ],
+   "eq": [
+    0.5288,
+    0.4712
    ],
    "nodes": 12
   },
@@ -64395,6 +67663,92 @@
    "nodes": 12
   },
   {
+   "code": "Js7h4s",
+   "cards": [
+    39,
+    22,
+    11
+   ],
+   "weight": 12,
+   "rank": 779,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Js7h4s.bin",
+   "bytes": 14796,
+   "iter": 61,
+   "expl": 0.402,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6441,
+     0.3532,
+     0.0012,
+     0.0015
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.455,
+     0.5383,
+     0.0022,
+     0.0045
+    ]
+   },
+   "ev": [
+    21.383,
+    27.617
+   ],
+   "eq": [
+    0.4844,
+    0.5156
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Qs7h2h",
    "cards": [
     43,
@@ -66025,6 +69379,92 @@
    "eq": [
     0.5122,
     0.4878
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "3s3h2s",
+   "cards": [
+    7,
+    6,
+    3
+   ],
+   "weight": 12,
+   "rank": 799,
+   "group": "twotone|paired|low|d",
+   "file": "flops/3s3h2s.bin",
+   "bytes": 15289,
+   "iter": 61,
+   "expl": 0.462,
+   "secs": 18,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9021,
+     0.0081,
+     0.0034,
+     0.0864
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.38,
+     0.1933,
+     0.1111,
+     0.3156
+    ]
+   },
+   "ev": [
+    11.86,
+    37.152
+   ],
+   "eq": [
+    0.4217,
+    0.5783
    ],
    "nodes": 12
   },
@@ -67663,6 +71103,92 @@
    "nodes": 12
   },
   {
+   "code": "AsTs3h",
+   "cards": [
+    51,
+    35,
+    6
+   ],
+   "weight": 12,
+   "rank": 819,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/AsTs3h.bin",
+   "bytes": 13535,
+   "iter": 51,
+   "expl": 0.453,
+   "secs": 14,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7999,
+     0.1629,
+     0.0363,
+     0.0008
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2986,
+     0.6956,
+     0.005,
+     0.0008
+    ]
+   },
+   "ev": [
+    17.425,
+    31.569
+   ],
+   "eq": [
+    0.398,
+    0.602
+   ],
+   "nodes": 12
+  },
+  {
    "code": "As3s3h",
    "cards": [
     51,
@@ -69293,6 +72819,92 @@
    "eq": [
     0.432,
     0.568
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "9s6h3d",
+   "cards": [
+    31,
+    18,
+    5
+   ],
+   "weight": 24,
+   "rank": 839,
+   "group": "rainbow|unpaired|low|d",
+   "file": "flops/9s6h3d.bin",
+   "bytes": 15311,
+   "iter": 71,
+   "expl": 0.365,
+   "secs": 26,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8992,
+     0.0965,
+     0.004,
+     0.0003
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4394,
+     0.3968,
+     0.0941,
+     0.0696
+    ]
+   },
+   "ev": [
+    12.852,
+    36.141
+   ],
+   "eq": [
+    0.4259,
+    0.5741
    ],
    "nodes": 12
   },
@@ -70931,6 +74543,92 @@
    "nodes": 12
   },
   {
+   "code": "Js8s6h",
+   "cards": [
+    39,
+    27,
+    18
+   ],
+   "weight": 12,
+   "rank": 859,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Js8s6h.bin",
+   "bytes": 14884,
+   "iter": 71,
+   "expl": 0.378,
+   "secs": 19,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5909,
+     0.4078,
+     0.0006,
+     0.0007
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5197,
+     0.3864,
+     0.0665,
+     0.0274
+    ]
+   },
+   "ev": [
+    22.064,
+    26.936
+   ],
+   "eq": [
+    0.4989,
+    0.5011
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js7h6d",
    "cards": [
     39,
@@ -72561,6 +76259,92 @@
    "eq": [
     0.3187,
     0.6813
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Js6s3h",
+   "cards": [
+    39,
+    19,
+    6
+   ],
+   "weight": 12,
+   "rank": 879,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Js6s3h.bin",
+   "bytes": 14810,
+   "iter": 61,
+   "expl": 0.462,
+   "secs": 16,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6649,
+     0.3324,
+     0.0011,
+     0.0016
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4758,
+     0.4889,
+     0.0252,
+     0.01
+    ]
+   },
+   "ev": [
+    21.329,
+    27.667
+   ],
+   "eq": [
+    0.4884,
+    0.5116
    ],
    "nodes": 12
   },
@@ -74199,6 +77983,92 @@
    "nodes": 12
   },
   {
+   "code": "8s7h3d",
+   "cards": [
+    27,
+    22,
+    5
+   ],
+   "weight": 24,
+   "rank": 899,
+   "group": "rainbow|unpaired|low|d",
+   "file": "flops/8s7h3d.bin",
+   "bytes": 15374,
+   "iter": 71,
+   "expl": 0.393,
+   "secs": 27,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.736,
+     0.2563,
+     0.0073,
+     0.0004
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4738,
+     0.3554,
+     0.1196,
+     0.0512
+    ]
+   },
+   "ev": [
+    13.565,
+    35.432
+   ],
+   "eq": [
+    0.4364,
+    0.5636
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Ts9h4d",
    "cards": [
     35,
@@ -75829,6 +79699,92 @@
    "eq": [
     0.2818,
     0.7182
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "JsTs5h",
+   "cards": [
+    39,
+    35,
+    14
+   ],
+   "weight": 12,
+   "rank": 919,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/JsTs5h.bin",
+   "bytes": 14379,
+   "iter": 51,
+   "expl": 0.331,
+   "secs": 14,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.3073,
+     0.2254,
+     0.0599,
+     0.4075
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6035,
+     0.0638,
+     0.1659,
+     0.1668
+    ]
+   },
+   "ev": [
+    27.108,
+    21.889
+   ],
+   "eq": [
+    0.5321,
+    0.4679
    ],
    "nodes": 12
   },
@@ -77467,6 +81423,92 @@
    "nodes": 12
   },
   {
+   "code": "JsTs8h",
+   "cards": [
+    39,
+    35,
+    26
+   ],
+   "weight": 12,
+   "rank": 939,
+   "group": "twotone|unpaired|JT|c",
+   "file": "flops/JsTs8h.bin",
+   "bytes": 14524,
+   "iter": 51,
+   "expl": 0.345,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2672,
+     0.0093,
+     0.2474,
+     0.4761
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5652,
+     0.0291,
+     0.1756,
+     0.2301
+    ]
+   },
+   "ev": [
+    28.773,
+    20.227
+   ],
+   "eq": [
+    0.5444,
+    0.4556
+   ],
+   "nodes": 12
+  },
+  {
    "code": "JsJh9s",
    "cards": [
     39,
@@ -79097,6 +83139,92 @@
    "eq": [
     0.3698,
     0.6302
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "AsKh5h",
+   "cards": [
+    51,
+    46,
+    14
+   ],
+   "weight": 12,
+   "rank": 959,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/AsKh5h.bin",
+   "bytes": 12537,
+   "iter": 51,
+   "expl": 0.367,
+   "secs": 13,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8569,
+     0.1422,
+     0.0006,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0147,
+     0.9601,
+     0.0238,
+     0.0013
+    ]
+   },
+   "ev": [
+    8.435,
+    40.565
+   ],
+   "eq": [
+    0.2754,
+    0.7246
    ],
    "nodes": 12
   },
@@ -80735,6 +84863,92 @@
    "nodes": 12
   },
   {
+   "code": "Ts7s6h",
+   "cards": [
+    35,
+    23,
+    18
+   ],
+   "weight": 12,
+   "rank": 979,
+   "group": "twotone|unpaired|JT|c",
+   "file": "flops/Ts7s6h.bin",
+   "bytes": 15139,
+   "iter": 61,
+   "expl": 0.485,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7374,
+     0.1682,
+     0.0075,
+     0.0869
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5492,
+     0.2749,
+     0.0549,
+     0.1209
+    ]
+   },
+   "ev": [
+    18.161,
+    30.839
+   ],
+   "eq": [
+    0.4651,
+    0.5349
+   ],
+   "nodes": 12
+  },
+  {
    "code": "QsJs9h",
    "cards": [
     43,
@@ -82365,6 +86579,92 @@
    "eq": [
     0.3386,
     0.6614
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Qs4h2h",
+   "cards": [
+    43,
+    10,
+    2
+   ],
+   "weight": 12,
+   "rank": 999,
+   "group": "twotone|unpaired|Q|d",
+   "file": "flops/Qs4h2h.bin",
+   "bytes": 14627,
+   "iter": 61,
+   "expl": 0.467,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.565,
+     0.4264,
+     0.0067,
+     0.0019
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4867,
+     0.4017,
+     0.0881,
+     0.0235
+    ]
+   },
+   "ev": [
+    20.876,
+    28.118
+   ],
+   "eq": [
+    0.5003,
+    0.4997
    ],
    "nodes": 12
   },
@@ -84003,6 +88303,92 @@
    "nodes": 12
   },
   {
+   "code": "Js8h3s",
+   "cards": [
+    39,
+    26,
+    7
+   ],
+   "weight": 12,
+   "rank": 1019,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Js8h3s.bin",
+   "bytes": 14796,
+   "iter": 61,
+   "expl": 0.443,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6034,
+     0.3936,
+     0.0012,
+     0.0017
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5109,
+     0.4133,
+     0.0587,
+     0.017
+    ]
+   },
+   "ev": [
+    21.833,
+    27.167
+   ],
+   "eq": [
+    0.4933,
+    0.5067
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Qs7s5h",
    "cards": [
     43,
@@ -85633,6 +90019,92 @@
    "eq": [
     0.4132,
     0.5868
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "7s6h4s",
+   "cards": [
+    23,
+    18,
+    11
+   ],
+   "weight": 12,
+   "rank": 1039,
+   "group": "twotone|unpaired|low|c",
+   "file": "flops/7s6h4s.bin",
+   "bytes": 15376,
+   "iter": 61,
+   "expl": 0.478,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7689,
+     0.0228,
+     0.0291,
+     0.1792
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4122,
+     0.2425,
+     0.0283,
+     0.317
+    ]
+   },
+   "ev": [
+    12.993,
+    36.006
+   ],
+   "eq": [
+    0.4262,
+    0.5738
    ],
    "nodes": 12
   },
@@ -87271,6 +91743,92 @@
    "nodes": 12
   },
   {
+   "code": "Js7h3h",
+   "cards": [
+    39,
+    22,
+    6
+   ],
+   "weight": 12,
+   "rank": 1059,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Js7h3h.bin",
+   "bytes": 14799,
+   "iter": 61,
+   "expl": 0.457,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6195,
+     0.3776,
+     0.0013,
+     0.0016
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.49,
+     0.4687,
+     0.0285,
+     0.0127
+    ]
+   },
+   "ev": [
+    21.812,
+    27.186
+   ],
+   "eq": [
+    0.4921,
+    0.5079
+   ],
+   "nodes": 12
+  },
+  {
    "code": "AsJh9h",
    "cards": [
     51,
@@ -88901,6 +93459,92 @@
    "eq": [
     0.3254,
     0.6746
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ts9h6s",
+   "cards": [
+    35,
+    30,
+    19
+   ],
+   "weight": 12,
+   "rank": 1079,
+   "group": "twotone|unpaired|JT|c",
+   "file": "flops/Ts9h6s.bin",
+   "bytes": 15045,
+   "iter": 71,
+   "expl": 0.447,
+   "secs": 19,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7494,
+     0.2038,
+     0.0046,
+     0.0423
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5511,
+     0.2397,
+     0.1317,
+     0.0775
+    ]
+   },
+   "ev": [
+    18.898,
+    30.094
+   ],
+   "eq": [
+    0.4736,
+    0.5264
    ],
    "nodes": 12
   },
@@ -90539,6 +95183,92 @@
    "nodes": 12
   },
   {
+   "code": "Js8h5s",
+   "cards": [
+    39,
+    26,
+    15
+   ],
+   "weight": 12,
+   "rank": 1099,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Js8h5s.bin",
+   "bytes": 14717,
+   "iter": 61,
+   "expl": 0.454,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5848,
+     0.4111,
+     0.0024,
+     0.0018
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4889,
+     0.4452,
+     0.0517,
+     0.0142
+    ]
+   },
+   "ev": [
+    21.902,
+    27.098
+   ],
+   "eq": [
+    0.4962,
+    0.5038
+   ],
+   "nodes": 12
+  },
+  {
    "code": "AsQh7h",
    "cards": [
     51,
@@ -92169,6 +96899,92 @@
    "eq": [
     0.2785,
     0.7215
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "JsTh8s",
+   "cards": [
+    39,
+    34,
+    27
+   ],
+   "weight": 12,
+   "rank": 1119,
+   "group": "twotone|unpaired|JT|c",
+   "file": "flops/JsTh8s.bin",
+   "bytes": 14527,
+   "iter": 51,
+   "expl": 0.342,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2753,
+     0.0111,
+     0.2479,
+     0.4657
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5699,
+     0.019,
+     0.1783,
+     0.2328
+    ]
+   },
+   "ev": [
+    28.667,
+    20.326
+   ],
+   "eq": [
+    0.5438,
+    0.4562
    ],
    "nodes": 12
   },
@@ -93807,6 +98623,92 @@
    "nodes": 12
   },
   {
+   "code": "AsJs4h",
+   "cards": [
+    51,
+    39,
+    10
+   ],
+   "weight": 12,
+   "rank": 1139,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/AsJs4h.bin",
+   "bytes": 13363,
+   "iter": 51,
+   "expl": 0.359,
+   "secs": 13,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7114,
+     0.2186,
+     0.0693,
+     0.0007
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.3156,
+     0.6784,
+     0.0055,
+     0.0005
+    ]
+   },
+   "ev": [
+    21.615,
+    27.382
+   ],
+   "eq": [
+    0.4323,
+    0.5677
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js7h5h",
    "cards": [
     39,
@@ -95437,6 +100339,92 @@
    "eq": [
     0.41,
     0.59
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "QsJh4h",
+   "cards": [
+    43,
+    38,
+    10
+   ],
+   "weight": 12,
+   "rank": 1159,
+   "group": "twotone|unpaired|Q|d",
+   "file": "flops/QsJh4h.bin",
+   "bytes": 14045,
+   "iter": 61,
+   "expl": 0.378,
+   "secs": 16,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2317,
+     0.6953,
+     0.0367,
+     0.0363
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6084,
+     0.2691,
+     0.0678,
+     0.0547
+    ]
+   },
+   "ev": [
+    28.948,
+    20.054
+   ],
+   "eq": [
+    0.5608,
+    0.4392
    ],
    "nodes": 12
   },
@@ -97075,6 +102063,92 @@
    "nodes": 12
   },
   {
+   "code": "Qs9h6h",
+   "cards": [
+    43,
+    30,
+    18
+   ],
+   "weight": 12,
+   "rank": 1179,
+   "group": "twotone|unpaired|Q|d",
+   "file": "flops/Qs9h6h.bin",
+   "bytes": 14639,
+   "iter": 61,
+   "expl": 0.47,
+   "secs": 16,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4084,
+     0.5884,
+     0.0023,
+     0.0009
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4786,
+     0.4237,
+     0.0953,
+     0.0024
+    ]
+   },
+   "ev": [
+    21.996,
+    26.999
+   ],
+   "eq": [
+    0.5196,
+    0.4804
+   ],
+   "nodes": 12
+  },
+  {
    "code": "KsTs5h",
    "cards": [
     47,
@@ -98705,6 +103779,92 @@
    "eq": [
     0.3245,
     0.6755
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ks5s3s",
+   "cards": [
+    47,
+    15,
+    7
+   ],
+   "weight": 4,
+   "rank": 1199,
+   "group": "monotone|unpaired|K|d",
+   "file": "flops/Ks5s3s.bin",
+   "bytes": 13797,
+   "iter": 51,
+   "expl": 0.372,
+   "secs": 10,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9958,
+     0.0035,
+     0.0004,
+     0.0004
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0315,
+     0.7678,
+     0.0859,
+     0.1148
+    ]
+   },
+   "ev": [
+    11.595,
+    37.405
+   ],
+   "eq": [
+    0.3671,
+    0.6329
    ],
    "nodes": 12
   },
@@ -100343,6 +105503,92 @@
    "nodes": 12
   },
   {
+   "code": "AsQhQd",
+   "cards": [
+    51,
+    42,
+    41
+   ],
+   "weight": 12,
+   "rank": 1219,
+   "group": "rainbow|paired|A|d",
+   "file": "flops/AsQhQd.bin",
+   "bytes": 12618,
+   "iter": 71,
+   "expl": 0.41,
+   "secs": 16,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8428,
+     0.1111,
+     0.0461,
+     0.0001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.115,
+     0.8823,
+     0.0025,
+     0.0002
+    ]
+   },
+   "ev": [
+    18.566,
+    30.432
+   ],
+   "eq": [
+    0.3814,
+    0.6186
+   ],
+   "nodes": 12
+  },
+  {
    "code": "7s6s5s",
    "cards": [
     23,
@@ -101973,6 +107219,92 @@
    "eq": [
     0.4101,
     0.5899
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ts6h5h",
+   "cards": [
+    35,
+    18,
+    14
+   ],
+   "weight": 12,
+   "rank": 1239,
+   "group": "twotone|unpaired|JT|d",
+   "file": "flops/Ts6h5h.bin",
+   "bytes": 14963,
+   "iter": 61,
+   "expl": 0.394,
+   "secs": 19,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7571,
+     0.2362,
+     0.0036,
+     0.003
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5062,
+     0.4073,
+     0.0122,
+     0.0743
+    ]
+   },
+   "ev": [
+    17.918,
+    31.074
+   ],
+   "eq": [
+    0.4616,
+    0.5384
    ],
    "nodes": 12
   },
@@ -103611,6 +108943,92 @@
    "nodes": 12
   },
   {
+   "code": "AsQh8h",
+   "cards": [
+    51,
+    42,
+    26
+   ],
+   "weight": 12,
+   "rank": 1259,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/AsQh8h.bin",
+   "bytes": 13211,
+   "iter": 61,
+   "expl": 0.348,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8719,
+     0.054,
+     0.0739,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2847,
+     0.7105,
+     0.0046,
+     0.0003
+    ]
+   },
+   "ev": [
+    17.555,
+    31.445
+   ],
+   "eq": [
+    0.3883,
+    0.6117
+   ],
+   "nodes": 12
+  },
+  {
    "code": "JsTh9s",
    "cards": [
     39,
@@ -105241,6 +110659,92 @@
    "eq": [
     0.4445,
     0.5555
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "QsTs6h",
+   "cards": [
+    43,
+    35,
+    18
+   ],
+   "weight": 12,
+   "rank": 1279,
+   "group": "twotone|unpaired|Q|d",
+   "file": "flops/QsTs6h.bin",
+   "bytes": 14374,
+   "iter": 51,
+   "expl": 0.436,
+   "secs": 16,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1191,
+     0.3995,
+     0.2064,
+     0.275
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.6642,
+     0.1923,
+     0.0528,
+     0.0908
+    ]
+   },
+   "ev": [
+    25.139,
+    23.861
+   ],
+   "eq": [
+    0.5394,
+    0.4606
    ],
    "nodes": 12
   },
@@ -106879,6 +112383,92 @@
    "nodes": 12
   },
   {
+   "code": "7s3h2h",
+   "cards": [
+    23,
+    6,
+    2
+   ],
+   "weight": 12,
+   "rank": 1299,
+   "group": "twotone|unpaired|low|d",
+   "file": "flops/7s3h2h.bin",
+   "bytes": 15368,
+   "iter": 61,
+   "expl": 0.41,
+   "secs": 19,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8494,
+     0.0138,
+     0.0109,
+     0.126
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4148,
+     0.1977,
+     0.0887,
+     0.2988
+    ]
+   },
+   "ev": [
+    12.656,
+    36.343
+   ],
+   "eq": [
+    0.4274,
+    0.5726
+   ],
+   "nodes": 12
+  },
+  {
    "code": "KsTh7s",
    "cards": [
     47,
@@ -108509,6 +114099,92 @@
    "eq": [
     0.329,
     0.671
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "QsJh5h",
+   "cards": [
+    43,
+    38,
+    14
+   ],
+   "weight": 12,
+   "rank": 1319,
+   "group": "twotone|unpaired|Q|d",
+   "file": "flops/QsJh5h.bin",
+   "bytes": 13952,
+   "iter": 61,
+   "expl": 0.361,
+   "secs": 17,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2,
+     0.7509,
+     0.0159,
+     0.0331
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.574,
+     0.2593,
+     0.0894,
+     0.0773
+    ]
+   },
+   "ev": [
+    29.171,
+    19.831
+   ],
+   "eq": [
+    0.5721,
+    0.4279
    ],
    "nodes": 12
   },
@@ -110147,6 +115823,92 @@
    "nodes": 12
   },
   {
+   "code": "5s4h3h",
+   "cards": [
+    15,
+    10,
+    6
+   ],
+   "weight": 12,
+   "rank": 1339,
+   "group": "twotone|unpaired|low|c",
+   "file": "flops/5s4h3h.bin",
+   "bytes": 15129,
+   "iter": 41,
+   "expl": 0.433,
+   "secs": 14,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7229,
+     0.0064,
+     0.0487,
+     0.222
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0663,
+     0.0547,
+     0.0994,
+     0.7796
+    ]
+   },
+   "ev": [
+    10.112,
+    38.878
+   ],
+   "eq": [
+    0.4086,
+    0.5914
+   ],
+   "nodes": 12
+  },
+  {
    "code": "7s5s2h",
    "cards": [
     23,
@@ -111777,6 +117539,92 @@
    "eq": [
     0.4188,
     0.5812
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "KsQs6s",
+   "cards": [
+    47,
+    43,
+    19
+   ],
+   "weight": 4,
+   "rank": 1359,
+   "group": "monotone|unpaired|K|d",
+   "file": "flops/KsQs6s.bin",
+   "bytes": 13363,
+   "iter": 61,
+   "expl": 0.413,
+   "secs": 11,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9876,
+     0.0114,
+     0.0002,
+     0.0008
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1375,
+     0.6528,
+     0.1429,
+     0.0667
+    ]
+   },
+   "ev": [
+    17.897,
+    31.103
+   ],
+   "eq": [
+    0.4291,
+    0.5709
    ],
    "nodes": 12
   },
@@ -113415,6 +119263,92 @@
    "nodes": 12
   },
   {
+   "code": "7s7h5d",
+   "cards": [
+    23,
+    22,
+    13
+   ],
+   "weight": 12,
+   "rank": 1379,
+   "group": "rainbow|paired|low|d",
+   "file": "flops/7s7h5d.bin",
+   "bytes": 15301,
+   "iter": 71,
+   "expl": 0.463,
+   "secs": 21,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8272,
+     0.1666,
+     0.0057,
+     0.0004
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4739,
+     0.3417,
+     0.1138,
+     0.0706
+    ]
+   },
+   "ev": [
+    13.301,
+    35.698
+   ],
+   "eq": [
+    0.4371,
+    0.5629
+   ],
+   "nodes": 12
+  },
+  {
    "code": "AsAh2s",
    "cards": [
     51,
@@ -115045,6 +120979,92 @@
    "eq": [
     0.5657,
     0.4343
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "KsJhTs",
+   "cards": [
+    47,
+    38,
+    35
+   ],
+   "weight": 12,
+   "rank": 1399,
+   "group": "twotone|unpaired|K|c",
+   "file": "flops/KsJhTs.bin",
+   "bytes": 13199,
+   "iter": 51,
+   "expl": 0.278,
+   "secs": 14,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5489,
+     0.0107,
+     0.0181,
+     0.4223
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.474,
+     0.1055,
+     0.3884,
+     0.0321
+    ]
+   },
+   "ev": [
+    28.822,
+    20.181
+   ],
+   "eq": [
+    0.5477,
+    0.4523
    ],
    "nodes": 12
   },
@@ -116683,6 +122703,92 @@
    "nodes": 12
   },
   {
+   "code": "KsQsQh",
+   "cards": [
+    47,
+    43,
+    42
+   ],
+   "weight": 12,
+   "rank": 1419,
+   "group": "twotone|paired|K|d",
+   "file": "flops/KsQsQh.bin",
+   "bytes": 12792,
+   "iter": 61,
+   "expl": 0.291,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9886,
+     0.0088,
+     0.0022,
+     0.0004
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2242,
+     0.767,
+     0.0063,
+     0.0025
+    ]
+   },
+   "ev": [
+    18.441,
+    30.561
+   ],
+   "eq": [
+    0.4121,
+    0.5879
+   ],
+   "nodes": 12
+  },
+  {
    "code": "KsQhQd",
    "cards": [
     47,
@@ -118313,6 +124419,92 @@
    "eq": [
     0.324,
     0.676
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Js7s3s",
+   "cards": [
+    39,
+    23,
+    7
+   ],
+   "weight": 4,
+   "rank": 1439,
+   "group": "monotone|unpaired|JT|d",
+   "file": "flops/Js7s3s.bin",
+   "bytes": 14809,
+   "iter": 61,
+   "expl": 0.415,
+   "secs": 13,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7175,
+     0.2812,
+     0.001,
+     0.0003
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4801,
+     0.4772,
+     0.0421,
+     0.0006
+    ]
+   },
+   "ev": [
+    21.205,
+    27.795
+   ],
+   "eq": [
+    0.4839,
+    0.5161
    ],
    "nodes": 12
   },
@@ -119951,6 +126143,92 @@
    "nodes": 12
   },
   {
+   "code": "TsTh4s",
+   "cards": [
+    35,
+    34,
+    11
+   ],
+   "weight": 12,
+   "rank": 1459,
+   "group": "twotone|paired|JT|d",
+   "file": "flops/TsTh4s.bin",
+   "bytes": 14799,
+   "iter": 71,
+   "expl": 0.405,
+   "secs": 19,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9072,
+     0.0641,
+     0.0059,
+     0.0228
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4868,
+     0.2835,
+     0.098,
+     0.1317
+    ]
+   },
+   "ev": [
+    15.013,
+    33.996
+   ],
+   "eq": [
+    0.4363,
+    0.5637
+   ],
+   "nodes": 12
+  },
+  {
    "code": "TsTh4d",
    "cards": [
     35,
@@ -121581,6 +127859,92 @@
    "eq": [
     0.3269,
     0.6731
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "KsKh5s",
+   "cards": [
+    47,
+    46,
+    15
+   ],
+   "weight": 12,
+   "rank": 1479,
+   "group": "twotone|paired|K|d",
+   "file": "flops/KsKh5s.bin",
+   "bytes": 12626,
+   "iter": 51,
+   "expl": 0.472,
+   "secs": 13,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9855,
+     0.0121,
+     0.0017,
+     0.0007
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.009,
+     0.8962,
+     0.0633,
+     0.0315
+    ]
+   },
+   "ev": [
+    11.437,
+    37.573
+   ],
+   "eq": [
+    0.3653,
+    0.6347
    ],
    "nodes": 12
   },
@@ -123219,6 +129583,92 @@
    "nodes": 12
   },
   {
+   "code": "Js4s4h",
+   "cards": [
+    39,
+    11,
+    10
+   ],
+   "weight": 12,
+   "rank": 1499,
+   "group": "twotone|paired|JT|d",
+   "file": "flops/Js4s4h.bin",
+   "bytes": 14705,
+   "iter": 71,
+   "expl": 0.463,
+   "secs": 18,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.8564,
+     0.1429,
+     0.0003,
+     0.0004
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.3866,
+     0.5569,
+     0.0546,
+     0.0018
+    ]
+   },
+   "ev": [
+    20.685,
+    28.329
+   ],
+   "eq": [
+    0.4769,
+    0.5231
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js4h4d",
    "cards": [
     39,
@@ -124849,6 +131299,92 @@
    "eq": [
     0.4697,
     0.5303
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "AsTh2h",
+   "cards": [
+    51,
+    34,
+    2
+   ],
+   "weight": 12,
+   "rank": 1519,
+   "group": "twotone|unpaired|A|d",
+   "file": "flops/AsTh2h.bin",
+   "bytes": 13633,
+   "iter": 61,
+   "expl": 0.373,
+   "secs": 15,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.833,
+     0.148,
+     0.0188,
+     0.0003
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2919,
+     0.7061,
+     0.0016,
+     0.0004
+    ]
+   },
+   "ev": [
+    17.735,
+    31.266
+   ],
+   "eq": [
+    0.3974,
+    0.6026
    ],
    "nodes": 12
   },
@@ -126487,6 +133023,92 @@
    "nodes": 12
   },
   {
+   "code": "Qs8s7s",
+   "cards": [
+    43,
+    27,
+    23
+   ],
+   "weight": 4,
+   "rank": 1539,
+   "group": "monotone|unpaired|Q|d",
+   "file": "flops/Qs8s7s.bin",
+   "bytes": 14707,
+   "iter": 71,
+   "expl": 0.384,
+   "secs": 13,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7829,
+     0.2169,
+     0.0002,
+     0.0001
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4284,
+     0.4392,
+     0.1314,
+     0.001
+    ]
+   },
+   "ev": [
+    19.174,
+    29.826
+   ],
+   "eq": [
+    0.492,
+    0.508
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Qs8h6h",
    "cards": [
     43,
@@ -128117,6 +134739,92 @@
    "eq": [
     0.4664,
     0.5336
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ks6s2s",
+   "cards": [
+    47,
+    19,
+    3
+   ],
+   "weight": 4,
+   "rank": 1559,
+   "group": "monotone|unpaired|K|d",
+   "file": "flops/Ks6s2s.bin",
+   "bytes": 14045,
+   "iter": 51,
+   "expl": 0.435,
+   "secs": 10,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9952,
+     0.004,
+     0.0004,
+     0.0003
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.0178,
+     0.6022,
+     0.2779,
+     0.102
+    ]
+   },
+   "ev": [
+    11.74,
+    37.26
+   ],
+   "eq": [
+    0.3761,
+    0.6239
    ],
    "nodes": 12
   },
@@ -129755,6 +136463,92 @@
    "nodes": 12
   },
   {
+   "code": "Qs3s2s",
+   "cards": [
+    43,
+    7,
+    3
+   ],
+   "weight": 4,
+   "rank": 1579,
+   "group": "monotone|unpaired|Q|d",
+   "file": "flops/Qs3s2s.bin",
+   "bytes": 14615,
+   "iter": 61,
+   "expl": 0.473,
+   "secs": 12,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7787,
+     0.2206,
+     0.0004,
+     0.0003
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.4037,
+     0.5326,
+     0.0608,
+     0.0029
+    ]
+   },
+   "ev": [
+    18.748,
+    30.252
+   ],
+   "eq": [
+    0.4806,
+    0.5194
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js6s3s",
    "cards": [
     39,
@@ -131385,6 +138179,92 @@
    "eq": [
     0.4223,
     0.5777
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "Ts9s8s",
+   "cards": [
+    35,
+    31,
+    27
+   ],
+   "weight": 4,
+   "rank": 1599,
+   "group": "monotone|unpaired|JT|c",
+   "file": "flops/Ts9s8s.bin",
+   "bytes": 15053,
+   "iter": 61,
+   "expl": 0.402,
+   "secs": 11,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.7017,
+     0.2098,
+     0.001,
+     0.0874
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5798,
+     0.1946,
+     0.1381,
+     0.0875
+    ]
+   },
+   "ev": [
+    22.56,
+    26.44
+   ],
+   "eq": [
+    0.508,
+    0.492
    ],
    "nodes": 12
   },
@@ -133023,6 +139903,92 @@
    "nodes": 12
   },
   {
+   "code": "KsTs5s",
+   "cards": [
+    47,
+    35,
+    15
+   ],
+   "weight": 4,
+   "rank": 1619,
+   "group": "monotone|unpaired|K|d",
+   "file": "flops/KsTs5s.bin",
+   "bytes": 13627,
+   "iter": 51,
+   "expl": 0.352,
+   "secs": 10,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9952,
+     0.0037,
+     0.0005,
+     0.0005
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1611,
+     0.6508,
+     0.1027,
+     0.0853
+    ]
+   },
+   "ev": [
+    15.952,
+    33.048
+   ],
+   "eq": [
+    0.4236,
+    0.5764
+   ],
+   "nodes": 12
+  },
+  {
    "code": "As7s2s",
    "cards": [
     51,
@@ -134653,6 +141619,92 @@
    "eq": [
     0.4894,
     0.5106
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "5s4s2s",
+   "cards": [
+    15,
+    11,
+    3
+   ],
+   "weight": 4,
+   "rank": 1639,
+   "group": "monotone|unpaired|low|c",
+   "file": "flops/5s4s2s.bin",
+   "bytes": 15227,
+   "iter": 61,
+   "expl": 0.292,
+   "secs": 11,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9959,
+     0.0034,
+     0.0002,
+     0.0004
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1921,
+     0.7601,
+     0.0019,
+     0.046
+    ]
+   },
+   "ev": [
+    14.492,
+    34.508
+   ],
+   "eq": [
+    0.42,
+    0.58
    ],
    "nodes": 12
   },
@@ -136291,6 +143343,92 @@
    "nodes": 12
   },
   {
+   "code": "Js8s3s",
+   "cards": [
+    39,
+    27,
+    7
+   ],
+   "weight": 4,
+   "rank": 1659,
+   "group": "monotone|unpaired|JT|d",
+   "file": "flops/Js8s3s.bin",
+   "bytes": 14793,
+   "iter": 61,
+   "expl": 0.365,
+   "secs": 12,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.719,
+     0.2795,
+     0.0013,
+     0.0002
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.5014,
+     0.46,
+     0.038,
+     0.0006
+    ]
+   },
+   "ev": [
+    21.34,
+    27.66
+   ],
+   "eq": [
+    0.4861,
+    0.5139
+   ],
+   "nodes": 12
+  },
+  {
    "code": "6s4s3s",
    "cards": [
     19,
@@ -137921,6 +145059,92 @@
    "eq": [
     0.4894,
     0.5106
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "KsQs5s",
+   "cards": [
+    47,
+    43,
+    15
+   ],
+   "weight": 4,
+   "rank": 1679,
+   "group": "monotone|unpaired|K|d",
+   "file": "flops/KsQs5s.bin",
+   "bytes": 13206,
+   "iter": 61,
+   "expl": 0.368,
+   "secs": 10,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9974,
+     0.0019,
+     0.0001,
+     0.0005
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.1353,
+     0.5877,
+     0.1463,
+     0.1307
+    ]
+   },
+   "ev": [
+    17.798,
+    31.202
+   ],
+   "eq": [
+    0.4274,
+    0.5726
    ],
    "nodes": 12
   },
@@ -139559,6 +146783,92 @@
    "nodes": 12
   },
   {
+   "code": "KsJs4s",
+   "cards": [
+    47,
+    39,
+    11
+   ],
+   "weight": 4,
+   "rank": 1699,
+   "group": "monotone|unpaired|K|d",
+   "file": "flops/KsJs4s.bin",
+   "bytes": 13380,
+   "iter": 51,
+   "expl": 0.474,
+   "secs": 10,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.9864,
+     0.0117,
+     0.0006,
+     0.0012
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.3846,
+     0.4243,
+     0.0987,
+     0.0924
+    ]
+   },
+   "ev": [
+    19.268,
+    29.732
+   ],
+   "eq": [
+    0.4417,
+    0.5583
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Js8s5s",
    "cards": [
     39,
@@ -141193,6 +148503,92 @@
    "nodes": 12
   },
   {
+   "code": "As3s2s",
+   "cards": [
+    51,
+    7,
+    3
+   ],
+   "weight": 4,
+   "rank": 1719,
+   "group": "monotone|unpaired|A|c",
+   "file": "flops/As3s2s.bin",
+   "bytes": 13952,
+   "iter": 51,
+   "expl": 0.44,
+   "secs": 10,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.994,
+     0.0027,
+     0.0006,
+     0.0027
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2792,
+     0.2518,
+     0.1338,
+     0.3353
+    ]
+   },
+   "ev": [
+    12.598,
+    36.402
+   ],
+   "eq": [
+    0.3645,
+    0.6355
+   ],
+   "nodes": 12
+  },
+  {
    "code": "Ts7s6s",
    "cards": [
     35,
@@ -142823,6 +150219,92 @@
    "eq": [
     0.4607,
     0.5393
+   ],
+   "nodes": 12
+  },
+  {
+   "code": "As7s4s",
+   "cards": [
+    51,
+    23,
+    11
+   ],
+   "weight": 4,
+   "rank": 1739,
+   "group": "monotone|unpaired|A|d",
+   "file": "flops/As7s4s.bin",
+   "bytes": 13956,
+   "iter": 51,
+   "expl": 0.486,
+   "secs": 8,
+   "solver": "texassolver",
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.996,
+     0.0022,
+     0.0005,
+     0.0013
+    ]
+   },
+   "ipCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 12.25,
+      "add": 12.25
+     },
+     {
+      "kind": "bet",
+      "to": 24.5,
+      "add": 24.5
+     },
+     {
+      "kind": "allin",
+      "to": 76,
+      "add": 76
+     }
+    ],
+    "freq": [
+     0.2696,
+     0.2502,
+     0.1308,
+     0.3494
+    ]
+   },
+   "ev": [
+    12.274,
+    36.726
+   ],
+   "eq": [
+    0.3607,
+    0.6393
    ],
    "nodes": 12
   },

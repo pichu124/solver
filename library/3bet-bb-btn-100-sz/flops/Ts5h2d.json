@@ -1,0 +1,98 @@
+{
+ "code": "Ts5h2d",
+ "cards": [
+  35,
+  14,
+  1
+ ],
+ "weight": 24,
+ "rank": 51,
+ "group": "rainbow|unpaired|JT|d",
+ "file": "flops/Ts5h2d.bin",
+ "bytes": 30026,
+ "iter": 81,
+ "expl": 0.41,
+ "secs": 98,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.63,
+    "add": 5.63
+   },
+   {
+    "kind": "bet",
+    "to": 11.25,
+    "add": 11.25
+   },
+   {
+    "kind": "bet",
+    "to": 16.88,
+    "add": 16.88
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.0001,
+   0.0091,
+   0.6472,
+   0.3435,
+   0.0001
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.63,
+    "add": 5.63
+   },
+   {
+    "kind": "bet",
+    "to": 11.25,
+    "add": 11.25
+   },
+   {
+    "kind": "bet",
+    "to": 16.88,
+    "add": 16.88
+   },
+   {
+    "kind": "allin",
+    "to": 89,
+    "add": 89
+   }
+  ],
+  "freq": [
+   0.6524,
+   0.2953,
+   0.0377,
+   0.0115,
+   0.003
+  ]
+ },
+ "ev": [
+  16.248,
+  6.254
+ ],
+ "eq": [
+  0.5774,
+  0.4226
+ ],
+ "nodes": 16
+}

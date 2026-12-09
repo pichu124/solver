@@ -1,0 +1,86 @@
+{
+ "code": "Ks9s9h",
+ "cards": [
+  47,
+  31,
+  30
+ ],
+ "weight": 12,
+ "rank": 889,
+ "group": "twotone|paired|K|d",
+ "file": "flops/Ks9s9h.bin",
+ "bytes": 16356,
+ "iter": 51,
+ "expl": 0.399,
+ "secs": 22,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.0039,
+   0.4955,
+   0.4885,
+   0.012
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.9196,
+   0.0532,
+   0.0249,
+   0.0023
+  ]
+ },
+ "ev": [
+  36.467,
+  7.541
+ ],
+ "eq": [
+  0.6769,
+  0.3231
+ ],
+ "nodes": 12
+}

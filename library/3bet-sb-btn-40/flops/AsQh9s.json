@@ -1,0 +1,86 @@
+{
+ "code": "AsQh9s",
+ "cards": [
+  51,
+  42,
+  31
+ ],
+ "weight": 12,
+ "rank": 26,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/AsQh9s.bin",
+ "bytes": 24096,
+ "iter": 51,
+ "expl": 0.299,
+ "secs": 24,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 4.75,
+    "add": 4.75
+   },
+   {
+    "kind": "bet",
+    "to": 9.5,
+    "add": 9.5
+   },
+   {
+    "kind": "allin",
+    "to": 31,
+    "add": 31
+   }
+  ],
+  "freq": [
+   0.0028,
+   0.5669,
+   0.3961,
+   0.0342
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 4.75,
+    "add": 4.75
+   },
+   {
+    "kind": "bet",
+    "to": 9.5,
+    "add": 9.5
+   },
+   {
+    "kind": "allin",
+    "to": 31,
+    "add": 31
+   }
+  ],
+  "freq": [
+   0.8639,
+   0.0775,
+   0.0345,
+   0.0241
+  ]
+ },
+ "ev": [
+  15.402,
+  3.598
+ ],
+ "eq": [
+  0.7154,
+  0.2846
+ ],
+ "nodes": 12
+}

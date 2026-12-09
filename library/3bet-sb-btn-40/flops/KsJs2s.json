@@ -1,0 +1,86 @@
+{
+ "code": "KsJs2s",
+ "cards": [
+  47,
+  39,
+  3
+ ],
+ "weight": 4,
+ "rank": 1662,
+ "group": "monotone|unpaired|K|d",
+ "file": "flops/KsJs2s.bin",
+ "bytes": 25864,
+ "iter": 51,
+ "expl": 0.381,
+ "secs": 21,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 4.75,
+    "add": 4.75
+   },
+   {
+    "kind": "bet",
+    "to": 9.5,
+    "add": 9.5
+   },
+   {
+    "kind": "allin",
+    "to": 31,
+    "add": 31
+   }
+  ],
+  "freq": [
+   0.0059,
+   0.4029,
+   0.4166,
+   0.1746
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 4.75,
+    "add": 4.75
+   },
+   {
+    "kind": "bet",
+    "to": 9.5,
+    "add": 9.5
+   },
+   {
+    "kind": "allin",
+    "to": 31,
+    "add": 31
+   }
+  ],
+  "freq": [
+   0.7293,
+   0.2556,
+   0.0142,
+   0.001
+  ]
+ },
+ "ev": [
+  13.284,
+  5.716
+ ],
+ "eq": [
+  0.6206,
+  0.3794
+ ],
+ "nodes": 12
+}

@@ -1,0 +1,86 @@
+{
+ "code": "KsJh3s",
+ "cards": [
+  47,
+  38,
+  7
+ ],
+ "weight": 12,
+ "rank": 725,
+ "group": "twotone|unpaired|K|d",
+ "file": "flops/KsJh3s.bin",
+ "bytes": 16026,
+ "iter": 51,
+ "expl": 0.315,
+ "secs": 15,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.0015,
+   0.5829,
+   0.4116,
+   0.0041
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.8447,
+   0.1304,
+   0.0135,
+   0.0114
+  ]
+ },
+ "ev": [
+  29.988,
+  14.013
+ ],
+ "eq": [
+  0.6174,
+  0.3826
+ ],
+ "nodes": 12
+}

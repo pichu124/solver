@@ -1,0 +1,86 @@
+{
+ "code": "Qs7h5h",
+ "cards": [
+  43,
+  22,
+  14
+ ],
+ "weight": 12,
+ "rank": 74,
+ "group": "twotone|unpaired|Q|d",
+ "file": "flops/Qs7h5h.bin",
+ "bytes": 17028,
+ "iter": 61,
+ "expl": 0.405,
+ "secs": 25,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.3149,
+   0.2088,
+   0.4726,
+   0.0036
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.4927,
+   0.4854,
+   0.0213,
+   0.0006
+  ]
+ },
+ "ev": [
+  27.15,
+  16.846
+ ],
+ "eq": [
+  0.5294,
+  0.4706
+ ],
+ "nodes": 12
+}

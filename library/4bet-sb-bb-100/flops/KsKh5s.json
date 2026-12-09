@@ -1,0 +1,86 @@
+{
+ "code": "KsKh5s",
+ "cards": [
+  47,
+  46,
+  15
+ ],
+ "weight": 12,
+ "rank": 1479,
+ "group": "twotone|paired|K|d",
+ "file": "flops/KsKh5s.bin",
+ "bytes": 15361,
+ "iter": 51,
+ "expl": 0.421,
+ "secs": 21,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.0043,
+   0.5156,
+   0.4713,
+   0.0088
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.9321,
+   0.0603,
+   0.0051,
+   0.0025
+  ]
+ },
+ "ev": [
+  35.502,
+  8.511
+ ],
+ "eq": [
+  0.6812,
+  0.3188
+ ],
+ "nodes": 12
+}
