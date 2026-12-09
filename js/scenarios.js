@@ -380,6 +380,33 @@ export const SCENARIOS = [
     allInThreshold: 0.67,
     maxRaises: 1,
   },
+  // Blind battle with a limp: folds to the SB, who limps; the BB raises (isolates) and
+  // the SB calls. The BB is the first raiser, so this spot sits in the BB group.
+  {
+    id: 'iso-bb-sb-100',
+    name: 'Pot SB limp: SB limp, BB raise 4bb, SB call (100bb)',
+    desc: 'Mọi người fold tới SB, SB limp (call 1bb), BB raise lên 4bb, SB call. Pot 8bb, stack còn 96bb (SPR ≈ 12). SB đánh trước sau flop.',
+    oop: {
+      label: 'SB (limp rồi call)',
+      range: '22-99, TT:0.6, JJ:0.4, QQ:0.2, A2s-AJs, AQs:0.4, K2s+, Q4s+, J6s+, T6s+, 96s+, 85s+, 75s+, 64s+, 54s, 43s:0.5, '
+        + 'A2o-AJo, AQo:0.3, K8o+, Q9o+, J9o+, T9o, 98o:0.5',
+    },
+    ip: {
+      label: 'BB (raise vs limp)',
+      range: '55+, 44:0.5, 33:0.3, A2s+, K5s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s:0.5, '
+        + 'A7o+, A5o-A4o:0.5, KTo+, K9o:0.5, QTo+, JTo, T9o:0.4',
+    },
+    pot: 8,
+    stack: 96,
+    sizes: [
+      { bet: '33, 75', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
 ];
 
 export function getScenario(id) {
@@ -419,13 +446,14 @@ export function scenarioUi(sc, boardText) {
 // Spots are listed by the position that opened the pot (UTG first, SB last), and
 // within one opener as SRP, then 3-bet, then 4-bet, then by the other player's seat.
 export const POSITIONS = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
-const KINDS = ['srp', '3bet', '4bet'];
+// 'iso' is a pot the BB raised after an SB limp.
+const KINDS = ['srp', 'iso', '3bet', '4bet'];
 
 /** { kind, opener, other } from an id like "3bet-btn-utg-100" (BTN 3-bets a UTG open). */
 export function scenarioSpot(id) {
   const [kind, a, b] = id.split('-');
   const up = (s) => (s || '').toUpperCase();
-  // A 3-bet id names the 3-bettor first; SRP and 4-bet ids name the opener first.
+  // A 3-bet id names the 3-bettor first; SRP, iso and 4-bet ids name the first raiser first.
   return kind === '3bet' ? { kind, opener: up(b), other: up(a) } : { kind, opener: up(a), other: up(b) };
 }
 

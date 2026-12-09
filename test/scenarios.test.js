@@ -7,9 +7,10 @@ test('scenarioSpot reads the opener from every id shape', () => {
   assert.deepEqual(scenarioSpot('srp-utg-btn-100'), { kind: 'srp', opener: 'UTG', other: 'BTN' });
   assert.deepEqual(scenarioSpot('3bet-btn-utg-100'), { kind: '3bet', opener: 'UTG', other: 'BTN' });
   assert.deepEqual(scenarioSpot('4bet-btn-bb-100'), { kind: '4bet', opener: 'BTN', other: 'BB' });
+  assert.deepEqual(scenarioSpot('iso-bb-sb-100'), { kind: 'iso', opener: 'BB', other: 'SB' });
 });
 
-test('scenarios sort by opener (UTG..SB), then SRP, 3-bet, 4-bet', () => {
+test('scenarios sort by first raiser (UTG..BB), then SRP, 3-bet, 4-bet', () => {
   const ids = sortScenarios(SCENARIOS).map((s) => s.id);
   assert.deepEqual(ids, [
     'srp-utg-btn-100', 'srp-utg-bb-100', '3bet-btn-utg-100',
@@ -17,6 +18,7 @@ test('scenarios sort by opener (UTG..SB), then SRP, 3-bet, 4-bet', () => {
     'srp-co-btn-100', 'srp-co-bb-100', '3bet-btn-co-100', '3bet-sb-co-100', '3bet-bb-co-100',
     'srp-btn-bb-100', '3bet-sb-btn-100', '3bet-bb-btn-100', '4bet-btn-bb-100',
     'srp-sb-bb-100', '3bet-bb-sb-100',
+    'iso-bb-sb-100',
   ]);
 });
 
