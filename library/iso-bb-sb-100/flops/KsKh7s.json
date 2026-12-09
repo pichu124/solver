@@ -1,0 +1,74 @@
+{
+ "code": "KsKh7s",
+ "cards": [
+  47,
+  46,
+  23
+ ],
+ "weight": 12,
+ "rank": 1136,
+ "group": "twotone|paired|K|d",
+ "file": "flops/KsKh7s.bin",
+ "bytes": 62410,
+ "iter": 101,
+ "expl": 0.462,
+ "secs": 316,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.9863,
+   0.0112,
+   0.0025
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.64,
+    "add": 2.64
+   },
+   {
+    "kind": "bet",
+    "to": 6,
+    "add": 6
+   }
+  ],
+  "freq": [
+   0.1995,
+   0.7863,
+   0.0142
+  ]
+ },
+ "ev": [
+  2.687,
+  5.315
+ ],
+ "eq": [
+  0.4373,
+  0.5627
+ ],
+ "nodes": 10
+}
