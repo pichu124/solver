@@ -1,0 +1,74 @@
+{
+ "code": "AsKhQs",
+ "cards": [
+  51,
+  46,
+  43
+ ],
+ "weight": 12,
+ "rank": 1257,
+ "group": "twotone|unpaired|A|c",
+ "file": "flops/AsKhQs.bin",
+ "bytes": 26467,
+ "iter": 81,
+ "expl": 0.468,
+ "secs": 110,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.0125,
+   0.9841,
+   0.0034
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.6796,
+   0.031,
+   0.2893
+  ]
+ },
+ "ev": [
+  4.274,
+  2.226
+ ],
+ "eq": [
+  0.6296,
+  0.3704
+ ],
+ "nodes": 10
+}

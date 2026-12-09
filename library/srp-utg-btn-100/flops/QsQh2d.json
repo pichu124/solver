@@ -1,0 +1,74 @@
+{
+ "code": "QsQh2d",
+ "cards": [
+  43,
+  42,
+  1
+ ],
+ "weight": 12,
+ "rank": 1097,
+ "group": "rainbow|paired|Q|d",
+ "file": "flops/QsQh2d.bin",
+ "bytes": 27980,
+ "iter": 121,
+ "expl": 0.482,
+ "secs": 166,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.7183,
+   0.1984,
+   0.0834
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 2.15,
+    "add": 2.15
+   },
+   {
+    "kind": "bet",
+    "to": 4.88,
+    "add": 4.88
+   }
+  ],
+  "freq": [
+   0.4403,
+   0.3848,
+   0.1749
+  ]
+ },
+ "ev": [
+  3.107,
+  3.393
+ ],
+ "eq": [
+  0.5174,
+  0.4826
+ ],
+ "nodes": 10
+}
