@@ -1,0 +1,86 @@
+{
+ "code": "KsTh6h",
+ "cards": [
+  47,
+  34,
+  18
+ ],
+ "weight": 12,
+ "rank": 778,
+ "group": "twotone|unpaired|K|d",
+ "file": "flops/KsTh6h.bin",
+ "bytes": 16298,
+ "iter": 51,
+ "expl": 0.353,
+ "secs": 16,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.0021,
+   0.4911,
+   0.4957,
+   0.0111
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.8076,
+   0.1679,
+   0.0137,
+   0.0108
+  ]
+ },
+ "ev": [
+  29.372,
+  14.632
+ ],
+ "eq": [
+  0.6038,
+  0.3962
+ ],
+ "nodes": 12
+}
