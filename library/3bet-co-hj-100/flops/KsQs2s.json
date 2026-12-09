@@ -1,0 +1,86 @@
+{
+ "code": "KsQs2s",
+ "cards": [
+  47,
+  43,
+  3
+ ],
+ "weight": 4,
+ "rank": 1570,
+ "group": "monotone|unpaired|K|d",
+ "file": "flops/KsQs2s.bin",
+ "bytes": 25264,
+ "iter": 111,
+ "expl": 0.468,
+ "secs": 76,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.6676,
+   0.3321,
+   0.0003,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 5.78,
+    "add": 5.78
+   },
+   {
+    "kind": "bet",
+    "to": 13.13,
+    "add": 13.13
+   },
+   {
+    "kind": "allin",
+    "to": 92,
+    "add": 92
+   }
+  ],
+  "freq": [
+   0.0002,
+   0.9008,
+   0.099,
+   0
+  ]
+ },
+ "ev": [
+  4.097,
+  13.403
+ ],
+ "eq": [
+  0.3636,
+  0.6364
+ ],
+ "nodes": 12
+}
