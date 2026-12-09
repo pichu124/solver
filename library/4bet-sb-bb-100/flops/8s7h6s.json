@@ -1,0 +1,86 @@
+{
+ "code": "8s7h6s",
+ "cards": [
+  27,
+  22,
+  19
+ ],
+ "weight": 12,
+ "rank": 1131,
+ "group": "twotone|unpaired|low|c",
+ "file": "flops/8s7h6s.bin",
+ "bytes": 18373,
+ "iter": 51,
+ "expl": 0.411,
+ "secs": 20,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.2842,
+   0.2912,
+   0.0857,
+   0.3389
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.5681,
+   0.1577,
+   0.2466,
+   0.0277
+  ]
+ },
+ "ev": [
+  30.356,
+  13.643
+ ],
+ "eq": [
+  0.5842,
+  0.4158
+ ],
+ "nodes": 12
+}
