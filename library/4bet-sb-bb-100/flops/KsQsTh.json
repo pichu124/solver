@@ -1,0 +1,86 @@
+{
+ "code": "KsQsTh",
+ "cards": [
+  47,
+  43,
+  34
+ ],
+ "weight": 12,
+ "rank": 981,
+ "group": "twotone|unpaired|K|c",
+ "file": "flops/KsQsTh.bin",
+ "bytes": 15256,
+ "iter": 51,
+ "expl": 0.38,
+ "secs": 18,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.0808,
+   0.114,
+   0.7476,
+   0.0576
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 11,
+    "add": 11
+   },
+   {
+    "kind": "bet",
+    "to": 22,
+    "add": 22
+   },
+   {
+    "kind": "allin",
+    "to": 78,
+    "add": 78
+   }
+  ],
+  "freq": [
+   0.6739,
+   0.1636,
+   0.1262,
+   0.0363
+  ]
+ },
+ "ev": [
+  23.72,
+  20.281
+ ],
+ "eq": [
+  0.5383,
+  0.4617
+ ],
+ "nodes": 12
+}
