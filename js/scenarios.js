@@ -425,6 +425,246 @@ export const SCENARIOS = [
     allInThreshold: 0.67,
     maxRaises: 1,
   },
+  {
+    id: '3bet-sb-utg-100',
+    name: 'Pot 3-bet: SB 3-bet, UTG call (100bb)',
+    desc: 'UTG mở 2.5bb, HJ, CO và BTN fold, SB 3-bet lên 11bb, BB fold, UTG call. Pot 23bb, stack còn 89bb (SPR ≈ 3.9).',
+    oop: { label: 'SB (3-bet)', range: 'QQ+, JJ:0.7, TT:0.3, AKs, AQs, AJs:0.4, A5s:0.6, A4s:0.4, KQs:0.7, KJs:0.2, AKo, AQo:0.3' },
+    ip: { label: 'UTG (call 3-bet)', range: '55-JJ, 44:0.5, 33:0.3, QQ:0.6, KK:0.2, ATs-AJs, AQs:0.7, AKs:0.3, A5s:0.4, KJs+, QJs, JTs, T9s:0.5, 98s:0.3, AQo:0.6, AKo:0.3, KQo:0.4' },
+    pot: 23,
+    stack: 89,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-sb-hj-100',
+    name: 'Pot 3-bet: SB 3-bet, HJ call (100bb)',
+    desc: 'HJ mở 2.5bb, CO và BTN fold, SB 3-bet lên 11bb, BB fold, HJ call. Pot 23bb, stack còn 89bb (SPR ≈ 3.9).',
+    oop: { label: 'SB (3-bet)', range: 'QQ+, JJ:0.8, TT:0.5, 99:0.2, AKs, AQs, AJs:0.6, ATs:0.3, A5s-A4s:0.7, A3s:0.3, KQs, KJs:0.4, QJs:0.3, JTs:0.2, AKo, AQo:0.5, AJo:0.1' },
+    ip: { label: 'HJ (call 3-bet)', range: '22-TT, JJ:0.6, QQ:0.3, ATs-AJs, AQs:0.6, A5s:0.5, KTs+, QTs+, JTs, T9s, 98s, 87s:0.5, 76s:0.5, AQo:0.6, AJo:0.5, KQo:0.6' },
+    pot: 23,
+    stack: 89,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-bb-utg-100',
+    name: 'Pot 3-bet: BB 3-bet, UTG call (100bb)',
+    desc: 'UTG mở 2.5bb, mọi người fold tới BB, BB 3-bet lên 11bb, UTG call. Pot 22.5bb, stack còn 89bb (SPR ≈ 4).',
+    oop: { label: 'BB (3-bet)', range: 'QQ+, JJ:0.6, TT:0.2, AKs, AQs:0.8, AJs:0.3, A5s:0.6, A4s:0.4, KQs:0.6, KJs:0.2, 76s:0.2, 65s:0.2, AKo, AQo:0.3' },
+    ip: { label: 'UTG (call 3-bet)', range: '55-JJ, 44:0.5, 33:0.3, QQ:0.6, KK:0.2, ATs-AJs, AQs:0.7, AKs:0.3, A5s:0.4, KJs+, QJs, JTs, T9s:0.5, 98s:0.3, AQo:0.6, AKo:0.3, KQo:0.4' },
+    pot: 22.5,
+    stack: 89,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-co-utg-100',
+    name: 'Pot 3-bet: CO 3-bet, UTG call (100bb)',
+    desc: 'UTG mở 2.5bb, HJ fold, CO 3-bet lên 8bb, BTN, SB và BB fold, UTG call. Pot 17.5bb, stack còn 92bb (SPR ≈ 5.3). UTG đánh trước sau flop.',
+    oop: { label: 'UTG (call 3-bet)', range: '22-JJ, QQ:0.5, KK:0.2, AJs, AQs:0.7, AKs:0.3, ATs:0.6, A5s:0.4, KTs+, QJs, QTs:0.5, JTs, T9s:0.6, 98s:0.5, AQo:0.6, AKo:0.3, KQo:0.4' },
+    ip: { label: 'CO (3-bet)', range: 'QQ+, JJ:0.6, TT:0.2, AKs, AQs:0.7, AJs:0.3, A5s:0.6, A4s:0.4, KQs:0.6, KJs:0.2, AKo, AQo:0.4' },
+    pot: 17.5,
+    stack: 92,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-co-hj-100',
+    name: 'Pot 3-bet: CO 3-bet, HJ call (100bb)',
+    desc: 'HJ mở 2.5bb, CO 3-bet lên 8bb, BTN, SB và BB fold, HJ call. Pot 17.5bb, stack còn 92bb (SPR ≈ 5.3). HJ đánh trước sau flop.',
+    oop: { label: 'HJ (call 3-bet)', range: '22-TT, JJ:0.6, QQ:0.3, ATs-AJs, AQs:0.6, A5s:0.5, KTs+, QTs+, JTs, T9s, 98s, 87s:0.5, 76s:0.5, AQo:0.6, AJo:0.5, KQo:0.6' },
+    ip: { label: 'CO (3-bet)', range: 'QQ+, JJ:0.6, TT:0.3, AKs, AQs, AJs:0.5, ATs:0.3, A5s-A4s, A3s:0.3, KQs, KJs:0.5, QJs:0.3, JTs:0.2, AKo, AQo:0.6, AJo:0.2, KQo:0.3' },
+    pot: 17.5,
+    stack: 92,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-hj-utg-100',
+    name: 'Pot 3-bet: HJ 3-bet, UTG call (100bb)',
+    desc: 'UTG mở 2.5bb, HJ 3-bet lên 8bb, CO, BTN, SB và BB fold, UTG call. Pot 17.5bb, stack còn 92bb (SPR ≈ 5.3). UTG đánh trước sau flop.',
+    oop: { label: 'UTG (call 3-bet)', range: '22-JJ, QQ:0.5, KK:0.2, AJs, AQs:0.7, AKs:0.3, ATs:0.6, A5s:0.4, KTs+, QJs, QTs:0.5, JTs, T9s:0.6, 98s:0.5, AQo:0.6, AKo:0.3, KQo:0.4' },
+    ip: { label: 'HJ (3-bet)', range: 'QQ+, JJ:0.5, TT:0.2, AKs, AQs:0.7, AJs:0.3, A5s:0.6, A4s:0.4, KQs:0.6, KJs:0.2, AKo, AQo:0.3' },
+    pot: 17.5,
+    stack: 92,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '4bet-btn-sb-100',
+    name: 'Pot 4-bet: BTN 4-bet, SB call (100bb)',
+    desc: 'BTN mở 2.5bb, SB 3-bet 11bb, BB fold, BTN 4-bet 24bb, SB call. Pot 49bb, stack còn 76bb (SPR ≈ 1.6).',
+    oop: { label: 'SB (call 4-bet)', range: 'QQ-JJ, TT:0.5, KK:0.2, AKs:0.5, AQs:0.7, AKo:0.5, AJs:0.3, KQs:0.5, A5s:0.3' },
+    ip: { label: 'BTN (4-bet)', range: 'QQ+, JJ:0.4, AKs, AKo, AQs:0.3, A5s-A4s:0.6, A3s:0.3, K9s:0.3, KTs:0.2' },
+    pot: 49,
+    stack: 76,
+    sizes: [
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '4bet-sb-bb-100',
+    name: 'Pot 4-bet: SB 4-bet, BB call (100bb)',
+    desc: 'Mọi người fold tới SB, SB mở 3bb, BB 3-bet 10bb, SB 4-bet 22bb, BB call. Pot 44bb, stack còn 78bb (SPR ≈ 1.8). SB đánh trước sau flop.',
+    oop: { label: 'SB (4-bet)', range: 'QQ+, JJ:0.5, TT:0.2, AKs, AKo, AQs:0.5, AJs:0.2, A5s-A4s:0.6, KQs:0.3, K9s:0.2' },
+    ip: { label: 'BB (call 4-bet)', range: 'TT-JJ, QQ:0.7, 99:0.4, KK:0.2, AKs:0.4, AKo:0.4, AQs:0.8, AQo:0.4, AJs:0.6, ATs:0.3, KQs:0.6, KJs:0.3, QJs:0.3, A5s:0.3' },
+    pot: 44,
+    stack: 78,
+    sizes: [
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  // Limped blind battle: folds to the SB, who limps; the BB checks behind.
+  {
+    id: 'limp-sb-bb-100',
+    name: 'Pot SB limp: SB limp, BB check (100bb)',
+    desc: 'Mọi người fold tới SB, SB limp (call 1bb), BB check. Pot 2bb, stack còn 99bb. SB đánh trước sau flop.',
+    oop: { label: 'SB (limp)', range: '22-99, TT:0.6, JJ:0.4, QQ:0.2, A2s-AJs, AQs:0.4, K2s+, Q2s+, J2s+, T3s+, 95s+, 84s+, 74s+, 63s+, 53s+, 43s, 32s:0.5, A2o-AJo, AQo:0.3, K2o+, Q5o+, J7o+, T7o+, 97o+, 86o+, 76o, 65o:0.5' },
+    ip: { label: 'BB (check)', range: '22, 33:0.7, 44:0.5, K2s-K4s, Q2s-Q7s, J2s-J7s, T2s-T7s, 92s-96s, 82s-85s, 72s-74s, 62s-64s, 52s-53s, 42s-43s, 32s, 54s:0.5, A6o, A5o-A4o:0.5, A3o-A2o, K9o:0.5, K2o-K8o, Q2o-Q9o, J2o-J9o, T9o:0.6, T2o-T8o, 92o+, 82o+, 72o+, 62o+, 52o+, 42o+, 32o' },
+    pot: 2,
+    stack: 99,
+    sizes: [
+      { bet: '33, 75', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  // Shorter stacks (40bb, no antes) for the most common spots, as in tournaments.
+  {
+    id: 'srp-co-bb-40',
+    name: 'Pot thường (SRP): CO mở, BB call (40bb)',
+    desc: 'Stack 40bb. CO mở 2.2bb, BTN và SB fold, BB call. Pot 4.9bb, stack còn 37.8bb (SPR ≈ 7.7).',
+    oop: { label: 'BB (call)', range: '22-88, 99:0.7, TT:0.4, JJ:0.2, A2s-A9s, ATs:0.7, AJs:0.5, AQs:0.3, K4s-KJs, KQs:0.5, Q6s+, J7s+, T7s+, 96s+, 85s+, 75s+, 64s+, 53s+, 43s, A7o-AJo, AQo:0.4, K9o-KQo, Q9o+, J9o+, T9o, 98o:0.5' },
+    ip: { label: 'CO (mở)', range: '22+, A2s+, K5s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, A8o+, KTo+, QTo+, JTo' },
+    pot: 4.9,
+    stack: 37.8,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: 'srp-btn-bb-40',
+    name: 'Pot thường (SRP): BTN mở, BB call (40bb)',
+    desc: 'Stack 40bb. BTN mở 2.2bb, SB fold, BB call. Pot 4.9bb, stack còn 37.8bb (SPR ≈ 7.7).',
+    oop: { label: 'BB (call)', range: '22-88, 99:0.7, TT:0.4, JJ:0.2, A2s-A9s, ATs:0.7, AJs:0.5, AQs:0.3, K2s-KJs, KQs:0.5, Q2s+, J3s+, T5s+, 95s+, 84s+, 74s+, 63s+, 52s+, 42s+, 32s, A2o-ATo, AJo:0.6, AQo:0.3, K5o-KJo, KQo:0.5, Q7o+, J7o+, T7o+, 97o+, 86o+, 76o, 65o' },
+    ip: { label: 'BTN (mở)', range: '22+, A2s+, K2s+, Q4s+, J6s+, T6s+, 96s+, 85s+, 75s+, 64s+, 54s, A2o+, K8o+, Q9o+, J9o+, T9o, 98o:0.5' },
+    pot: 4.9,
+    stack: 37.8,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-sb-btn-40',
+    name: 'Pot 3-bet: SB 3-bet, BTN call (40bb)',
+    desc: 'Stack 40bb. BTN mở 2.2bb, SB 3-bet lên 9bb, BB fold, BTN call. Pot 19bb, stack còn 31bb (SPR ≈ 1.6).',
+    oop: { label: 'SB (3-bet)', range: 'TT+, 99:0.5, AJs+, ATs:0.5, A5s-A4s, KQs, KJs:0.5, QJs:0.4, JTs:0.4, AQo+, AJo:0.3' },
+    ip: { label: 'BTN (call 3-bet)', range: '22-99, TT:0.5, JJ:0.3, A8s-AJs, AQs:0.5, KTs+, QTs+, JTs, T9s, 98s, 87s, 76s, ATo-AJo, AQo:0.5, KQo:0.6' },
+    pot: 19,
+    stack: 31,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: '3bet-bb-btn-40',
+    name: 'Pot 3-bet: BB 3-bet, BTN call (40bb)',
+    desc: 'Stack 40bb. BTN mở 2.2bb, SB fold, BB 3-bet lên 9bb, BTN call. Pot 18.5bb, stack còn 31bb (SPR ≈ 1.7).',
+    oop: { label: 'BB (3-bet)', range: 'TT+, AQs+, AKo, A5s-A4s, KJs+, QJs, JTs:0.5, 76s:0.5, 65s:0.5' },
+    ip: { label: 'BTN (call 3-bet)', range: '22-99, TT:0.6, JJ:0.4, A8s-AJs, AQs:0.6, KTs+, QTs+, JTs, T9s, 98s, 87s, ATo-AJo, AQo:0.6, KQo:0.7' },
+    pot: 18.5,
+    stack: 31,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: 'srp-sb-bb-40',
+    name: 'Pot thường (SRP): SB mở 2.5bb, BB call (40bb)',
+    desc: 'Stack 40bb. Mọi người fold tới SB, SB mở 2.5bb, BB call. Pot 5bb, stack còn 37.5bb (SPR ≈ 7.5). SB đánh trước sau flop.',
+    oop: { label: 'SB (mở)', range: '22+, A2s+, K2s+, Q4s+, J6s+, T6s+, 96s+, 85s+, 75s+, 64s+, 54s, A2o+, K7o+, Q9o+, J9o+, T9o, 98o' },
+    ip: { label: 'BB (call)', range: '22-88, 99:0.6, TT:0.3, A2s-ATs, AJs:0.5, K2s-KJs, KQs:0.5, Q2s+, J4s+, T6s+, 96s+, 85s+, 74s+, 63s+, 53s+, 43s, A2o-AJo, AQo:0.4, K5o-KQo, Q8o+, J8o+, T8o+, 97o+, 87o, 76o:0.5' },
+    pot: 5,
+    stack: 37.5,
+    sizes: [
+      { bet: '33, 75', raise: 'a' },
+      { bet: '66', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
 ];
 
 export function getScenario(id) {
@@ -464,8 +704,8 @@ export function scenarioUi(sc, boardText) {
 // Spots are listed by the position that opened the pot (UTG first, SB last), and
 // within one opener as SRP, then 3-bet, then 4-bet, then by the other player's seat.
 export const POSITIONS = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
-// 'iso' is a pot the BB raised after an SB limp.
-const KINDS = ['srp', 'iso', '3bet', '4bet'];
+// 'limp' is an SB limp the BB checked; 'iso' is a pot the BB raised after an SB limp.
+const KINDS = ['srp', 'limp', 'iso', '3bet', '4bet'];
 
 /** { kind, opener, other } from an id like "3bet-btn-utg-100" (BTN 3-bets a UTG open). */
 export function scenarioSpot(id) {
@@ -480,6 +720,9 @@ function rank(list, v) {
   return i < 0 ? list.length : i;
 }
 
+/** Stack depth in bb from an id like "srp-btn-bb-40" (deepest listed first). */
+const depth = (id) => parseFloat(id.split('-')[3]) || 0;
+
 /** Sort comparator for objects with an `id` (scenarios or manifest entries). */
 export function compareScenarios(x, y) {
   const a = scenarioSpot(x.id);
@@ -487,6 +730,7 @@ export function compareScenarios(x, y) {
   return rank(POSITIONS, a.opener) - rank(POSITIONS, b.opener)
     || rank(KINDS, a.kind) - rank(KINDS, b.kind)
     || rank(POSITIONS, a.other) - rank(POSITIONS, b.other)
+    || depth(y.id) - depth(x.id)
     || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
 }
 
