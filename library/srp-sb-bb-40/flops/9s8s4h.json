@@ -1,0 +1,86 @@
+{
+ "code": "9s8s4h",
+ "cards": [
+  31,
+  27,
+  10
+ ],
+ "weight": 12,
+ "rank": 8,
+ "group": "twotone|unpaired|low|d",
+ "file": "flops/9s8s4h.bin",
+ "bytes": 98680,
+ "iter": 161,
+ "expl": 0.475,
+ "secs": 1028,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.65,
+    "add": 1.65
+   },
+   {
+    "kind": "bet",
+    "to": 3.75,
+    "add": 3.75
+   },
+   {
+    "kind": "allin",
+    "to": 37.5,
+    "add": 37.5
+   }
+  ],
+  "freq": [
+   0.4126,
+   0.2801,
+   0.3008,
+   0.0064
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.65,
+    "add": 1.65
+   },
+   {
+    "kind": "bet",
+    "to": 3.75,
+    "add": 3.75
+   },
+   {
+    "kind": "allin",
+    "to": 37.5,
+    "add": 37.5
+   }
+  ],
+  "freq": [
+   0.4564,
+   0.5262,
+   0.0174,
+   0
+  ]
+ },
+ "ev": [
+  2.518,
+  2.482
+ ],
+ "eq": [
+  0.5225,
+  0.4775
+ ],
+ "nodes": 12
+}
