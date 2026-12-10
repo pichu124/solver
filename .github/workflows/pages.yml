@@ -52,7 +52,8 @@ jobs:
           from huggingface_hub import HfApi
           repo = json.load(open('library/remote.json'))['repo']
           api = HfApi()
-          api.create_repo(repo, repo_type='dataset', exist_ok=True)
+          if not api.repo_exists(repo, repo_type='dataset'):
+              api.create_repo(repo, repo_type='dataset', private=False)
           api.upload_folder(folder_path='_remote', repo_id=repo, repo_type='dataset',
                             commit_message='Update solver libraries')
           print('uploaded to', repo)
