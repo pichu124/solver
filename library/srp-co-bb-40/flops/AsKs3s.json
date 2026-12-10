@@ -1,0 +1,86 @@
+{
+ "code": "AsKs3s",
+ "cards": [
+  51,
+  47,
+  7
+ ],
+ "weight": 4,
+ "rank": 1569,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/AsKs3s.bin",
+ "bytes": 64616,
+ "iter": 241,
+ "expl": 0.484,
+ "secs": 486,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.62,
+    "add": 1.62
+   },
+   {
+    "kind": "bet",
+    "to": 3.68,
+    "add": 3.68
+   },
+   {
+    "kind": "allin",
+    "to": 37.8,
+    "add": 37.8
+   }
+  ],
+  "freq": [
+   0.8978,
+   0.0608,
+   0.0414,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.62,
+    "add": 1.62
+   },
+   {
+    "kind": "bet",
+    "to": 3.68,
+    "add": 3.68
+   },
+   {
+    "kind": "allin",
+    "to": 37.8,
+    "add": 37.8
+   }
+  ],
+  "freq": [
+   0.208,
+   0.7346,
+   0.0573,
+   0
+  ]
+ },
+ "ev": [
+  1.884,
+  3.016
+ ],
+ "eq": [
+  0.4464,
+  0.5536
+ ],
+ "nodes": 12
+}
