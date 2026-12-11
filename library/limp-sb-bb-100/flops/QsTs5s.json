@@ -1,0 +1,74 @@
+{
+ "code": "QsTs5s",
+ "cards": [
+  43,
+  35,
+  15
+ ],
+ "weight": 4,
+ "rank": 546,
+ "group": "monotone|unpaired|Q|d",
+ "file": "flops/QsTs5s.bin",
+ "bytes": 114743,
+ "iter": 81,
+ "expl": 0.404,
+ "secs": 444,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.3743,
+   0.2867,
+   0.3389
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6918,
+   0.0118,
+   0.2964
+  ]
+ },
+ "ev": [
+  1.241,
+  0.759
+ ],
+ "eq": [
+  0.5855,
+  0.4145
+ ],
+ "nodes": 10
+}
