@@ -1,0 +1,74 @@
+{
+ "code": "Qs6h5d",
+ "cards": [
+  43,
+  18,
+  13
+ ],
+ "weight": 24,
+ "rank": 688,
+ "group": "rainbow|unpaired|Q|d",
+ "file": "flops/Qs6h5d.bin",
+ "bytes": 114118,
+ "iter": 81,
+ "expl": 0.417,
+ "secs": 652,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.5355,
+   0.3093,
+   0.1553
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.5599,
+   0.1238,
+   0.3163
+  ]
+ },
+ "ev": [
+  1.091,
+  0.909
+ ],
+ "eq": [
+  0.569,
+  0.431
+ ],
+ "nodes": 10
+}
