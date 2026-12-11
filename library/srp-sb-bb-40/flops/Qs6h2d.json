@@ -1,0 +1,86 @@
+{
+ "code": "Qs6h2d",
+ "cards": [
+  43,
+  18,
+  1
+ ],
+ "weight": 24,
+ "rank": 29,
+ "group": "rainbow|unpaired|Q|d",
+ "file": "flops/Qs6h2d.bin",
+ "bytes": 100777,
+ "iter": 141,
+ "expl": 0.496,
+ "secs": 1417,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.65,
+    "add": 1.65
+   },
+   {
+    "kind": "bet",
+    "to": 3.75,
+    "add": 3.75
+   },
+   {
+    "kind": "allin",
+    "to": 37.5,
+    "add": 37.5
+   }
+  ],
+  "freq": [
+   0.0259,
+   0.6486,
+   0.3256,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.65,
+    "add": 1.65
+   },
+   {
+    "kind": "bet",
+    "to": 3.75,
+    "add": 3.75
+   },
+   {
+    "kind": "allin",
+    "to": 37.5,
+    "add": 37.5
+   }
+  ],
+  "freq": [
+   0.1966,
+   0.6227,
+   0.1807,
+   0
+  ]
+ },
+ "ev": [
+  2.722,
+  2.278
+ ],
+ "eq": [
+  0.5469,
+  0.4531
+ ],
+ "nodes": 12
+}
