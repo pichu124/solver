@@ -96,8 +96,7 @@ Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trư
     - **BTN mở**: SRP BTN–BB, 3-bet SB vs BTN, 3-bet BB vs BTN, 4-bet BTN vs SB, 4-bet BTN vs BB.
     - **SB mở**: SRP SB–BB, 3-bet BB vs SB, 4-bet SB vs BB.
     - **BB raise sau khi SB limp**: SB limp, BB raise 4bb, SB call.
-  - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
-    Đang giải: SRP SB–BB.
+  - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB (25/50/75/125% pot, đang giải).
   - Đang giải (100bb): pot limp SB limp, BB check.
