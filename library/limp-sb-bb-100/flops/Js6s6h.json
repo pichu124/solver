@@ -1,0 +1,74 @@
+{
+ "code": "Js6s6h",
+ "cards": [
+  39,
+  19,
+  18
+ ],
+ "weight": 12,
+ "rank": 1202,
+ "group": "twotone|paired|JT|d",
+ "file": "flops/Js6s6h.bin",
+ "bytes": 114057,
+ "iter": 81,
+ "expl": 0.492,
+ "secs": 405,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.5937,
+   0.4052,
+   0.0011
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.5612,
+   0.0223,
+   0.4165
+  ]
+ },
+ "ev": [
+  1.112,
+  0.889
+ ],
+ "eq": [
+  0.607,
+  0.393
+ ],
+ "nodes": 10
+}

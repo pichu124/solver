@@ -1,0 +1,74 @@
+{
+ "code": "KsKhJs",
+ "cards": [
+  47,
+  46,
+  39
+ ],
+ "weight": 12,
+ "rank": 962,
+ "group": "twotone|paired|K|d",
+ "file": "flops/KsKhJs.bin",
+ "bytes": 114467,
+ "iter": 71,
+ "expl": 0.482,
+ "secs": 452,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.0133,
+   0.9556,
+   0.0311
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.7571,
+   0.0119,
+   0.231
+  ]
+ },
+ "ev": [
+  1.462,
+  0.538
+ ],
+ "eq": [
+  0.6444,
+  0.3556
+ ],
+ "nodes": 10
+}
