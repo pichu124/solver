@@ -1,0 +1,74 @@
+{
+ "code": "QsTh3h",
+ "cards": [
+  43,
+  34,
+  6
+ ],
+ "weight": 12,
+ "rank": 942,
+ "group": "twotone|unpaired|Q|d",
+ "file": "flops/QsTh3h.bin",
+ "bytes": 114814,
+ "iter": 81,
+ "expl": 0.427,
+ "secs": 373,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.122,
+   0.7689,
+   0.109
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6704,
+   0.0524,
+   0.2772
+  ]
+ },
+ "ev": [
+  1.261,
+  0.739
+ ],
+ "eq": [
+  0.5966,
+  0.4034
+ ],
+ "nodes": 10
+}
