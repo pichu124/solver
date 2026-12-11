@@ -1,0 +1,74 @@
+{
+ "code": "AsTs2s",
+ "cards": [
+  51,
+  35,
+  3
+ ],
+ "weight": 4,
+ "rank": 1747,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/AsTs2s.bin",
+ "bytes": 115921,
+ "iter": 81,
+ "expl": 0.438,
+ "secs": 292,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.1765,
+   0.5507,
+   0.2728
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6938,
+   0.0375,
+   0.2687
+  ]
+ },
+ "ev": [
+  1.294,
+  0.706
+ ],
+ "eq": [
+  0.5887,
+  0.4113
+ ],
+ "nodes": 10
+}
