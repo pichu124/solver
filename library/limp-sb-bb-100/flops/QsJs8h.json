@@ -1,0 +1,74 @@
+{
+ "code": "QsJs8h",
+ "cards": [
+  43,
+  39,
+  26
+ ],
+ "weight": 12,
+ "rank": 598,
+ "group": "twotone|unpaired|Q|c",
+ "file": "flops/QsJs8h.bin",
+ "bytes": 114397,
+ "iter": 91,
+ "expl": 0.404,
+ "secs": 600,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.2401,
+   0.3187,
+   0.4411
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6794,
+   0.0301,
+   0.2905
+  ]
+ },
+ "ev": [
+  1.35,
+  0.65
+ ],
+ "eq": [
+  0.6161,
+  0.3839
+ ],
+ "nodes": 10
+}
