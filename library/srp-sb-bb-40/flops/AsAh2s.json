@@ -1,0 +1,86 @@
+{
+ "code": "AsAh2s",
+ "cards": [
+  51,
+  50,
+  3
+ ],
+ "weight": 12,
+ "rank": 1380,
+ "group": "twotone|paired|A|d",
+ "file": "flops/AsAh2s.bin",
+ "bytes": 93465,
+ "iter": 121,
+ "expl": 0.478,
+ "secs": 814,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.65,
+    "add": 1.65
+   },
+   {
+    "kind": "bet",
+    "to": 3.75,
+    "add": 3.75
+   },
+   {
+    "kind": "allin",
+    "to": 37.5,
+    "add": 37.5
+   }
+  ],
+  "freq": [
+   0.0141,
+   0.8763,
+   0.1096,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.65,
+    "add": 1.65
+   },
+   {
+    "kind": "bet",
+    "to": 3.75,
+    "add": 3.75
+   },
+   {
+    "kind": "allin",
+    "to": 37.5,
+    "add": 37.5
+   }
+  ],
+  "freq": [
+   0.5075,
+   0.4319,
+   0.0606,
+   0
+  ]
+ },
+ "ev": [
+  2.963,
+  2.037
+ ],
+ "eq": [
+  0.5656,
+  0.4344
+ ],
+ "nodes": 12
+}
