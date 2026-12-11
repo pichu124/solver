@@ -1,0 +1,74 @@
+{
+ "code": "Ks8s7s",
+ "cards": [
+  47,
+  27,
+  23
+ ],
+ "weight": 4,
+ "rank": 1280,
+ "group": "monotone|unpaired|K|d",
+ "file": "flops/Ks8s7s.bin",
+ "bytes": 113633,
+ "iter": 81,
+ "expl": 0.452,
+ "secs": 251,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.2614,
+   0.457,
+   0.2815
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6859,
+   0.0059,
+   0.3081
+  ]
+ },
+ "ev": [
+  1.266,
+  0.734
+ ],
+ "eq": [
+  0.6018,
+  0.3982
+ ],
+ "nodes": 10
+}
