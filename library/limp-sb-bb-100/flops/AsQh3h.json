@@ -1,0 +1,74 @@
+{
+ "code": "AsQh3h",
+ "cards": [
+  51,
+  42,
+  6
+ ],
+ "weight": 12,
+ "rank": 1177,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/AsQh3h.bin",
+ "bytes": 115302,
+ "iter": 71,
+ "expl": 0.463,
+ "secs": 596,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.0023,
+   0.8703,
+   0.1274
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.7853,
+   0.0644,
+   0.1503
+  ]
+ },
+ "ev": [
+  1.447,
+  0.553
+ ],
+ "eq": [
+  0.6246,
+  0.3754
+ ],
+ "nodes": 10
+}

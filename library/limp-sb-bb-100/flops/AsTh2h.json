@@ -1,0 +1,74 @@
+{
+ "code": "AsTh2h",
+ "cards": [
+  51,
+  34,
+  2
+ ],
+ "weight": 12,
+ "rank": 1519,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/AsTh2h.bin",
+ "bytes": 115983,
+ "iter": 81,
+ "expl": 0.393,
+ "secs": 649,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.0009,
+   0.7822,
+   0.217
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.7512,
+   0.0897,
+   0.1591
+  ]
+ },
+ "ev": [
+  1.438,
+  0.562
+ ],
+ "eq": [
+  0.6124,
+  0.3876
+ ],
+ "nodes": 10
+}

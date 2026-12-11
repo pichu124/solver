@@ -1,0 +1,74 @@
+{
+ "code": "KsTh3d",
+ "cards": [
+  47,
+  34,
+  5
+ ],
+ "weight": 24,
+ "rank": 726,
+ "group": "rainbow|unpaired|K|d",
+ "file": "flops/KsTh3d.bin",
+ "bytes": 114883,
+ "iter": 81,
+ "expl": 0.45,
+ "secs": 960,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.0017,
+   0.8931,
+   0.1052
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.7207,
+   0.0936,
+   0.1856
+  ]
+ },
+ "ev": [
+  1.355,
+  0.645
+ ],
+ "eq": [
+  0.6136,
+  0.3864
+ ],
+ "nodes": 10
+}

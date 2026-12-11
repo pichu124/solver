@@ -1,0 +1,74 @@
+{
+ "code": "9s6h5d",
+ "cards": [
+  31,
+  18,
+  13
+ ],
+ "weight": 24,
+ "rank": 606,
+ "group": "rainbow|unpaired|low|c",
+ "file": "flops/9s6h5d.bin",
+ "bytes": 114052,
+ "iter": 81,
+ "expl": 0.399,
+ "secs": 970,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.5722,
+   0.208,
+   0.2198
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.5789,
+   0.0114,
+   0.4098
+  ]
+ },
+ "ev": [
+  1.047,
+  0.953
+ ],
+ "eq": [
+  0.554,
+  0.446
+ ],
+ "nodes": 10
+}

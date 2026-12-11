@@ -1,0 +1,74 @@
+{
+ "code": "Ks5s3s",
+ "cards": [
+  47,
+  15,
+  7
+ ],
+ "weight": 4,
+ "rank": 1199,
+ "group": "monotone|unpaired|K|d",
+ "file": "flops/Ks5s3s.bin",
+ "bytes": 114603,
+ "iter": 81,
+ "expl": 0.479,
+ "secs": 274,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.4397,
+   0.2212,
+   0.3391
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6338,
+   0.1111,
+   0.2551
+  ]
+ },
+ "ev": [
+  1.165,
+  0.835
+ ],
+ "eq": [
+  0.5581,
+  0.4419
+ ],
+ "nodes": 10
+}

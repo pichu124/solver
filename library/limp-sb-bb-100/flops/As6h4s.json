@@ -1,0 +1,74 @@
+{
+ "code": "As6h4s",
+ "cards": [
+  51,
+  18,
+  11
+ ],
+ "weight": 12,
+ "rank": 411,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/As6h4s.bin",
+ "bytes": 114954,
+ "iter": 81,
+ "expl": 0.413,
+ "secs": 540,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.0926,
+   0.684,
+   0.2234
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.5772,
+   0.1754,
+   0.2473
+  ]
+ },
+ "ev": [
+  1.286,
+  0.714
+ ],
+ "eq": [
+  0.5904,
+  0.4096
+ ],
+ "nodes": 10
+}

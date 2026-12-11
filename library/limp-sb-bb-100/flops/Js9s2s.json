@@ -1,0 +1,74 @@
+{
+ "code": "Js9s2s",
+ "cards": [
+  39,
+  31,
+  3
+ ],
+ "weight": 4,
+ "rank": 1627,
+ "group": "monotone|unpaired|JT|d",
+ "file": "flops/Js9s2s.bin",
+ "bytes": 115092,
+ "iter": 81,
+ "expl": 0.431,
+ "secs": 355,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.3969,
+   0.2056,
+   0.3975
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6592,
+   0.0318,
+   0.3089
+  ]
+ },
+ "ev": [
+  1.215,
+  0.785
+ ],
+ "eq": [
+  0.5676,
+  0.4324
+ ],
+ "nodes": 10
+}

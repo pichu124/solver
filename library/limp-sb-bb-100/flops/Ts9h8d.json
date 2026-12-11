@@ -1,0 +1,74 @@
+{
+ "code": "Ts9h8d",
+ "cards": [
+  35,
+  30,
+  25
+ ],
+ "weight": 24,
+ "rank": 448,
+ "group": "rainbow|unpaired|JT|c",
+ "file": "flops/Ts9h8d.bin",
+ "bytes": 114610,
+ "iter": 81,
+ "expl": 0.483,
+ "secs": 656,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.2388,
+   0.2107,
+   0.5504
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.646,
+   0.0529,
+   0.3011
+  ]
+ },
+ "ev": [
+  1.329,
+  0.671
+ ],
+ "eq": [
+  0.5962,
+  0.4038
+ ],
+ "nodes": 10
+}

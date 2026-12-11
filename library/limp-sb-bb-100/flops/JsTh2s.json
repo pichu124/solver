@@ -1,0 +1,74 @@
+{
+ "code": "JsTh2s",
+ "cards": [
+  39,
+  34,
+  3
+ ],
+ "weight": 12,
+ "rank": 1155,
+ "group": "twotone|unpaired|JT|d",
+ "file": "flops/JsTh2s.bin",
+ "bytes": 115506,
+ "iter": 71,
+ "expl": 0.413,
+ "secs": 724,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.2465,
+   0.5868,
+   0.1667
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6468,
+   0.0573,
+   0.2959
+  ]
+ },
+ "ev": [
+  1.228,
+  0.772
+ ],
+ "eq": [
+  0.5847,
+  0.4153
+ ],
+ "nodes": 10
+}

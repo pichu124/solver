@@ -1,0 +1,74 @@
+{
+ "code": "JsTsTh",
+ "cards": [
+  39,
+  35,
+  34
+ ],
+ "weight": 12,
+ "rank": 1054,
+ "group": "twotone|paired|JT|d",
+ "file": "flops/JsTsTh.bin",
+ "bytes": 115370,
+ "iter": 71,
+ "expl": 0.497,
+ "secs": 429,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.1874,
+   0.765,
+   0.0475
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6752,
+   0.0227,
+   0.3022
+  ]
+ },
+ "ev": [
+  1.321,
+  0.679
+ ],
+ "eq": [
+  0.6226,
+  0.3774
+ ],
+ "nodes": 10
+}
