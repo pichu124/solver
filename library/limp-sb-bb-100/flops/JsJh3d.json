@@ -1,0 +1,74 @@
+{
+ "code": "JsJh3d",
+ "cards": [
+  39,
+  38,
+  5
+ ],
+ "weight": 12,
+ "rank": 1426,
+ "group": "rainbow|paired|JT|d",
+ "file": "flops/JsJh3d.bin",
+ "bytes": 115093,
+ "iter": 91,
+ "expl": 0.445,
+ "secs": 512,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.2558,
+   0.6939,
+   0.0503
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.5223,
+   0.0009,
+   0.4767
+  ]
+ },
+ "ev": [
+  1.196,
+  0.804
+ ],
+ "eq": [
+  0.5928,
+  0.4072
+ ],
+ "nodes": 10
+}
