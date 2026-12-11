@@ -1,0 +1,86 @@
+{
+ "code": "Qs4h2s",
+ "cards": [
+  43,
+  10,
+  3
+ ],
+ "weight": 12,
+ "rank": 106,
+ "group": "twotone|unpaired|Q|d",
+ "file": "flops/Qs4h2s.bin",
+ "bytes": 102027,
+ "iter": 141,
+ "expl": 0.479,
+ "secs": 825,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.65,
+    "add": 1.65
+   },
+   {
+    "kind": "bet",
+    "to": 3.75,
+    "add": 3.75
+   },
+   {
+    "kind": "allin",
+    "to": 37.5,
+    "add": 37.5
+   }
+  ],
+  "freq": [
+   0.1092,
+   0.6984,
+   0.1925,
+   0
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 1.65,
+    "add": 1.65
+   },
+   {
+    "kind": "bet",
+    "to": 3.75,
+    "add": 3.75
+   },
+   {
+    "kind": "allin",
+    "to": 37.5,
+    "add": 37.5
+   }
+  ],
+  "freq": [
+   0.276,
+   0.7199,
+   0.0042,
+   0
+  ]
+ },
+ "ev": [
+  2.69,
+  2.31
+ ],
+ "eq": [
+  0.5477,
+  0.4523
+ ],
+ "nodes": 12
+}
