@@ -1,0 +1,74 @@
+{
+ "code": "JsTh5h",
+ "cards": [
+  39,
+  34,
+  14
+ ],
+ "weight": 12,
+ "rank": 107,
+ "group": "twotone|unpaired|JT|d",
+ "file": "flops/JsTh5h.bin",
+ "bytes": 115096,
+ "iter": 71,
+ "expl": 0.419,
+ "secs": 514,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.1604,
+   0.654,
+   0.1855
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6732,
+   0.0332,
+   0.2936
+  ]
+ },
+ "ev": [
+  1.276,
+  0.724
+ ],
+ "eq": [
+  0.6024,
+  0.3976
+ ],
+ "nodes": 10
+}
