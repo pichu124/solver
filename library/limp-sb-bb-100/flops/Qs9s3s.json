@@ -1,0 +1,74 @@
+{
+ "code": "Qs9s3s",
+ "cards": [
+  43,
+  31,
+  7
+ ],
+ "weight": 4,
+ "rank": 401,
+ "group": "monotone|unpaired|Q|d",
+ "file": "flops/Qs9s3s.bin",
+ "bytes": 114405,
+ "iter": 71,
+ "expl": 0.494,
+ "secs": 265,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.3895,
+   0.2569,
+   0.3536
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6708,
+   0.0331,
+   0.2961
+  ]
+ },
+ "ev": [
+  1.218,
+  0.782
+ ],
+ "eq": [
+  0.5754,
+  0.4246
+ ],
+ "nodes": 10
+}

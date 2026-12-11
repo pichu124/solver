@@ -1,0 +1,74 @@
+{
+ "code": "As9s3h",
+ "cards": [
+  51,
+  31,
+  6
+ ],
+ "weight": 12,
+ "rank": 1106,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/As9s3h.bin",
+ "bytes": 115299,
+ "iter": 81,
+ "expl": 0.402,
+ "secs": 600,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.003,
+   0.83,
+   0.167
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.67,
+   0.108,
+   0.2221
+  ]
+ },
+ "ev": [
+  1.339,
+  0.661
+ ],
+ "eq": [
+  0.6014,
+  0.3986
+ ],
+ "nodes": 10
+}

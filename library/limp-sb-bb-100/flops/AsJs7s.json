@@ -1,0 +1,74 @@
+{
+ "code": "AsJs7s",
+ "cards": [
+  51,
+  39,
+  23
+ ],
+ "weight": 4,
+ "rank": 1463,
+ "group": "monotone|unpaired|A|d",
+ "file": "flops/AsJs7s.bin",
+ "bytes": 115095,
+ "iter": 81,
+ "expl": 0.455,
+ "secs": 370,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.1337,
+   0.6919,
+   0.1744
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.7143,
+   0.0141,
+   0.2716
+  ]
+ },
+ "ev": [
+  1.335,
+  0.665
+ ],
+ "eq": [
+  0.616,
+  0.384
+ ],
+ "nodes": 10
+}

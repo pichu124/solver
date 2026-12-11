@@ -1,0 +1,74 @@
+{
+ "code": "AsTs7h",
+ "cards": [
+  51,
+  35,
+  22
+ ],
+ "weight": 12,
+ "rank": 594,
+ "group": "twotone|unpaired|A|d",
+ "file": "flops/AsTs7h.bin",
+ "bytes": 115159,
+ "iter": 71,
+ "expl": 0.474,
+ "secs": 388,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.0016,
+   0.7581,
+   0.2403
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.8027,
+   0.0765,
+   0.1208
+  ]
+ },
+ "ev": [
+  1.515,
+  0.485
+ ],
+ "eq": [
+  0.6519,
+  0.3481
+ ],
+ "nodes": 10
+}

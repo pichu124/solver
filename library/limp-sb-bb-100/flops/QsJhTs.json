@@ -1,0 +1,74 @@
+{
+ "code": "QsJhTs",
+ "cards": [
+  43,
+  38,
+  35
+ ],
+ "weight": 12,
+ "rank": 1330,
+ "group": "twotone|unpaired|Q|c",
+ "file": "flops/QsJhTs.bin",
+ "bytes": 114888,
+ "iter": 71,
+ "expl": 0.48,
+ "secs": 410,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.2799,
+   0.2179,
+   0.5021
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6878,
+   0.0048,
+   0.3074
+  ]
+ },
+ "ev": [
+  1.387,
+  0.614
+ ],
+ "eq": [
+  0.6199,
+  0.3801
+ ],
+ "nodes": 10
+}
