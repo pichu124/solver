@@ -1,0 +1,74 @@
+{
+ "code": "JsTh8d",
+ "cards": [
+  39,
+  34,
+  25
+ ],
+ "weight": 24,
+ "rank": 517,
+ "group": "rainbow|unpaired|JT|c",
+ "file": "flops/JsTh8d.bin",
+ "bytes": 114880,
+ "iter": 91,
+ "expl": 0.47,
+ "secs": 786,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.2871,
+   0.3338,
+   0.3791
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 0.66,
+    "add": 0.66
+   },
+   {
+    "kind": "bet",
+    "to": 1.5,
+    "add": 1.5
+   }
+  ],
+  "freq": [
+   0.6569,
+   0.0344,
+   0.3087
+  ]
+ },
+ "ev": [
+  1.294,
+  0.706
+ ],
+ "eq": [
+  0.6028,
+  0.3972
+ ],
+ "nodes": 10
+}
