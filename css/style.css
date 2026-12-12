@@ -339,3 +339,62 @@ main.solo { grid-template-columns: minmax(0, 860px); justify-content: center; }
 .pf-text { margin-top: 4px; font-size: 12px; color: var(--muted); }
 .pf-text code { display: block; margin-top: 4px; white-space: normal; word-break: break-word; color: var(--text); }
 .pf-actions { margin-top: 10px; gap: 8px; }
+
+/* Library view: spot picker + flop list on the left, strategy on the right. On wide
+   screens both columns fit the window and scroll on their own, so the chosen flop
+   and its strategy stay in view together. */
+.ps-picker { display: grid; gap: 8px; margin-bottom: 10px; }
+.pk-line { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pk-rows { display: grid; gap: 4px; }
+.pk-row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 6px; }
+.pk-lbl { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.pk-line .pk-lbl { min-width: 54px; }
+.pk-hint { color: var(--muted); font-size: 11px; }
+.pk-name { font-weight: 600; font-size: 13px; line-height: 1.4; }
+.ps-picker .seg { flex-wrap: wrap; }
+.ps-picker .seg button { padding: 5px 10px; font-size: 12px; color: var(--text); }
+.ps-picker .seg button:disabled { opacity: .35; cursor: default; }
+.ps-picker .seg button:hover:not(.on):not(:disabled) { background: #26323e; }
+.ps-about { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.ps-about summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.ps-about summary b { color: var(--text); }
+.ps-about .ps-info { margin: 6px 0 2px; }
+.ps-find { display: flex; gap: 4px; margin: 10px 0 6px; }
+.ps-find input { flex: 1; }
+.ps-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; }
+.ps-filters label { font-size: 11px; }
+#psStatus { margin-top: 4px; min-height: 0; font-size: 12px; }
+#psStatus:empty { display: none; }
+.res-tabs { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.res-tabs .seg button { padding: 6px 14px; font-size: 13px; }
+.keys-hint { color: var(--muted); font-size: 11px; margin-left: auto; }
+.ps-report { display: grid; gap: 8px; }
+.ps-report .ps-agg { margin: 0; font-size: 13px; max-width: 760px; }
+.ps-rep-h { margin: 8px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+@media (min-width: 1000px) {
+  main.lib { grid-template-columns: minmax(330px, 400px) minmax(0, 1fr); }
+  main.lib { padding-bottom: 0; }
+  main.lib > .panel:not([hidden]) { height: calc(100vh - 95px); overflow: auto; }
+  main.lib #presolved:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+  main.lib #presolved .ps-table-wrap { flex: 1 1 auto; max-height: none; min-height: 160px; }
+  body:has(main.lib) footer { display: none; }
+}
+@media (max-width: 999px) {
+  .keys-hint { display: none; }
+}
+[hidden] { display: none !important; }
+.pk-row { grid-template-columns: 62px auto; justify-content: start; }
+.ps-table td, .ps-table th { padding-left: 4px; padding-right: 4px; }
+main.lib .ps-table .mini-bar { width: 46px; }
+@media (max-width: 700px) {
+  header { gap: 10px; padding: 10px 12px; }
+  header .sub { display: none; }
+  .tabs { margin-left: 0; width: 100%; }
+  .tabs button { flex: 1; padding: 7px 4px; white-space: nowrap; }
+  main { padding: 10px 8px; gap: 10px; }
+  .panel { padding: 12px 10px; }
+}
+
+.tr-statrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tr-statrow #trReset { margin-left: auto; }
+.tr-about summary { cursor: pointer; }

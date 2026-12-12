@@ -11,15 +11,15 @@
     <h1><span class="logo">♠</span> GTO Solver</h1>
     <span class="sub">Heads-up NLHE postflop · Discounted CFR · chạy hoàn toàn trong trình duyệt</span>
     <nav class="tabs" aria-label="Chế độ">
-      <button type="button" data-tab="setup" class="on">Tự giải</button>
-      <button type="button" data-tab="presolved">Thư viện flop giải sẵn</button>
+      <button type="button" data-tab="presolved" class="on">Thư viện</button>
       <button type="button" data-tab="trainer">Luyện tập</button>
       <button type="button" data-tab="preflop">Range preflop</button>
+      <button type="button" data-tab="setup">Tự giải</button>
     </nav>
   </header>
 
-  <main>
-    <section id="setup" class="panel">
+  <main class="lib">
+    <section id="setup" class="panel" hidden>
       <h2>1. Thiết lập spot</h2>
 
       <div class="range-block" data-player="0">
@@ -107,13 +107,20 @@
       </details>
     </section>
 
-    <section id="presolved" class="panel" hidden>
-      <h2>Thư viện flop giải sẵn</h2>
-      <label>Tình huống
-        <select id="psScenario"></select>
-      </label>
-      <div id="psInfo" class="ps-info"></div>
-      <div class="fields ps-filters">
+    <section id="presolved" class="panel">
+      <select id="psScenario" hidden aria-hidden="true"></select>
+      <div id="psPicker" class="ps-picker" aria-label="Chọn tình huống"></div>
+      <details class="ps-about">
+        <summary id="psSummary">Range &amp; size cược</summary>
+        <div id="psInfo" class="ps-info"></div>
+      </details>
+      <div class="ps-find">
+        <input id="psFind" placeholder="Tìm flop: AK9, T98, Ah Kd 9c…" spellcheck="false" autocomplete="off" aria-label="Tìm flop">
+        <button type="button" class="btn small" id="psRandom" title="Flop ngẫu nhiên">🎲</button>
+        <button type="button" class="btn small" id="psPrev" title="Flop trước (↑)">↑</button>
+        <button type="button" class="btn small" id="psNext" title="Flop sau (↓)">↓</button>
+      </div>
+      <div class="ps-filters">
         <label>Chất
           <select id="psSuit">
             <option value="all">Tất cả</option><option value="rainbow">3 chất (rainbow)</option>
@@ -132,11 +139,6 @@
           </select>
         </label>
       </div>
-      <div id="psAgg" class="ps-agg"></div>
-      <details class="ps-charts" open>
-        <summary>Báo cáo theo kết cấu bàn</summary>
-        <div id="psCharts"></div>
-      </details>
       <div id="psStatus" class="status"></div>
       <div class="ps-table-wrap">
         <table id="psTable" class="ps-table"></table>
@@ -145,8 +147,8 @@
 
     <section id="trainer" class="panel" hidden>
       <h2>Luyện tập với chiến lược GTO</h2>
-      <p class="hint">Chia ngẫu nhiên một flop trong thư viện và một tay bài theo range của bạn, chơi tới river. Flop dùng lời giải của thư viện; hết flop, lá turn được chia thật và turn + river được giải ngay trong trình duyệt từ range hai bên (1–2 giây). Đối thủ chơi đúng chiến lược solver;
-        mỗi quyết định của bạn được chấm theo EV mất đi so với hành động tốt nhất cho chính tay đó. Phím tắt: 1–9 chọn hành động, Enter để tiếp.</p>
+      <details class="hint tr-about"><summary>Chia ngẫu nhiên flop + tay bài, chơi tới river, chấm điểm từng quyết định theo EV mất. Phím: 1–9 chọn hành động, Enter để tiếp.</summary>Flop dùng lời giải của thư viện; hết flop, lá turn được chia thật và turn + river được giải ngay trong trình duyệt từ range hai bên (1–2 giây). Đối thủ chơi đúng chiến lược solver;
+        mỗi quyết định của bạn được chấm theo EV mất đi so với hành động tốt nhất cho chính tay đó.</details>
       <div class="row tr-ctl">
         <label>Tình huống <select id="trScenario"></select></label>
         <label>Bạn ngồi
@@ -159,9 +161,8 @@
           </select>
         </label>
         <button type="button" class="btn primary" id="trNew">Ván mới</button>
-        <button type="button" class="btn small" id="trReset">Xoá thống kê</button>
       </div>
-      <div id="trStats" class="tr-stats"></div>
+      <div class="tr-statrow"><div id="trStats" class="tr-stats"></div><button type="button" class="btn small" id="trReset" title="Xoá thống kê">Xoá thống kê</button></div>
       <div id="trStatus" class="status"></div>
       <div id="trTable" class="tr-table"></div>
     </section>
@@ -176,7 +177,20 @@
     </section>
 
     <section id="results" class="panel">
-      <h2>2. Kết quả</h2>
+      <h2 id="resTitle">Kết quả</h2>
+      <nav id="resTabs" class="res-tabs" aria-label="Xem">
+        <span class="seg">
+          <button type="button" data-rt="strategy" class="on">Chiến lược flop</button>
+          <button type="button" data-rt="report">Báo cáo tổng hợp</button>
+        </span>
+        <span class="keys-hint">Phím: ↑↓ đổi flop · 1–9 chọn hành động · ← quay lại</span>
+      </nav>
+      <div id="psReport" class="ps-report" hidden>
+        <div id="psAgg" class="ps-agg"></div>
+        <h3 class="ps-rep-h">Theo kết cấu bàn</h3>
+        <div id="psCharts"></div>
+      </div>
+      <div id="resMain">
       <div id="placeholder" class="placeholder">
         Nhập range, board và size cược rồi bấm <b>Giải</b>.<br>
         Mẹo: spot river giải trong vài giây; turn mất từ vài chục giây; flop chỉ nên giải với cây cược rất đơn giản.
@@ -202,6 +216,7 @@
           <div id="grid" class="grid13" aria-label="Lưới 13x13"></div>
           <div id="detail" class="detail"></div>
         </div>
+      </div>
       </div>
     </section>
   </main>

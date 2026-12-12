@@ -6,9 +6,9 @@ import { parseRange, formatRange, countCombos, PRESETS } from './range.js';
 import { parseSizes, actionLabel, STREET_NAMES } from './tree.js';
 import { cfgKeyString, hashString, cfgFromJSON, inflateRaw } from './storage.js';
 import * as library from './library.js';
-import { texture } from './flops.js';
+import { texture, canonicalFlop, flopCode } from './flops.js';
 import { decodeFlopHeader, decodeFlopNode, flopFromTransport, isPlainFlopFile } from './libformat.js';
-import { scenarioUi, sortScenarios } from './scenarios.js';
+import { scenarioUi, sortScenarios, scenarioSpot, POSITIONS } from './scenarios.js';
 import { classifyHand, rangeBreakdown, MADE, DRAWS } from './handclass.js';
 import { initTrainer } from './trainer.js';
 import { initPreflop } from './preflop.js';
@@ -645,12 +645,13 @@ function renderNode() {
   const n = state.node;
   renderCrumbs();
   $('.toolbar').hidden = n.type === 'libend' && n.kind !== 'c';
-  if (n.type === 'libend') { renderLibEnd(n); return; }
+  if (n.type === 'libend') { renderLibEnd(n); updateHash(); return; }
   renderInfo(n);
   renderChoices(n);
   renderSummary(n);
   renderGrid();
   renderDetail();
+  updateHash();
 }
 
 // Path bar: the decisions taken so far, grouped by street. Clicking a decision goes back
@@ -1155,7 +1156,7 @@ function setPsStatus(msg, isError = false) {
 }
 
 let trainer = null;
-function switchTab(tab) {
+function switchTab(tab, prefId = null, openFirst = true) {
   $$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
   $('#setup').hidden = tab !== 'setup';
   $('#presolved').hidden = tab !== 'presolved';
@@ -1164,7 +1165,15 @@ function switchTab(tab) {
   const solo = tab === 'trainer' || tab === 'preflop';
   $('#results').hidden = solo;
   $('main').classList.toggle('solo', solo);
-  if (tab === 'presolved' && !lib.manifest) return loadManifest();
+  $('main').classList.toggle('lib', tab === 'presolved');
+  $('#resTabs').hidden = tab !== 'presolved';
+  $('#resTitle').hidden = tab === 'presolved';
+  if (tab !== 'presolved') setResPane('strategy');
+  $('#placeholder').innerHTML = tab === 'presolved'
+    ? 'Chọn một flop ở cột bên trái.'
+    : 'Nhập range, board và size cược rồi bấm <b>Giải</b>.<br>Mẹo: spot river giải trong vài giây; turn mất từ vài chục giây; flop chỉ nên giải với cây cược rất đơn giản.';
+  updateHash();
+  if (tab === 'presolved' && !lib.manifest) return loadManifest(prefId, openFirst);
   if (tab === 'trainer') trainer.show();
   return Promise.resolve();
 }
@@ -1174,8 +1183,7 @@ async function openInLibrary(scIdx, code, path) {
   await switchTab('presolved');
   if (!lib.manifest) return;
   if (lib.manifest.scenarios[scIdx] !== lib.entry) {
-    $('#psScenario').value = String(scIdx);
-    await loadScenario(scIdx);
+    await loadScenario(scIdx, { open: false });
   }
   await openLibFlop(code);
   const H = state.libFile.header;
@@ -1183,6 +1191,7 @@ async function openInLibrary(scIdx, code, path) {
   let k = 0;
   for (const a of path) {
     const nd = H.nodes[k];
+    if (!(a < nd.actions.length)) break;
     crumbs.push({ t: 'a', p: nd.player, text: actionLabel(nd.actions[a]) });
     const kid = nd.kids[a];
     if (kid.k !== 'n') break;
@@ -1193,7 +1202,9 @@ async function openInLibrary(scIdx, code, path) {
   state.selected = -1;
   state.catFilter = null;
   query();
-  $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!$('main').classList.contains('lib') || window.innerWidth < 1100) {
+    $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 async function fetchJSON(url) {
@@ -1209,7 +1220,7 @@ async function fetchManifest() {
   return m;
 }
 
-async function loadManifest() {
+async function loadManifest(prefId = null, openFirst = true) {
   setPsStatus('Đang tải danh sách thư viện…');
   try {
     lib.manifest = await fetchManifest();
@@ -1219,12 +1230,19 @@ async function loadManifest() {
   }
   const sel = $('#psScenario');
   sel.innerHTML = lib.manifest.scenarios.map((s, i) => `<option value="${i}">${esc(s.name)} · ${s.count} flop</option>`).join('');
-  await loadScenario(0);
+  lib.spots = lib.manifest.scenarios.map(spotOf);
+  let want = prefId;
+  try { want = want || localStorage.getItem('gto.libScenario'); } catch (e) { /* storage off */ }
+  const i = Math.max(0, lib.manifest.scenarios.findIndex((e) => e.id === want));
+  await loadScenario(i, { open: openFirst });
 }
 
-async function loadScenario(i) {
+async function loadScenario(i, { open = true } = {}) {
   const entry = lib.manifest.scenarios[i];
   lib.entry = entry;
+  $('#psScenario').value = String(i);
+  try { localStorage.setItem('gto.libScenario', entry.id); } catch (e) { /* storage off */ }
+  renderPicker();
   lib.base = libBaseUrl(entry);
   setPsStatus('Đang tải chỉ mục…');
   lib.index = await fetchJSON(libIndexUrl(entry));
@@ -1235,6 +1253,7 @@ async function loadScenario(i) {
   const coveredRaw = Object.keys(perGroup).reduce((s, g) => s + lib.index.groups[g], 0);
   const sc = lib.index.scenario;
   const sizes = sc.sizes.map((s, k) => `${STREET_NAMES[k]}: bet ${esc(s.bet)} / raise ${esc(s.raise)}`).join(' · ');
+  $('#psSummary').innerHTML = `Pot <b>${fmt(sc.pot, 1)}</b>bb · stack <b>${fmt(sc.stack, 1)}</b>bb · flop bet ${esc(sc.sizes[0].bet)}% <small>· xem range &amp; size</small>`;
   $('#psInfo').innerHTML = `${esc(sc.desc)}<br>` +
     `<b>OOP</b> ${esc(sc.oop.label)}: <code>${esc(sc.oop.range)}</code><br>` +
     `<b>IP</b> ${esc(sc.ip.label)}: <code>${esc(sc.ip.range)}</code><br>` +
@@ -1244,11 +1263,31 @@ async function loadScenario(i) {
     (lib.index.settings && lib.index.settings.solver === 'texassolver' ? ' · giải bằng TexasSolver' : '');
   setPsStatus('');
   renderPsTable();
+  updateHash();
+  if (open) {
+    // Keep the same flop when switching spots, so two spots can be compared quickly.
+    const code = lib.code && lib.index.flops.some((f) => f.code === lib.code) ? lib.code : lib.list[0];
+    if (code) await openLibFlop(code);
+  }
+}
+
+/** Ranks typed in the flop finder ("AK9", "t98", "Ah Kd 9c"), as a count per rank. */
+function findRanks() {
+  const q = $('#psFind').value.toUpperCase().replace(/10/g, 'T').replace(/[SHDC]/g, '');
+  const need = new Map();
+  for (const ch of q) if (RANKS.includes(ch)) need.set(ch, (need.get(ch) || 0) + 1);
+  return need;
 }
 
 function psFiltered() {
   const fs = $('#psSuit').value, fp = $('#psPair').value, fh = $('#psHigh').value;
+  const need = findRanks();
   return lib.index.flops.filter((f) => {
+    if (need.size) {
+      const have = new Map();
+      for (const c of f.cards) { const r = RANKS[c >> 2]; have.set(r, (have.get(r) || 0) + 1); }
+      for (const [r, n] of need) if ((have.get(r) || 0) < n) return false;
+    }
     const t = texture(f.cards);
     if (fs !== 'all' && t.suit !== fs) return false;
     if (fp === 'unpaired' && t.pair !== 'unpaired') return false;
@@ -1394,6 +1433,7 @@ function renderPsTable() {
   };
   const { key, dir } = lib.sort;
   const sorted = rows.slice().sort((a, b) => (keyFns[key](a) - keyFns[key](b)) * dir);
+  lib.list = sorted.map((f) => f.code);
   const th = (k, label) => `<th data-k="${k}" class="${key === k ? 'sorted' : ''}">${label}${key === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
   $('#psTable').innerHTML = `<thead><tr>${th('board', 'Flop')}${th('bet', 'OOP')}${th('check', 'Check')}${th('ip', 'IP vs check')}${th('eq', 'Eq OOP')}${th('ev', 'EV')}</tr></thead><tbody>` +
     sorted.map((f) => `<tr data-code="${esc(f.code)}" class="${f.code === lib.code ? 'cur' : ''}">
@@ -1404,6 +1444,12 @@ function renderPsTable() {
       <td class="num">${pct(f.eq[0])}</td>
       <td class="num">${fmt(f.ev[0])}</td></tr>`).join('') + '</tbody>';
   renderPsChart();
+  scrollCurRow();
+}
+
+function scrollCurRow() {
+  const tr = $('#psTable tr.cur');
+  if (tr) tr.scrollIntoView({ block: 'nearest' });
 }
 
 function buildHandsFor(sparseRange, board) {
@@ -1449,8 +1495,10 @@ async function fetchLibBytes(base, file) {
 
 async function openLibFlop(code) {
   const f = lib.index.flops.find((x) => x.code === code);
+  const seq = (lib.openSeq = (lib.openSeq || 0) + 1);
   setPsStatus(`Đang mở ${code}…`);
   const bytes = await fetchLibBytes(lib.base, f.file);
+  if (seq !== lib.openSeq) return;
   const file = decodeFlopHeader(bytes);
   const board = file.header.board;
   const cfgJ = lib.index.scenario.cfg;
@@ -1475,6 +1523,8 @@ async function openLibFlop(code) {
   setPsStatus(`${code}: ${f.iter} vòng, exploitability ${f.expl.toFixed(2)}% pot. `
     + 'Flop có sẵn; tới turn thì chọn lá để giải tiếp ngay trong trình duyệt.');
   $$('#psTable tr').forEach((tr) => tr.classList.toggle('cur', tr.dataset.code === code));
+  scrollCurRow();
+  setResPane('strategy');
   showResults();
 }
 
@@ -1733,7 +1783,194 @@ function initPresolved() {
       return;
     }
     const tr = e.target.closest('tr[data-code]');
-    if (tr) openLibFlop(tr.dataset.code).catch((err) => setPsStatus(err.message, true));
+    if (tr) {
+      openLibFlop(tr.dataset.code).then(() => {
+        // One column on small screens: bring the strategy into view.
+        if (window.innerWidth < 1000) $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }).catch((err) => setPsStatus(err.message, true));
+    }
+  });
+}
+
+// ---------------------------------------------------------------- spot picker
+// Spots are chosen by stack depth, pot type, then seats, instead of one long list.
+const KIND_LABEL = { srp: 'SRP', '3bet': '3-bet', '4bet': '4-bet', limp: 'Limp' };
+const KIND_HINT = {
+  srp: 'Hàng: người mở raise · nút: người call',
+  '3bet': 'Hàng: người mở raise · nút: người 3-bet (người mở call)',
+  '4bet': 'Hàng: người mở raise rồi 4-bet · nút: người 3-bet và call 4-bet',
+  limp: 'SB limp · nút: BB check hoặc BB raise (SB call)',
+};
+
+function spotOf(e) {
+  const p = e.id.split('-');
+  const k = p[0];
+  const s = scenarioSpot(e.id);
+  let row = s.opener, btn = s.other;
+  if (k === 'limp') { row = 'SB'; btn = 'BB check'; }
+  if (k === 'iso') { row = 'SB'; btn = 'BB raise'; }
+  return { id: e.id, g: k === 'iso' ? 'limp' : k, depth: p[3] || '100', sz: p[4] === 'sz', row, btn };
+}
+
+/** The id of the first spot matching `pred`, trying the `prefer` tests in order. */
+function pickSpot(pred, ...prefer) {
+  const cands = lib.spots.filter(pred);
+  for (const f of prefer) { const m = cands.find(f); if (m) return m.id; }
+  return cands.length ? cands[0].id : null;
+}
+
+function renderPicker() {
+  const el = $('#psPicker');
+  if (!lib.spots || !lib.entry) { el.innerHTML = ''; return; }
+  const cur = lib.spots[lib.manifest.scenarios.indexOf(lib.entry)];
+  const same = (a, b) => a.row === b.row && a.btn === b.btn;
+  const btn = (id, label, on, title = '') => `<button type="button" data-id="${esc(id || '')}" class="${on ? 'on' : ''}"${id ? '' : ' disabled'}${title ? ` title="${esc(title)}"` : ''}>${label}</button>`;
+  const depths = [...new Set(lib.spots.map((x) => x.depth))].sort((a, b) => b - a);
+  const depthBtns = depths.map((d) => btn(
+    pickSpot((x) => x.depth === d, (x) => x.g === cur.g && same(x, cur) && x.sz === cur.sz, (x) => x.g === cur.g && same(x, cur), (x) => x.g === cur.g && !x.sz, (x) => !x.sz),
+    `${d}bb`, d === cur.depth)).join('');
+  const kinds = ['srp', '3bet', '4bet', 'limp'].filter((g) => lib.spots.some((x) => x.g === g && x.depth === cur.depth));
+  const kindBtns = kinds.map((g) => btn(
+    pickSpot((x) => x.g === g && x.depth === cur.depth, (x) => same(x, cur) && !x.sz, (x) => x.row === cur.row && !x.sz, (x) => !x.sz),
+    KIND_LABEL[g], g === cur.g)).join('');
+  const mates = lib.spots.filter((x) => x.g === cur.g && x.depth === cur.depth && !x.sz);
+  const rows = POSITIONS.filter((r) => mates.some((x) => x.row === r)).map((r) => {
+    const bs = mates.filter((x) => x.row === r).map((x) => {
+      const id = cur.sz ? pickSpot((y) => y.g === x.g && y.depth === x.depth && same(y, x), (y) => y.sz) : x.id;
+      return btn(id, esc(x.btn), same(x, cur));
+    }).join('');
+    return `<div class="pk-row"><span class="pk-lbl">${cur.g === 'limp' ? 'SB limp' : `${r} mở`}</span><span class="seg">${bs}</span></div>`;
+  }).join('');
+  const other = pickSpot((x) => x.g === cur.g && x.depth === cur.depth && same(x, cur) && x.sz !== cur.sz);
+  const variant = other || cur.sz
+    ? `<div class="pk-line"><span class="pk-lbl">Size flop</span><span class="seg">${btn(cur.sz ? other : cur.id, 'Chuẩn', !cur.sz)}${btn(cur.sz ? cur.id : other, 'Nhiều size', cur.sz)}</span></div>`
+    : '';
+  el.innerHTML = `<div class="pk-line"><span class="seg">${depthBtns}</span><span class="seg">${kindBtns}</span></div>`
+    + `<div class="pk-hint">${KIND_HINT[cur.g]}</div><div class="pk-rows">${rows}</div>${variant}`
+    + `<div class="pk-name">${esc(lib.entry.name)}</div>`;
+}
+
+function selectSpot(id) {
+  const i = lib.manifest.scenarios.findIndex((e) => e.id === id);
+  if (i < 0 || lib.manifest.scenarios[i] === lib.entry) return;
+  loadScenario(i).catch((err) => setPsStatus(err.message, true));
+}
+
+// ---------------------------------------------------------------- flop browsing
+function stepFlop(d) {
+  if (!lib.list || !lib.list.length) return;
+  const i = lib.list.indexOf(lib.code);
+  const code = lib.list[i < 0 ? 0 : Math.min(lib.list.length - 1, Math.max(0, i + d))];
+  if (code !== lib.code) openLibFlop(code).catch((err) => setPsStatus(err.message, true));
+}
+
+function randomFlop() {
+  if (!lib.list || !lib.list.length) return;
+  const code = lib.list[Math.floor(Math.random() * lib.list.length)];
+  openLibFlop(code).catch((err) => setPsStatus(err.message, true));
+}
+
+/** Enter in the finder: an exact flop ("Ah Kd 9c") opens its solved equivalent, else the first match. */
+function findEnter() {
+  const q = $('#psFind').value.trim();
+  let cards = null;
+  try { cards = parseBoard(q); } catch (e) { cards = null; }
+  if (cards && cards.length === 3) {
+    const code = flopCode(canonicalFlop(cards));
+    if (lib.index.flops.some((f) => f.code === code)) {
+      openLibFlop(code).then(() => {
+        if (flopCode(cards) !== code) setPsStatus(`${q} có cùng chiến lược với ${code} (chỉ đổi tên chất), đang xem ${code}.`);
+      }).catch((err) => setPsStatus(err.message, true));
+      return;
+    }
+  }
+  if (lib.list && lib.list.length) openLibFlop(lib.list[0]).catch((err) => setPsStatus(err.message, true));
+}
+
+function setResPane(pane) {
+  $$('#resTabs button').forEach((b) => b.classList.toggle('on', b.dataset.rt === pane));
+  $('#psReport').hidden = pane !== 'report';
+  $('#resMain').hidden = pane === 'report';
+}
+
+// ---------------------------------------------------------------- shareable address
+// #s=<spot>&f=<flop>&p=<action indices>, so a line can be bookmarked or sent to someone.
+function updateHash() {
+  const on = $('.tabs button.on');
+  const tab = on ? on.dataset.tab : 'presolved';
+  let h = '';
+  if (tab === 'presolved' && lib.entry) {
+    h = `#s=${lib.entry.id}`;
+    if (lib.code && state.libFile && state.libFile === lib.file) {
+      h += `&f=${lib.code}`;
+      if (!state.sub && state.path.length) h += `&p=${state.path.join('.')}`;
+    }
+  } else if (tab !== 'presolved') {
+    h = `#${tab}`;
+  }
+  if (h !== location.hash) history.replaceState(null, '', h || location.pathname + location.search);
+}
+
+async function initFromHash() {
+  const raw = location.hash.slice(1);
+  if (['trainer', 'preflop', 'setup'].includes(raw)) { await switchTab(raw); return; }
+  const h = new URLSearchParams(raw);
+  const id = h.get('s');
+  const code = h.get('f');
+  await switchTab('presolved', id, !code);
+  if (!lib.manifest || !id || !code) return;
+  const i = lib.manifest.scenarios.findIndex((e) => e.id === id);
+  if (i < 0 || !lib.index.flops.some((f) => f.code === code)) {
+    if (!lib.file && lib.list && lib.list[0]) await openLibFlop(lib.list[0]);
+    return;
+  }
+  const path = (h.get('p') || '').split('.').filter((x) => x !== '').map(Number).filter((x) => Number.isInteger(x) && x >= 0);
+  await openInLibrary(i, code, path);
+}
+
+function initLibUi() {
+  $('#psPicker').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-id]');
+    if (b && b.dataset.id) selectSpot(b.dataset.id);
+  });
+  $('#resTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-rt]');
+    if (b) setResPane(b.dataset.rt);
+  });
+  const find = $('#psFind');
+  find.addEventListener('input', () => lib.index && renderPsTable());
+  find.addEventListener('keydown', (e) => {
+    if (!lib.index) return;
+    if (e.key === 'Enter') { e.preventDefault(); findEnter(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); stepFlop(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Escape') { find.value = ''; renderPsTable(); }
+  });
+  $('#psRandom').addEventListener('click', randomFlop);
+  $('#psPrev').addEventListener('click', () => stepFlop(-1));
+  $('#psNext').addEventListener('click', () => stepFlop(1));
+  // Keyboard: ↑/↓ change flop, 1–9 pick an action, ← or Backspace go back one decision.
+  document.addEventListener('keydown', (e) => {
+    if (!$('#modal').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('input, select, textarea')) return;
+    const on = $('.tabs button.on');
+    const tab = on && on.dataset.tab;
+    if (tab !== 'presolved' && tab !== 'setup') return;
+    if (tab === 'presolved' && lib.index && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      stepFlop(e.key === 'ArrowDown' ? 1 : -1);
+      return;
+    }
+    if ($('#res').hidden || $('#resMain').hidden) return;
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+      const bs = $$('#crumbs button');
+      if (bs.length) { e.preventDefault(); bs[bs.length - 1].click(); }
+      return;
+    }
+    const num = +e.key;
+    if (num >= 1 && num <= 9) {
+      const b = $$('#choices .act')[num - 1];
+      if (b) { e.preventDefault(); b.click(); }
+    }
   });
 }
 
@@ -1743,6 +1980,7 @@ initResults();
 initEditor();
 initLibrary();
 initPresolved();
+initLibUi();
 updateBoardPreview();
 $('#board').addEventListener('input', updateBoardPreview);
 $$('[data-random]').forEach((b) => b.addEventListener('click', () => randomBoard(+b.dataset.random)));
@@ -1751,3 +1989,4 @@ $('#resolve').addEventListener('click', () => solve(true));
 $('#stop').addEventListener('click', () => {
   if (state.worker && state.solving) { state.worker.postMessage({ type: 'stop' }); setStatus('Đang dừng…'); }
 });
+initFromHash().catch((err) => setPsStatus(err.message, true));

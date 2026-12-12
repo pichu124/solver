@@ -80,7 +80,18 @@ dung lượng RAM cần và từ chối cây cần trên 2 GB.
 
 ## Thư viện flop giải sẵn
 
-Tab **"Thư viện flop giải sẵn"** mở các flop đã được giải trước cho một tình huống cố định, xem tức thì.
+Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải trước cho một tình huống cố định, xem tức thì.
+
+- Bố cục hai cột trên màn hình rộng: bên trái chọn spot và danh sách flop, bên phải là chiến lược; hai
+  cột cuộn riêng. Trên điện thoại hai phần xếp chồng, bấm một flop sẽ cuộn tới kết quả.
+- **Chọn spot** bằng nút: stack (100bb/40bb) → loại pot (SRP, 3-bet, 4-bet, Limp) → người mở → người
+  call. Spot có bản nhiều size flop có thêm nút "Chuẩn / Nhiều size". Đổi spot vẫn giữ flop đang xem.
+- **Tìm flop**: gõ lá (`AK9`, `T98`) để lọc, hoặc gõ đủ 3 lá (`Ah Kd 9c`) rồi Enter để mở flop đại diện
+  tương đương (cùng chiến lược, chỉ đổi tên chất). Nút 🎲 mở flop ngẫu nhiên, ↑/↓ sang flop kế.
+- **Phím tắt**: ↑/↓ đổi flop, 1–9 chọn hành động, ← hoặc Backspace quay lại một bước.
+- **Link chia sẻ**: địa chỉ trang lưu spot, flop và đường đi (`#s=srp-btn-bb-100&f=AsKs9h&p=0`); mở lại
+  link là về đúng chỗ. Spot xem gần nhất được nhớ cho lần sau.
+- Tab "Báo cáo tổng hợp" ở cột phải: tần suất trung bình và biểu đồ theo kết cấu bàn của cả spot.
 
 - 22.100 flop gộp theo đối xứng chất còn **1.755 flop đại diện** (`js/flops.js`). Flop được giải theo
   thứ tự ưu tiên: các nhóm kết cấu (số chất, có đôi, lá cao, liên kết) xen kẽ theo tỷ lệ xuất hiện, nên
