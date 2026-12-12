@@ -1,0 +1,86 @@
+{
+ "code": "KsQh9d",
+ "cards": [
+  47,
+  42,
+  29
+ ],
+ "weight": 24,
+ "rank": 450,
+ "group": "rainbow|unpaired|K|c",
+ "file": "flops/KsQh9d.bin",
+ "bytes": 12954,
+ "iter": 51,
+ "expl": 0.469,
+ "secs": 14,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.25,
+    "add": 12.25
+   },
+   {
+    "kind": "bet",
+    "to": 24.5,
+    "add": 24.5
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.995,
+   0.0036,
+   0.0007,
+   0.0008
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.25,
+    "add": 12.25
+   },
+   {
+    "kind": "bet",
+    "to": 24.5,
+    "add": 24.5
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.0302,
+   0.4775,
+   0.4816,
+   0.0107
+  ]
+ },
+ "ev": [
+  17.479,
+  31.524
+ ],
+ "eq": [
+  0.4373,
+  0.5627
+ ],
+ "nodes": 12
+}
