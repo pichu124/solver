@@ -1,0 +1,86 @@
+{
+ "code": "3s2h2d",
+ "cards": [
+  7,
+  2,
+  1
+ ],
+ "weight": 12,
+ "rank": 1470,
+ "group": "rainbow|paired|low|d",
+ "file": "flops/3s2h2d.bin",
+ "bytes": 13477,
+ "iter": 61,
+ "expl": 0.446,
+ "secs": 14,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 10.38,
+    "add": 10.38
+   },
+   {
+    "kind": "bet",
+    "to": 20.75,
+    "add": 20.75
+   },
+   {
+    "kind": "allin",
+    "to": 80,
+    "add": 80
+   }
+  ],
+  "freq": [
+   0.0067,
+   0.1839,
+   0.545,
+   0.2645
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 10.38,
+    "add": 10.38
+   },
+   {
+    "kind": "bet",
+    "to": 20.75,
+    "add": 20.75
+   },
+   {
+    "kind": "allin",
+    "to": 80,
+    "add": 80
+   }
+  ],
+  "freq": [
+   0.807,
+   0.1202,
+   0.0388,
+   0.034
+  ]
+ },
+ "ev": [
+  36.658,
+  4.844
+ ],
+ "eq": [
+  0.6266,
+  0.3734
+ ],
+ "nodes": 12
+}
