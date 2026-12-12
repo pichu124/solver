@@ -1,0 +1,86 @@
+{
+ "code": "QsThTd",
+ "cards": [
+  43,
+  34,
+  33
+ ],
+ "weight": 12,
+ "rank": 1411,
+ "group": "rainbow|paired|Q|d",
+ "file": "flops/QsThTd.bin",
+ "bytes": 13876,
+ "iter": 71,
+ "expl": 0.435,
+ "secs": 14,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.25,
+    "add": 12.25
+   },
+   {
+    "kind": "bet",
+    "to": 24.5,
+    "add": 24.5
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.5129,
+   0.4859,
+   0.0007,
+   0.0005
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 12.25,
+    "add": 12.25
+   },
+   {
+    "kind": "bet",
+    "to": 24.5,
+    "add": 24.5
+   },
+   {
+    "kind": "allin",
+    "to": 76,
+    "add": 76
+   }
+  ],
+  "freq": [
+   0.5614,
+   0.2977,
+   0.1381,
+   0.0028
+  ]
+ },
+ "ev": [
+  23.597,
+  25.406
+ ],
+ "eq": [
+  0.5226,
+  0.4774
+ ],
+ "nodes": 12
+}
