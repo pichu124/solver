@@ -1,0 +1,86 @@
+{
+ "code": "Ks9s3s",
+ "cards": [
+  47,
+  31,
+  7
+ ],
+ "weight": 4,
+ "rank": 1564,
+ "group": "monotone|unpaired|K|d",
+ "file": "flops/Ks9s3s.bin",
+ "bytes": 13245,
+ "iter": 61,
+ "expl": 0.343,
+ "secs": 9,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 10.38,
+    "add": 10.38
+   },
+   {
+    "kind": "bet",
+    "to": 20.75,
+    "add": 20.75
+   },
+   {
+    "kind": "allin",
+    "to": 80,
+    "add": 80
+   }
+  ],
+  "freq": [
+   0.0058,
+   0.2628,
+   0.7107,
+   0.0207
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 10.38,
+    "add": 10.38
+   },
+   {
+    "kind": "bet",
+    "to": 20.75,
+    "add": 20.75
+   },
+   {
+    "kind": "allin",
+    "to": 80,
+    "add": 80
+   }
+  ],
+  "freq": [
+   0.7502,
+   0.2311,
+   0.0179,
+   0.0008
+  ]
+ },
+ "ev": [
+  30.583,
+  10.917
+ ],
+ "eq": [
+  0.6401,
+  0.3599
+ ],
+ "nodes": 12
+}
