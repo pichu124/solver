@@ -110,7 +110,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     - **Pot limp**: SB limp, BB check.
   - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
-    SRP BTN–BB (25/50/75/125% pot, đang giải).
+    SRP BTN–BB (25/50/75/125% pot, đủ 1755 flop).
 - Một số tình huống (danh sách trong `library/remote.json`) được phục vụ từ dataset Hugging Face thay vì
   GitHub Pages để site không vượt giới hạn 1 GB của Pages. Workflow Pages tự tải chúng lên khi repo có
   secret `HF_TOKEN` (token ghi của Hugging Face); chưa có secret thì các tình huống đó tạm ẩn khỏi site.
