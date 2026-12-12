@@ -100,10 +100,10 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   khoảng 20 KB/flop. Turn/river không lưu: chọn lá turn để giải tiếp ngay trong trình duyệt từ range
   của thư viện (chiến lược flop vẫn là của thư viện).
 - Tình huống (`js/scenarios.js`), giải bằng TexasSolver tới exploitability 0,5% pot:
-  - Đủ 1755 flop cho 31 tình huống 100bb, xếp theo vị trí mở (cùng thứ tự trong ứng dụng):
-    - **UTG mở**: SRP UTG–BTN, SRP UTG–BB, 3-bet HJ vs UTG, 3-bet CO vs UTG, 3-bet BTN vs UTG, 3-bet SB vs UTG, 3-bet BB vs UTG.
+  - Đủ 1755 flop cho 33 tình huống 100bb, xếp theo vị trí mở (cùng thứ tự trong ứng dụng):
+    - **UTG mở**: SRP UTG–BTN, SRP UTG–BB, 3-bet HJ vs UTG, 3-bet CO vs UTG, 3-bet BTN vs UTG, 3-bet SB vs UTG, 3-bet BB vs UTG, 4-bet UTG vs BTN.
     - **HJ mở**: SRP HJ–BTN, SRP HJ–BB, 3-bet CO vs HJ, 3-bet BTN vs HJ, 3-bet SB vs HJ, 3-bet BB vs HJ, 4-bet HJ vs CO, 4-bet HJ vs BTN.
-    - **CO mở**: SRP CO–BTN, SRP CO–BB, 3-bet BTN vs CO, 3-bet SB vs CO, 3-bet BB vs CO, 4-bet CO vs BTN.
+    - **CO mở**: SRP CO–BTN, SRP CO–BB, 3-bet BTN vs CO, 3-bet SB vs CO, 3-bet BB vs CO, 4-bet CO vs BTN, 4-bet CO vs SB.
     - **BTN mở**: SRP BTN–BB, 3-bet SB vs BTN, 3-bet BB vs BTN, 4-bet BTN vs SB, 4-bet BTN vs BB.
     - **SB mở**: SRP SB–BB, 3-bet BB vs SB, 4-bet SB vs BB.
     - **BB raise sau khi SB limp**: SB limp, BB raise 4bb, SB call.
@@ -113,7 +113,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, 743 flop đầu (52% số flop thực tế).
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB (25/50/75/125% pot, đủ 1755 flop).
-  - Đang giải: 4-bet UTG vs BTN, CO vs SB, CO vs BB; stack 200bb (400 flop đầu) cho SRP BTN–BB, CO–BB, SB–BB,
+  - Đang giải: 4-bet CO vs BB; stack 200bb (400 flop đầu) cho SRP BTN–BB, CO–BB, SB–BB,
     3-bet BB vs BTN, SB vs BTN; bản nhiều size cho SRP CO–BB, SRP SB–BB, 3-bet SB vs BTN; SRP cold-call
     UTG–HJ, UTG–CO, HJ–CO, BTN–SB.
 - Một số tình huống (danh sách trong `library/remote.json`) được phục vụ từ dataset Hugging Face thay vì
