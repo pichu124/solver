@@ -111,10 +111,11 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
     SRP UTG–BB 40bb: 760 flop đầu (53% số flop thực tế).
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, 743 flop đầu (52% số flop thực tế).
+  - Stack 200bb (overbet turn/river): 3-bet BB vs BTN, 400 flop đầu (28% số flop thực tế).
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB (25/50/75/125% pot, đủ 1755 flop).
   - Đang giải: stack 200bb (400 flop đầu) cho SRP BTN–BB, CO–BB, SB–BB,
-    3-bet BB vs BTN, SB vs BTN; bản nhiều size cho SRP CO–BB, SRP SB–BB, 3-bet SB vs BTN; SRP cold-call
+    3-bet SB vs BTN; bản nhiều size cho SRP CO–BB, SRP SB–BB, 3-bet SB vs BTN; SRP cold-call
     UTG–HJ, UTG–CO, HJ–CO, BTN–SB.
 - Một số tình huống (danh sách trong `library/remote.json`) được phục vụ từ dataset Hugging Face thay vì
   GitHub Pages để site không vượt giới hạn 1 GB của Pages. Workflow Pages tự tải chúng lên khi repo có
