@@ -22,6 +22,9 @@ on:
       threads:
         description: Threads per solver process
         default: '2'
+      count:
+        description: Solve only the first N flops of the balanced order (all = 1755)
+        default: 'all'
       accuracy:
         description: Target exploitability (% of pot)
         default: '0.5'
@@ -138,11 +141,12 @@ jobs:
           THREADS: ${{ inputs.threads }}
           ACCURACY: ${{ inputs.accuracy }}
           TIME_LIMIT: ${{ inputs.time_limit }}
+          COUNT: ${{ inputs.count }}
         run: |
           chmod +x tools/texassolver/src/build/console_solver
           mkdir -p tools/texassolver/resources/outputs
           ls "library/$SCENARIO/flops" | sort > /tmp/before.txt
-          node scripts/build-library-ts.mjs --scenario "$SCENARIO" --from 0 --count all \
+          node scripts/build-library-ts.mjs --scenario "$SCENARIO" --from 0 --count "${COUNT:-all}" \
             --shard "$SHARD" --procs "$PROCS" --threads "$THREADS" \
             --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index
           # Keep only the files this job wrote.
