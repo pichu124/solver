@@ -193,7 +193,7 @@ node scripts/merge-library.mjs
 
 Trang `multiway.html` (nút **Pot 3 người** trên thanh tab) xem thư viện flop của pot 3 người: BTN mở 2.5bb,
 SB call, BB call, 100bb (`mw-btn-sb-bb-100` trong `js/scenarios3.js`). Sau flop SB đi trước, rồi BB, BTN
-đi sau cùng. Hiện có 251 flop đầu (18% số flop thực tế, đang giải tiếp tới 400), exploitability 0,34–0,50%
+đi sau cùng. Hiện có 400 flop đầu (28% số flop thực tế), exploitability 0,34–0,50%
 pot (trung vị 0,43%).
 
 - **Xem**: đường đi trong cây với cả ba người, nút hành động kèm tần suất, lưới 13×13 của người hành động
