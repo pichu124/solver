@@ -113,7 +113,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, 743 flop đầu (52% số flop thực tế).
   - Stack 200bb (overbet turn/river): 3-bet BB vs BTN, 400 flop đầu (28% số flop thực tế);
     SRP BTN–BB, 390 flop đầu (27% số flop thực tế, đang giải tiếp tới 400).
-    SRP CO–BB, 187 flop đầu (13% số flop thực tế, đang giải tiếp tới 400).
+    SRP CO–BB, 375 flop đầu (26% số flop thực tế, đang giải tiếp tới 400).
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB (25/50/75/125% pot, đủ 1755 flop).
   - Đang giải: stack 200bb (400 flop đầu) cho SRP SB–BB,
