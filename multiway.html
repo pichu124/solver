@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pot 3 người – GTO Solver</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="logo">♠</span> GTO Solver</h1>
+    <span class="sub">Pot 3 người · flop đã giải sẵn</span>
+    <nav class="tabs" aria-label="Chế độ">
+      <a class="tab" href="index.html">Thư viện heads-up</a>
+      <a class="tab on" href="multiway.html" aria-current="page">Pot 3 người</a>
+    </nav>
+  </header>
+
+  <main class="lib">
+    <section id="mwPicker" class="panel">
+      <label class="mw-sc" hidden>Tình huống <select id="mwScenario"></select></label>
+      <details class="ps-about">
+        <summary id="mwSummary">Range, size cược &amp; cách giải</summary>
+        <div id="mwInfo" class="ps-info"></div>
+      </details>
+      <div class="ps-find">
+        <input id="mwFind" placeholder="Tìm flop: AK9, T98, Ah Kd 9c…" spellcheck="false" autocomplete="off" aria-label="Tìm flop">
+        <button type="button" class="btn small" id="mwRandom" title="Flop ngẫu nhiên">🎲</button>
+        <button type="button" class="btn small" id="mwPrev" title="Flop trước (↑)">↑</button>
+        <button type="button" class="btn small" id="mwNext" title="Flop sau (↓)">↓</button>
+      </div>
+      <div id="mwStatus" class="status"></div>
+      <div class="ps-table-wrap">
+        <table id="mwTable" class="ps-table"></table>
+      </div>
+    </section>
+
+    <section id="mwResults" class="panel">
+      <div id="mwPlaceholder" class="placeholder">Chọn một flop trong danh sách.</div>
+      <div id="mwRes" hidden>
+        <nav id="mwCrumbs" class="crumbs" aria-label="Đường đi trong cây"></nav>
+        <div id="mwNodeinfo" class="nodeinfo"></div>
+        <div id="mwChoices" class="choices"></div>
+        <div id="mwSum" class="summary"></div>
+        <div class="toolbar" id="mwToolbar">
+          <div class="seg" id="mwView" role="group" aria-label="Xem range"></div>
+          <div class="seg" id="mwMode" role="group" aria-label="Tô màu theo">
+            <button type="button" data-mode="strategy" class="on">Chiến lược</button>
+            <button type="button" data-mode="ev">EV</button>
+          </div>
+          <span class="keys-hint">Phím: ↑↓ đổi flop · 1–9 chọn hành động · ← quay lại</span>
+        </div>
+        <div class="res-body">
+          <div id="mwGrid" class="grid13" aria-label="Lưới 13x13"></div>
+          <div id="mwDetail" class="detail"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Pot 3 người giải bằng Discounted CFR ba người chơi, turn/river chia mẫu · Range mẫu chỉ mang tính minh hoạ.
+  </footer>
+
+  <script type="module" src="js/mw.js"></script>
+</body>
+</html>

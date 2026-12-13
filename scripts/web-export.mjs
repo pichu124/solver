@@ -42,6 +42,7 @@ const copy = (rel) => {
   fs.copyFileSync(path.join(ROOT, rel), path.join(OUT, rel));
 };
 copy('index.html');
+copy('multiway.html');
 copy('css/style.css');
 for (const f of fs.readdirSync(path.join(ROOT, 'js'))) if (f.endsWith('.js')) copy(`js/${f}`);
 
@@ -115,6 +116,14 @@ for (const sc of man.scenarios) {
     }
   }
   fs.writeFileSync(path.join(OUT, idxRel), JSON.stringify(idx));
+}
+// Multiway (three-handed) libraries: index.json and flops/*.mw are already compressed; copy as is.
+for (const sc of man.multiway || []) {
+  const dir = path.dirname(`library/${sc.path}`);
+  const idx = JSON.parse(fs.readFileSync(path.join(ROOT, `library/${sc.path}`), 'utf8'));
+  fs.mkdirSync(path.join(OUT, dir, 'flops'), { recursive: true });
+  for (const f of idx.flops) { copy(`${dir}/${f.file}`); n++; }
+  fs.writeFileSync(path.join(OUT, `library/${sc.path}`), JSON.stringify(idx));
 }
 // Rewrite the manifest now that remote entries carry their url.
 fs.writeFileSync(path.join(OUT, 'library', 'index.json'), JSON.stringify(man, null, 1));

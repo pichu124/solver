@@ -176,6 +176,18 @@ export class Solver3 {
     for (const nd of this.actionNodes()) this._maxA = Math.max(this._maxA, nd.actions.length);
     this.iteration = 0;
     this.allocated = false;
+    // Chance nodes that end the first street ("top" chance nodes). Below each, the subtrees
+    // of different cards are independent: solver3par.js splits the cards between threads.
+    this.topChance = [];
+    const mark = (nd) => {
+      if (nd.t === CHANCE) { nd.cIdx = this.topChance.length; this.topChance.push(nd); return; }
+      if (nd.t === ACTION) { nd.top = true; nd.children.forEach(mark); }
+    };
+    mark(root);
+    this.part = null; // worker: { k, W, views[cIdx] } (see _walkTop)
+    this.gather = null; // main thread: { W, views[w][cIdx] }
+    // Optional hook (node, p, values, R) called on first-street action nodes by value walks (kind 2).
+    this.record = null;
 
     const w = this.hands.map((h) => h.w);
     this.Z = [0, 1, 2].map((p) => {
@@ -193,11 +205,27 @@ export class Solver3 {
     return (s[0] * this.n[0] + s[1] * this.n[1] + s[2] * this.n[2]) * 8;
   }
 
-  allocate() {
+  /** Number of floats in all regret tables (the same again for the strategy sums). */
+  tableSize() {
+    let total = 0;
+    for (const node of this.actionNodes()) total += node.actions.length * this.n[node.player];
+    return total;
+  }
+
+  /** Regret and strategy-sum tables, in their own arrays or in one (shared) buffer of 2 * tableSize() floats. */
+  allocate(buffer = null) {
+    const total = buffer ? this.tableSize() : 0;
+    let off = 0;
     for (const node of this.actionNodes()) {
       const size = node.actions.length * this.n[node.player];
-      node.regret = new Float32Array(size);
-      node.sum = new Float32Array(size);
+      if (buffer) {
+        node.regret = new Float32Array(buffer, off * 4, size);
+        node.sum = new Float32Array(buffer, (total + off) * 4, size);
+        off += size;
+      } else {
+        node.regret = new Float32Array(size);
+        node.sum = new Float32Array(size);
+      }
     }
     this.allocated = true;
   }
@@ -394,6 +422,15 @@ export class Solver3 {
     const a = this.oa[p], b = this.ob[p];
     if (t === CHANCE) {
       out.fill(0, 0, nP);
+      if (this.gather && node.cIdx !== undefined) {
+        // The worker threads have walked this node's cards (see _walkTop).
+        const g = this.gather;
+        for (let w = 0; w < g.W; w++) {
+          const src = g.views[w][node.cIdx];
+          for (let i = 0; i < nP; i++) out[i] += src[i];
+        }
+        return out;
+      }
       const v = B.v, R2 = B.R;
       for (let k = 0; k < node.cards.length; k++) {
         const c = node.cards[k];
@@ -446,6 +483,7 @@ export class Solver3 {
         for (let x = 0; x < nA; x++) s += strat[x * n + i] * views[x][i];
         out[i] = s;
       }
+      if (kind === 2 && this.record && node.top) this.record(node, p, out, R);
       if (kind === 0) {
         const regret = node.regret, sum = node.sum;
         const at = this.alphaT, bt = this.betaT, gt = this.gammaT;
@@ -472,21 +510,89 @@ export class Solver3 {
       this._walk(kind, kids[x], p, R2, v, d + 1);
       for (let i = 0; i < nP; i++) out[i] += v[i];
     }
+    if (kind === 2 && this.record && node.top) this.record(node, p, out, R);
     return out;
+  }
+
+  /**
+   * Worker thread: walk the first street without computing values there, and at each top
+   * chance node walk only the cards k, k + W, k + 2W… of this thread, writing their summed
+   * value into part.views[cIdx]. Updates regrets below the top chance nodes only.
+   */
+  _walkTop(kind, node, p, R, d) {
+    const t = node.t;
+    if (t === FOLD || t === SHOWDOWN) return;
+    const B = this._pool(d);
+    if (t === CHANCE) {
+      const out = this.part.views[node.cIdx], nP = this.n[p], { k: k0, W } = this.part;
+      const a = this.oa[p], b = this.ob[p];
+      out.fill(0);
+      const v = B.v, R2 = B.R;
+      for (let k = k0; k < node.cards.length; k += W) {
+        const c = node.cards[k];
+        for (let q = 0; q < NP; q++) {
+          if (!R[q]) { R2[q] = null; continue; }
+          const nr = B.nr[q], src = R[q], nq = this.n[q];
+          for (let i = 0; i < nq; i++) nr[i] = src[i];
+          const lst = this.cardHands[q][c];
+          for (let j = 0; j < lst.length; j++) nr[lst[j]] = 0;
+          R2[q] = nr;
+        }
+        if (!anyNonZero(R2[a], this.n[a]) || !anyNonZero(R2[b], this.n[b])) continue;
+        this._walk(kind, node.children[k], p, R2, v, d + 1);
+        const lp = this.cardHands[p][c];
+        for (let j = 0; j < lp.length; j++) v[lp[j]] = 0;
+        for (let i = 0; i < nP; i++) out[i] += v[i];
+      }
+      const f = node.factor;
+      for (let i = 0; i < nP; i++) out[i] *= f;
+      return;
+    }
+    const q = node.player, nA = node.actions.length, n = this.n[q];
+    const strat = B.strat;
+    if (kind === 0) Solver3.regretMatchInto(node.regret, nA, n, strat);
+    else Solver3.averageInto(node.sum, nA, n, strat);
+    const kids = node.children, R2 = B.R;
+    R2[0] = R[0]; R2[1] = R[1]; R2[2] = R[2];
+    const cr = B.cr, rQ = R[q];
+    for (let x = 0; x < nA; x++) {
+      if (q !== p || kind === 0) {
+        const off = x * n;
+        let any = false;
+        for (let i = 0; i < n; i++) { const y = rQ[i] * strat[off + i]; cr[i] = y; if (y !== 0) any = true; }
+        if (!any && q !== p) continue;
+        R2[q] = cr;
+      }
+      this._walkTop(kind, kids[x], p, R2, d + 1);
+    }
+  }
+
+  /** Worker thread: one traversal (see _walkTop). */
+  runPart(kind, p) {
+    const w = this.hands.map((h) => h.w);
+    const R = [w[0], w[1], w[2]];
+    if (kind !== 0) R[p] = null;
+    this._walkTop(kind, this.root, p, R, 0);
+  }
+
+  setDiscount(t) {
+    const d = this.cfg.dcfr || {};
+    const ta = Math.pow(t, d.alpha ?? DCFR_ALPHA);
+    this.alphaT = ta / (ta + 1);
+    this.betaT = d.beta ?? DCFR_BETA;
+    this.gammaT = Math.pow(t / (t + 1), d.gamma ?? DCFR_GAMMA);
+  }
+
+  /** One CFR update for player p (the whole tree, or with gather set, the first street). */
+  traverse(p) {
+    const w = this.hands.map((h) => h.w);
+    this._walk(0, this.root, p, [w[0], w[1], w[2]], new Float32Array(this.n[p]), 0);
   }
 
   iterate() {
     if (!this.allocated) this.allocate();
-    const t = this.iteration;
-    const ta = Math.pow(t, DCFR_ALPHA);
-    this.alphaT = ta / (ta + 1);
-    this.betaT = DCFR_BETA;
-    this.gammaT = Math.pow(t / (t + 1), DCFR_GAMMA);
-    const w = this.hands.map((h) => h.w);
-    for (let p = 0; p < NP; p++) {
-      const out = new Float32Array(this.n[p]);
-      this._walk(0, this.root, p, [w[0], w[1], w[2]], out, 0);
-    }
+    this.setDiscount(this.iteration);
+    for (let p = 0; p < NP; p++) this.traverse(p);
     this.iteration++;
   }
 
@@ -515,6 +621,10 @@ export class Solver3 {
     if (!this.allocated) this.allocate();
     const ev = this.rootEv();
     const br = [0, 1, 2].map((p) => this._rootValue(p, 1));
+    return this.gainsOf(ev, br);
+  }
+
+  gainsOf(ev, br) {
     const gains = br.map((x, p) => Math.max(0, x - ev[p]));
     const chips = (gains[0] + gains[1] + gains[2]) / 3;
     return { chips, pct: (chips / this.P0) * 100, ev, br, gains };
