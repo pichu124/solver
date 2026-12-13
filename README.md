@@ -193,7 +193,8 @@ node scripts/merge-library.mjs
 
 Trang `multiway.html` (nút **Pot 3 người** trên thanh tab) xem thư viện flop của pot 3 người: BTN mở 2.5bb,
 SB call, BB call, 100bb (`mw-btn-sb-bb-100` trong `js/scenarios3.js`). Sau flop SB đi trước, rồi BB, BTN
-đi sau cùng.
+đi sau cùng. Hiện có 251 flop đầu (18% số flop thực tế, đang giải tiếp tới 400), exploitability 0,34–0,50%
+pot (trung vị 0,43%).
 
 - **Xem**: đường đi trong cây với cả ba người, nút hành động kèm tần suất, lưới 13×13 của người hành động
   hoặc của SB / BB / BTN (tô theo chiến lược hoặc EV), bảng theo nhóm tay bài, rê chuột để xem từng combo.
@@ -208,7 +209,7 @@ SB call, BB call, 100bb (`mw-btn-sb-bb-100` trong `js/scenarios3.js`). Sau flop 
   nào, nên mỗi luồng giải một phần các lá turn trên bảng regret dùng chung (SharedArrayBuffer); luồng chính
   ghép giá trị và cập nhật phần flop. 4 luồng nhanh hơn ~3 lần; một flop tới 0,5% pot mất ~9 phút.
 - **File** (`js/mwformat.js`): chỉ các nút flop; bỏ các tay không còn tới nút; tần suất bước 1%, EV bước
-  0,05bb; nén deflate. ~25 KB/flop.
+  0,05bb; nén deflate. ~32 KB/flop.
 - **Giới hạn**: với 3 người không có đảm bảo cân bằng Nash; exploitability là mức trung bình một người có
   thể khai thác thêm bằng best response.
 - **Giải thêm flop**: `node scripts/build-library3.mjs --count 400 [--shard k/N]` rồi
