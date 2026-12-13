@@ -93,6 +93,100 @@
  },
  "flops": [
   {
+   "code": "As7h2d",
+   "cards": [
+    51,
+    22,
+    1
+   ],
+   "weight": 24,
+   "rank": 508,
+   "group": "rainbow|unpaired|A|d",
+   "file": "flops/As7h2d.mw",
+   "bytes": 33034,
+   "iter": 135,
+   "expl": 0.395,
+   "secs": 773,
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.8553,
+     0.0464,
+     0.0983
+    ]
+   },
+   "afterCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.8941,
+     0.0213,
+     0.0845
+    ]
+   },
+   "afterCheck2": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.6855,
+     0.1526,
+     0.1619
+    ]
+   },
+   "ev": [
+    2.662,
+    2.044,
+    2.896
+   ],
+   "nodes": 63
+  },
+  {
    "code": "Ks9h4d",
    "cards": [
     47,
@@ -183,6 +277,100 @@
     2.272,
     2.416,
     2.888
+   ],
+   "nodes": 63
+  },
+  {
+   "code": "8s7s5h",
+   "cards": [
+    27,
+    23,
+    14
+   ],
+   "weight": 12,
+   "rank": 1283,
+   "group": "twotone|unpaired|low|c",
+   "file": "flops/8s7s5h.mw",
+   "bytes": 31353,
+   "iter": 75,
+   "expl": 0.386,
+   "secs": 411,
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.7893,
+     0.2063,
+     0.0044
+    ]
+   },
+   "afterCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.7813,
+     0.1714,
+     0.0474
+    ]
+   },
+   "afterCheck2": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.6017,
+     0.384,
+     0.0143
+    ]
+   },
+   "ev": [
+    2.574,
+    2.377,
+    2.594
    ],
    "nodes": 63
   }
