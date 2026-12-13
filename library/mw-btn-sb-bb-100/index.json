@@ -1,0 +1,190 @@
+{
+ "format": "mw3",
+ "scenario": {
+  "id": "mw-btn-sb-bb-100",
+  "name": "Pot 3 người: BTN mở, SB call, BB call (100bb)",
+  "desc": "BTN mở 2.5bb, SB call, BB call. Pot 7.5bb, stack còn 97.5bb (SPR ≈ 13). Sau flop SB đi trước, rồi BB, BTN đi sau cùng.",
+  "players": [
+   {
+    "label": "SB",
+    "range": "22-99, TT:0.5, A2s-ATs, AJs:0.5, K9s-KJs, KQs:0.5, Q9s+, J9s+, T8s+, 97s+, 86s+, 76s, 65s, ATo:0.5, AJo:0.5, KJo:0.5, KQo:0.5, QJo:0.3"
+   },
+   {
+    "label": "BB",
+    "range": "22-99, TT:0.5, A2s-AJs, AQs:0.4, K2s-KQs, Q4s+, J6s+, T6s+, 96s+, 85s+, 74s+, 64s+, 53s+, 43s, A7o-AJo, AQo:0.5, K9o-KQo, Q9o+, J9o+, T9o, 98o:0.5"
+   },
+   {
+    "label": "BTN",
+    "range": "22+, A2s+, K2s+, Q3s+, J5s+, T6s+, 96s+, 85s+, 74s+, 63s+, 53s+, 43s, A2o+, K8o+, Q9o+, J9o+, T8o+, 98o, 87o:0.5"
+   }
+  ],
+  "pot": 7.5,
+  "stack": 97.5,
+  "sizes": [
+   {
+    "bet": "33, 75",
+    "raise": "50"
+   },
+   {
+    "bet": "66",
+    "raise": ""
+   },
+   {
+    "bet": "75",
+    "raise": ""
+   }
+  ],
+  "addAllIn": false,
+  "allInThreshold": 0.67,
+  "maxRaises": 1,
+  "sample": [
+   12,
+   8
+  ]
+ },
+ "totalFlops": 1755,
+ "totalWeight": 22100,
+ "groups": {
+  "rainbow|trips|low|d": 32,
+  "twotone|paired|low|d": 672,
+  "rainbow|paired|low|d": 672,
+  "twotone|paired|JT|d": 408,
+  "rainbow|paired|JT|d": 408,
+  "twotone|paired|Q|d": 240,
+  "rainbow|paired|Q|d": 240,
+  "twotone|paired|K|d": 264,
+  "rainbow|paired|K|d": 264,
+  "twotone|paired|A|d": 288,
+  "rainbow|paired|A|d": 288,
+  "monotone|unpaired|low|c": 112,
+  "twotone|unpaired|low|c": 1008,
+  "monotone|unpaired|low|d": 112,
+  "twotone|unpaired|low|d": 1008,
+  "monotone|unpaired|JT|d": 208,
+  "twotone|unpaired|JT|d": 1872,
+  "monotone|unpaired|Q|d": 156,
+  "twotone|unpaired|Q|d": 1404,
+  "monotone|unpaired|K|d": 196,
+  "twotone|unpaired|K|d": 1764,
+  "monotone|unpaired|A|c": 48,
+  "twotone|unpaired|A|c": 432,
+  "rainbow|unpaired|low|c": 672,
+  "rainbow|unpaired|low|d": 672,
+  "rainbow|unpaired|JT|d": 1248,
+  "rainbow|unpaired|Q|d": 936,
+  "rainbow|unpaired|K|d": 1176,
+  "rainbow|unpaired|A|c": 288,
+  "monotone|unpaired|A|d": 216,
+  "twotone|unpaired|A|d": 1944,
+  "rainbow|unpaired|A|d": 1296,
+  "monotone|unpaired|JT|c": 48,
+  "twotone|unpaired|JT|c": 432,
+  "rainbow|unpaired|JT|c": 288,
+  "monotone|unpaired|Q|c": 24,
+  "twotone|unpaired|Q|c": 216,
+  "rainbow|unpaired|Q|c": 144,
+  "monotone|unpaired|K|c": 24,
+  "twotone|unpaired|K|c": 216,
+  "rainbow|unpaired|K|c": 144,
+  "rainbow|trips|JT|d": 8,
+  "rainbow|trips|Q|d": 4,
+  "rainbow|trips|K|d": 4,
+  "rainbow|trips|A|d": 4
+ },
+ "flops": [
+  {
+   "code": "Ks9h4d",
+   "cards": [
+    47,
+    30,
+    9
+   ],
+   "weight": 24,
+   "rank": 558,
+   "group": "rainbow|unpaired|K|d",
+   "file": "flops/Ks9h4d.mw",
+   "bytes": 31589,
+   "iter": 105,
+   "expl": 0.383,
+   "secs": 590,
+   "root": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.8566,
+     0.064,
+     0.0794
+    ]
+   },
+   "afterCheck": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.899,
+     0.0548,
+     0.0462
+    ]
+   },
+   "afterCheck2": {
+    "actions": [
+     {
+      "kind": "check",
+      "to": 0,
+      "add": 0
+     },
+     {
+      "kind": "bet",
+      "to": 2.48,
+      "add": 2.48
+     },
+     {
+      "kind": "bet",
+      "to": 5.63,
+      "add": 5.63
+     }
+    ],
+    "freq": [
+     0.5877,
+     0.2969,
+     0.1154
+    ]
+   },
+   "ev": [
+    2.272,
+    2.416,
+    2.888
+   ],
+   "nodes": 63
+  }
+ ]
+}

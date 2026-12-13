@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commit the flop files in DIR (complete .bin + .json pairs) to library/$SCENARIO/flops
+# Commit the flop files in DIR (complete .bin + .json pairs; EXT=mw for multiway .mw files) to library/$SCENARIO/flops
 # on the branch solve/$SCENARIO, creating it from the current commit if needed, and
 # push, retrying when another job pushed first. Used by .github/workflows/solve-library.yml.
 #   SCENARIO=... LABEL=... bash scripts/push-solve-branch.sh DIR
@@ -8,7 +8,7 @@ DIR=$1
 BR="solve/$SCENARIO"
 shopt -s nullglob
 files=()
-for j in "$DIR"/*.json; do b="${j%.json}.bin"; [ -e "$b" ] && files+=("$j" "$b"); done
+for j in "$DIR"/*.json; do b="${j%.json}.${EXT:-bin}"; [ -e "$b" ] && files+=("$j" "$b"); done
 [ ${#files[@]} -gt 0 ] || { echo "nothing to push"; exit 0; }
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -188,6 +188,31 @@ node scripts/merge-library.mjs
 - Thêm tình huống mới: khai báo trong `js/scenarios.js` rồi chạy script với `--scenario` tương ứng.
   Range rộng (pot đơn BTN vs BB) tốn hơn khoảng 20–30 lần, nên cần máy mạnh hoặc cây cược đơn giản.
 
+## Pot 3 người (thử nghiệm)
+
+Trang `multiway.html` (nút **Pot 3 người** trên thanh tab) xem thư viện flop của pot 3 người: BTN mở 2.5bb,
+SB call, BB call, 100bb (`mw-btn-sb-bb-100` trong `js/scenarios3.js`). Sau flop SB đi trước, rồi BB, BTN
+đi sau cùng.
+
+- **Xem**: đường đi trong cây với cả ba người, nút hành động kèm tần suất, lưới 13×13 của người hành động
+  hoặc của SB / BB / BTN (tô theo chiến lược hoặc EV), bảng theo nhóm tay bài, rê chuột để xem từng combo.
+  Thư viện chỉ lưu chiến lược flop; hết flop trang hiện range ba người khi vào turn.
+- **Solver** (`js/solver3.js`): Discounted CFR cho 3 người. Giá trị ở nút kết thúc của một tay cộng trên
+  các *cặp* tay của hai đối thủ; trùng lá giữa ba tay được tính bằng tổng theo từng lá (bao hàm–loại trừ,
+  bỏ một số hạng bậc hai rất nhỏ, sai số ~0,04%), nên mỗi nút kết thúc tốn cỡ n thay vì n³.
+- **Chia mẫu turn/river**: cây đầy đủ của 3 người cần ~26 GB. Mỗi nút chia bài chỉ chia 12 lá turn rồi
+  8 lá river cho mỗi turn (96 runout thay vì 2.352), trải đều theo hạng và chất, nhân hệ số N/K để trung
+  bình không lệch. Cây còn ~185 nghìn nút hành động, ~1,1 GB.
+- **Đa luồng** (`js/solver3par.js`, Node): các nhánh của những lá turn khác nhau không chung nút quyết định
+  nào, nên mỗi luồng giải một phần các lá turn trên bảng regret dùng chung (SharedArrayBuffer); luồng chính
+  ghép giá trị và cập nhật phần flop. 4 luồng nhanh hơn ~3 lần; một flop tới 0,5% pot mất ~9 phút.
+- **File** (`js/mwformat.js`): chỉ các nút flop; bỏ các tay không còn tới nút; tần suất bước 1%, EV bước
+  0,05bb; nén deflate. ~25 KB/flop.
+- **Giới hạn**: với 3 người không có đảm bảo cân bằng Nash; exploitability là mức trung bình một người có
+  thể khai thác thêm bằng best response.
+- **Giải thêm flop**: `node scripts/build-library3.mjs --count 400 [--shard k/N]` rồi
+  `node scripts/merge-library3.mjs`; trên GitHub Actions dùng workflow *Solve multiway library*.
+
 ## Quy ước
 
 - Player 0 = **OOP** (hành động trước mỗi đường), player 1 = **IP**.
@@ -216,6 +241,10 @@ node scripts/merge-library.mjs
 | `js/preflop.js` | Tab range preflop của các tình huống |
 | `scripts/build-library.mjs`, `scripts/build-library-ts.mjs` | Tạo thư viện bằng solver JS / TexasSolver |
 | `scripts/merge-library.mjs`, `scripts/web-export.mjs` | Gộp các phần thư viện, xuất bản web tĩnh |
+| `js/tree3.js`, `js/solver3.js`, `js/solver3par.js` | Cây cược, solver và bản đa luồng cho pot 3 người |
+| `js/scenarios3.js`, `js/mwformat.js`, `js/mwbuild.js` | Tình huống, định dạng file, trích xuất thư viện pot 3 người |
+| `scripts/build-library3.mjs`, `scripts/merge-library3.mjs` | Giải và gộp thư viện pot 3 người |
+| `js/mw.js`, `multiway.html` | Giao diện xem pot 3 người |
 | `library/` | Dữ liệu thư viện giải sẵn |
 | `js/app.js`, `index.html`, `css/style.css` | Giao diện |
 | `test/` | Test bộ đánh giá bài, range, hội tụ về cân bằng lý thuyết, lưu/mở lời giải, thư viện |

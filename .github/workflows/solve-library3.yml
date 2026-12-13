@@ -1,0 +1,103 @@
+# Solve a three-handed (multiway) flop library (js/scenarios3.js) on GitHub-hosted
+# runners with the built-in three-player solver (scripts/build-library3.mjs, all 4 cores
+# per job). Each job pushes its flops to the branch solve/<scenario>; merge with
+#   git fetch origin solve/<id> && git checkout FETCH_HEAD -- library/<id>/flops
+#   node scripts/merge-library3.mjs --scenario <id>
+# Re-running only solves the flops not yet on main or the branch.
+name: Solve multiway library
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Scenario id from js/scenarios3.js
+        default: mw-btn-sb-bb-100
+      shards:
+        description: Number of parallel jobs
+        default: '6'
+      count:
+        description: Solve only the first N flops of the balanced order (all = 1755)
+        default: '400'
+      target:
+        description: Target exploitability (% of pot)
+        default: '0.5'
+      time_limit:
+        description: Stop starting new flops after this many minutes per job
+        default: '320'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: solve-${{ inputs.scenario }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.m.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: m
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          node -e "import('./js/scenarios3.js').then(m => m.getScenario3(process.env.SCENARIO))"
+          node -e "const n=+process.env.SHARDS; if(!(n>=1&&n<=64)) throw new Error('shards 1..64'); console.log('shards=' + JSON.stringify(Array.from({length:n},(_,i)=>i+1)))" >> "$GITHUB_OUTPUT"
+
+  solve:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.prepare.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            js
+            scripts
+            library/${{ inputs.scenario }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Take flops already on the solve branch
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+        run: |
+          if git fetch -q --depth=1 origin "solve/$SCENARIO"; then
+            git checkout FETCH_HEAD -- "library/$SCENARIO" && git reset -q
+          fi
+          mkdir -p "library/$SCENARIO/flops"
+          ls "library/$SCENARIO/flops" | wc -l
+      - name: Solve shard ${{ matrix.shard }}
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          SHARD: ${{ matrix.shard }}/${{ inputs.shards }}
+          COUNT: ${{ inputs.count }}
+          TARGET: ${{ inputs.target }}
+          TIME_LIMIT: ${{ inputs.time_limit }}
+        run: |
+          ls "library/$SCENARIO/flops" | sort > /tmp/before.txt
+          node scripts/build-library3.mjs --scenario "$SCENARIO" --count "$COUNT" --shard "$SHARD" \
+            --target "$TARGET" --time-limit "$TIME_LIMIT"
+          mkdir -p /tmp/out
+          ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt
+          echo "new files: $(wc -l < /tmp/new.txt)"
+          (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
+      - name: Push to solve/${{ inputs.scenario }}
+        if: always()
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          LABEL: shard ${{ matrix.shard }}/${{ inputs.shards }}
+          EXT: mw
+        run: bash scripts/push-solve-branch.sh /tmp/out
