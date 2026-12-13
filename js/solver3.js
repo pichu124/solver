@@ -577,10 +577,21 @@ export class Solver3 {
 
   setDiscount(t) {
     const d = this.cfg.dcfr || {};
+    if (d.schedule === 'hs') {
+      // Hyperparameter schedule (HS-DCFR, Zhang et al.): alpha 1 -> 4, beta -1 -> -3, gamma g0 -> g0-5 over n iterations.
+      const n = d.n || 1000, a = 1 + 3 * t / n, b = -1 - 2 * t / n, g = (d.gamma0 ?? 30) - 5 * t / n;
+      const ta = Math.pow(t, a), tb = t > 0 ? Math.pow(t, b) : 0;
+      this.alphaT = ta / (ta + 1);
+      this.betaT = tb / (tb + 1);
+      this.gammaT = Math.pow(t / (t + 1), g);
+      return;
+    }
     const ta = Math.pow(t, d.alpha ?? DCFR_ALPHA);
     this.alphaT = ta / (ta + 1);
     this.betaT = d.beta ?? DCFR_BETA;
     this.gammaT = Math.pow(t / (t + 1), d.gamma ?? DCFR_GAMMA);
+    // Restart the average strategy at t = 4, 16, 64, ... (trick used by some postflop solvers).
+    if (d.reset4 && t >= 4 && Math.log(t) / Math.log(4) % 1 < 1e-9) this.gammaT = 0;
   }
 
   /** One CFR update for player p (the whole tree, or with gather set, the first street). */
