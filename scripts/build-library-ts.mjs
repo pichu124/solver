@@ -126,12 +126,12 @@ async function main() {
   } else {
     const end = Math.min(order.length, args.count ?? (args.shard ? Infinity : 50));
     wanted = [];
-    for (let i = args.from; i < end; i++) {
-      if (args.shard && (i - args.from) % args.shard.n !== args.shard.k - 1) continue;
-      wanted.push(order[i]);
-    }
+    for (let i = args.from; i < end; i++) wanted.push(order[i]);
   }
-  const todo = wanted.filter((f) => !doneTs(f.code));
+  // Shard the flops still to solve (not the whole range), so a re-run that only has a few
+  // flops left spreads them over every job instead of piling them onto one shard.
+  const todo = wanted.filter((f) => !doneTs(f.code))
+    .filter((f, j) => !args.shard || j % args.shard.n === args.shard.k - 1);
   const shardTxt = args.shard ? ` · phần ${args.shard.k}/${args.shard.n} từ #${args.from}` : '';
   console.log(`TexasSolver · ${sc.id}: cần giải ${todo.length}/${wanted.length}${shardTxt} · ${args.procs} tiến trình × ${args.threads} luồng · mục tiêu ${args.accuracy}% pot`);
 
