@@ -1,0 +1,16 @@
+[package]
+name = "gto-dump"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Solve one flop with GTOpen and dump its flop-street strategy in the TexasSolver dump format read by js/tsimport.js"
+
+[dependencies]
+solver = { git = "https://github.com/MatthewPDingle/GTOpen", rev = "3785ce5a18b1c297ad34aab61665f13f6755731b" }
+serde_json = "1"
+rayon = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,63 @@
+# Maintain the pre-solved libraries in the Hugging Face dataset (scripts/hf-library.mjs,
+# scripts/hf_library.py). Needs the HF_TOKEN secret (a Hugging Face write token).
+#   migrate        upload every library in library/ of this commit, then download the
+#                  whole dataset again and check every flop byte for byte (verify)
+#   verify         only the download-and-check step
+#   import-branch  add the flops on the branch solve/<scenario> (older solve runs)
+name: Library on Hugging Face
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: migrate, verify or import-branch
+        default: verify
+      scenario:
+        description: Scenario id (import-branch)
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: library-hf
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -q 'huggingface_hub>=0.30'
+      - name: Export and upload
+        if: inputs.action == 'migrate'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          node scripts/hf-library.mjs export /tmp/hf
+          du -sh /tmp/hf; find /tmp/hf -type f | wc -l
+          python3 scripts/hf_library.py upload-all /tmp/hf
+          rm -rf /tmp/hf
+      - name: Download and verify
+        if: inputs.action == 'migrate' || inputs.action == 'verify'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python3 scripts/hf_library.py download /tmp/check
+          du -sh /tmp/check
+          node scripts/hf-library.mjs verify /tmp/check
+      - name: Import solve branch
+        if: inputs.action == 'import-branch'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SCENARIO: ${{ inputs.scenario }}
+        run: |
+          git fetch -q --depth=1 origin "solve/$SCENARIO"
+          mkdir -p /tmp/src
+          git archive FETCH_HEAD "library/$SCENARIO/flops" | tar -x -C /tmp/src --strip-components=3
+          ls /tmp/src | wc -l
+          python3 scripts/hf_library.py add "$SCENARIO" /tmp/src

@@ -5,6 +5,7 @@ import { decodeMw, decodeMwNode } from './mwformat.js';
 import { inflateRaw } from './storage.js';
 import { rangeBreakdown } from './handclass.js';
 import { canonicalFlop, flopCode } from './flops.js';
+import { libIndexUrl, libBaseUrl, fetchManifest } from './libpath.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -69,15 +70,14 @@ async function fetchJSON(url) {
 
 const scBase = () => {
   const e = st.man.multiway[st.scIdx];
-  const url = e.url || `library/${e.path}`;
-  return url.replace(/[^/]*$/, '');
+  return libBaseUrl(e);
 };
 
 async function loadScenario(i) {
   st.scIdx = i;
   const e = st.man.multiway[i];
   setStatus('Đang tải danh sách flop…');
-  st.index = await fetchJSON(e.url || `library/${e.path}`);
+  st.index = await fetchJSON(libIndexUrl(e));
   st.flops = st.index.flops;
   renderInfo();
   renderViewSeg();
@@ -399,7 +399,7 @@ function init() {
 async function main() {
   init();
   try {
-    st.man = await fetchJSON('library/index.json');
+    st.man = await fetchManifest(fetchJSON);
     if (!st.man.multiway || !st.man.multiway.length) { setStatus('Chưa có tình huống 3 người nào trong thư viện.'); return; }
     const sel = $('#mwScenario');
     sel.innerHTML = st.man.multiway.map((s, i) => `<option value="${i}">${esc(s.name)} (${s.count} flop)</option>`).join('');

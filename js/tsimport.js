@@ -220,3 +220,31 @@ export function tsProgress(log) {
   const ex = [...log.matchAll(/Total exploitability ([\d.eE+-]+) precent/g)].pop();
   return { iter: it ? parseInt(it[1], 10) : 0, expl: ex ? parseFloat(ex[1]) : NaN };
 }
+
+/**
+ * GTOpen spot config (tools/gtopen, JSON read by its SpotConfig) for the same game as
+ * tsConfig: same ranges, sizes, scale and limits, so the dump it writes converts with
+ * convertTsFlop like a TexasSolver one. GTOpen's raise limit counts raises only (not
+ * the opening bet) and its all-in switch covers every street, as the scenarios'
+ * "a" sizes do (every scenario with an "a" size also sets addAllIn).
+ */
+export function gtConfig(sc, cards, { scale = 10, classRanges }) {
+  const board = cards.map((c) => '23456789TJQKA'[c >> 2] + 'cdhs'[c & 3]).join('');
+  const sizes = (s) => s.split(',').map((x) => x.trim()).filter((x) => x && x !== 'a').map((x) => {
+    if (/x$/i.test(x)) return { PrevMult: parseFloat(x) };
+    return { PotPct: parseFloat(x) };
+  });
+  const street = (k, oop) => ({
+    bet: sizes(sc.sizes[k].bet),
+    raise: sizes(sc.sizes[k].raise),
+    donk: oop && k > 0 ? sizes(sc.sizes[k].bet) : [],
+  });
+  return {
+    board, range_oop: classRanges[0], range_ip: classRanges[1],
+    tree: {
+      starting_pot: sc.pot * scale, effective_stack: sc.stack * scale, rake_pct: 0, rake_cap: 0,
+      oop: [0, 1, 2].map((k) => street(k, true)), ip: [0, 1, 2].map((k) => street(k, false)),
+      allin_threshold: sc.allInThreshold, add_allin: !!sc.addAllIn, max_raises: sc.maxRaises,
+    },
+  };
+}

@@ -12,7 +12,7 @@ import { scenarioUi, sortScenarios, scenarioSpot, POSITIONS } from './scenarios.
 import { classifyHand, rangeBreakdown, MADE, DRAWS } from './handclass.js';
 import { initTrainer } from './trainer.js';
 import { initPreflop } from './preflop.js';
-import { libIndexUrl, libBaseUrl } from './libpath.js';
+import { libIndexUrl, libBaseUrl, fetchManifest as fetchLibManifest } from './libpath.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1215,7 +1215,7 @@ async function fetchJSON(url) {
 
 /** The library manifest, its scenarios in display order (by opener position). */
 async function fetchManifest() {
-  const m = await fetchJSON('library/index.json');
+  const m = await fetchLibManifest(fetchJSON);
   m.scenarios = sortScenarios(m.scenarios);
   return m;
 }

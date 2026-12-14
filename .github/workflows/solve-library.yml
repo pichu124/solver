@@ -1,4 +1,5 @@
-# Solve a pre-solved flop library with TexasSolver on GitHub-hosted runners.
+# Solve a pre-solved flop library with TexasSolver or GTOpen (input solver) on
+# GitHub-hosted runners.
 # Run it by hand (Actions → Solve library → Run workflow) after adding the scenario
 # to js/scenarios.js. The 1755 flops are split across parallel jobs; each job solves
 # its share and pushes the new flop files to the branch solve/<scenario> as soon as it
@@ -31,6 +32,9 @@ on:
       time_limit:
         description: Stop starting new flops after this many minutes per job
         default: '320'
+      solver:
+        description: Solver (texassolver or gtopen)
+        default: 'texassolver'
       import_run:
         description: Optional id of an older run whose flops-* artifacts to push to the branch first
         default: ''
@@ -91,14 +95,33 @@ jobs:
             tools/texassolver/src/resources/compairer/card5_dic_sorted.txt
           key: texassolver-${{ runner.os }}-${{ hashFiles('tools/texassolver/setup.sh', 'tools/texassolver/flopdump.patch') }}
       - name: Build TexasSolver
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: inputs.solver != 'gtopen' && steps.cache.outputs.cache-hit != 'true'
         run: bash tools/texassolver/setup.sh
       - uses: actions/upload-artifact@v4
+        if: inputs.solver != 'gtopen'
         with:
           name: console_solver
           path: |
             tools/texassolver/src/build/console_solver
             tools/texassolver/src/resources/compairer/card5_dic_sorted.txt
+          retention-days: 1
+      - name: Restore GTOpen build
+        if: inputs.solver == 'gtopen'
+        id: gtcache
+        uses: actions/cache@v4
+        with:
+          path: tools/gtopen/target/release/gto-dump
+          key: gtopen-${{ runner.os }}-${{ hashFiles('tools/gtopen/Cargo.toml', 'tools/gtopen/Cargo.lock', 'tools/gtopen/src/**') }}
+      - name: Build GTOpen
+        if: inputs.solver == 'gtopen' && steps.gtcache.outputs.cache-hit != 'true'
+        run: |
+          rustup toolchain install 1.98 --profile minimal
+          cd tools/gtopen && cargo +1.98 build --release --locked
+      - uses: actions/upload-artifact@v4
+        if: inputs.solver == 'gtopen'
+        with:
+          name: gto-dump
+          path: tools/gtopen/target/release/gto-dump
           retention-days: 1
 
   solve:
@@ -121,9 +144,15 @@ jobs:
         with:
           node-version: 22
       - uses: actions/download-artifact@v4
+        if: inputs.solver != 'gtopen'
         with:
           name: console_solver
           path: tools/texassolver/src
+      - uses: actions/download-artifact@v4
+        if: inputs.solver == 'gtopen'
+        with:
+          name: gto-dump
+          path: tools/gtopen/target/release
       - name: Take flops already on the solve branch
         env:
           SCENARIO: ${{ inputs.scenario }}
@@ -142,13 +171,15 @@ jobs:
           ACCURACY: ${{ inputs.accuracy }}
           TIME_LIMIT: ${{ inputs.time_limit }}
           COUNT: ${{ inputs.count }}
+          SOLVER: ${{ inputs.solver }}
         run: |
-          chmod +x tools/texassolver/src/build/console_solver
+          if [ "$SOLVER" = gtopen ]; then chmod +x tools/gtopen/target/release/gto-dump
+          else chmod +x tools/texassolver/src/build/console_solver; fi
           mkdir -p tools/texassolver/resources/outputs
           ls "library/$SCENARIO/flops" | sort > /tmp/before.txt
           node scripts/build-library-ts.mjs --scenario "$SCENARIO" --from 0 --count "${COUNT:-all}" \
             --shard "$SHARD" --procs "$PROCS" --threads "$THREADS" \
-            --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index
+            --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index --solver "${SOLVER:-texassolver}"
           # Keep only the files this job wrote.
           mkdir -p /tmp/out
           ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Build (or upgrade) a pre-solved flop library with TexasSolver instead of the
-// built-in solver. Same selection, sharding and output layout as build-library.mjs;
-// flops already solved by TexasSolver (sidecar "solver": "texassolver") are skipped,
+// Build (or upgrade) a pre-solved flop library with TexasSolver, or with GTOpen
+// (--solver gtopen, tools/gtopen; about twice as fast, same game and same output),
+// instead of the built-in solver. Same selection, sharding and output layout as build-library.mjs;
+// flops already solved by TexasSolver or GTOpen (sidecar "solver") are skipped,
 // flops from the built-in solver are re-solved and replaced.
 //
 //   bash tools/texassolver/setup.sh        # once: fetch + patch + build TexasSolver
@@ -19,7 +20,7 @@ import { getScenario, scenarioCfg, SCENARIOS } from '../js/scenarios.js';
 import { orderedFlops, allFlops, texture } from '../js/flops.js';
 import { CLASS_COMBOS, className } from '../js/cards.js';
 import { parseRange } from '../js/range.js';
-import { convertTsFlop, tsConfig, tsRange, tsProgress } from '../js/tsimport.js';
+import { convertTsFlop, tsConfig, tsRange, tsProgress, gtConfig } from '../js/tsimport.js';
 import { cfgToJSON } from '../js/storage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,6 +31,7 @@ function parseArgs(argv) {
     scenario: SCENARIOS[0].id, count: null, from: 0, shard: null, procs: Math.max(1, cpus().length),
     threads: 1, accuracy: 0.5, maxIter: 500, timeLimit: null, noIndex: false, out: null, flops: null,
     bin: path.join(TS_DIR, 'build', 'console_solver'),
+    solver: 'texassolver', gtoBin: path.join(ROOT, 'tools', 'gtopen', 'target', 'release', 'gto-dump'),
   };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].replace(/^--/, '');
@@ -51,9 +53,12 @@ function parseArgs(argv) {
     else if (k === 'out') { a.out = v; i++; }
     else if (k === 'flops') { a.flops = v.split(','); i++; }
     else if (k === 'bin') { a.bin = path.resolve(v); i++; }
+    else if (k === 'solver') { a.solver = v; i++; }
+    else if (k === 'gto-bin') { a.gtoBin = path.resolve(v); i++; }
     else if (k === 'help' || k === 'h') {
       console.log('Tuỳ chọn: --scenario ID --count N|all --from I --shard k/N --procs P --threads T\n'
-        + '          --accuracy PCT --max-iter N --time-limit PHÚT --no-index [--flops AsKs9h,...] [--out DIR] [--bin PATH]');
+        + '          --accuracy PCT --max-iter N --time-limit PHÚT --no-index [--flops AsKs9h,...] [--out DIR] [--bin PATH]\n'
+        + '          [--solver texassolver|gtopen] [--gto-bin PATH]');
       process.exit(0);
     }
   }
@@ -85,9 +90,25 @@ function runTs(bin, cfgFile) {
   });
 }
 
+function runGto(bin, cfgFile, outFile, { threads, maxIter, accuracy }) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(bin, [cfgFile, outFile, String(maxIter), String(accuracy)], {
+      env: { ...process.env, SOLVER_THREADS: String(threads), SOLVER_STORAGE: 'f32' },
+    });
+    let log = '';
+    child.stdout.on('data', (d) => { log += d; });
+    child.stderr.on('data', (d) => { log += d; if (log.length > 200000) log = log.slice(-100000); });
+    child.on('error', reject);
+    child.on('close', (code) => (code === 0 ? resolve(log) : reject(new Error(`GTOpen thoát với mã ${code}: ${log.slice(-500)}`))));
+  });
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  if (!fs.existsSync(args.bin)) throw new Error(`Không thấy ${args.bin} — chạy: bash tools/texassolver/setup.sh`);
+  const GTO = args.solver === 'gtopen';
+  if (!GTO && args.solver !== 'texassolver') throw new Error(`--solver phải là texassolver hoặc gtopen (nhận: ${args.solver})`);
+  if (GTO && !fs.existsSync(args.gtoBin)) throw new Error(`Không thấy ${args.gtoBin} — chạy: (cd tools/gtopen && cargo build --release)`);
+  if (!GTO && !fs.existsSync(args.bin)) throw new Error(`Không thấy ${args.bin} — chạy: bash tools/texassolver/setup.sh`);
   const sc = getScenario(args.scenario);
   const outDir = args.out ? path.resolve(args.out) : path.join(ROOT, 'library', sc.id);
   const flopDir = path.join(outDir, 'flops');
@@ -107,12 +128,12 @@ async function main() {
     index = { format: 1, scenario: null, totalFlops: order.length, totalWeight: 22100, groups, flops: [] };
   }
   index.scenario = { ...sc, cfg: cfgToJSON(scenarioCfg(sc, [])) };
-  index.settings = { solver: 'texassolver', target: args.accuracy, maxIter: args.maxIter };
+  index.settings = { solver: args.solver, target: args.accuracy, maxIter: args.maxIter };
 
   const doneTs = (code) => {
     try {
       const e = JSON.parse(fs.readFileSync(path.join(flopDir, `${code}.json`), 'utf8'));
-      return e.solver === 'texassolver' && fs.existsSync(path.join(flopDir, `${code}.bin`));
+      return (e.solver === 'texassolver' || e.solver === 'gtopen') && fs.existsSync(path.join(flopDir, `${code}.bin`));
     } catch { return false; }
   };
 
@@ -133,7 +154,7 @@ async function main() {
   const todo = wanted.filter((f) => !doneTs(f.code))
     .filter((f, j) => !args.shard || j % args.shard.n === args.shard.k - 1);
   const shardTxt = args.shard ? ` · phần ${args.shard.k}/${args.shard.n} từ #${args.from}` : '';
-  console.log(`TexasSolver · ${sc.id}: cần giải ${todo.length}/${wanted.length}${shardTxt} · ${args.procs} tiến trình × ${args.threads} luồng · mục tiêu ${args.accuracy}% pot`);
+  console.log(`${GTO ? 'GTOpen' : 'TexasSolver'} · ${sc.id}: cần giải ${todo.length}/${wanted.length}${shardTxt} · ${args.procs} tiến trình × ${args.threads} luồng · mục tiêu ${args.accuracy}% pot`);
 
   const t0 = Date.now();
   const deadline = args.timeLimit ? t0 + args.timeLimit * 60000 : Infinity;
@@ -141,24 +162,31 @@ async function main() {
 
   const solveOne = async (f) => {
     const t1 = Date.now();
-    const cfgFile = path.join(work, `${f.code}.txt`), outFile = path.join(work, `${f.code}.json`);
-    fs.writeFileSync(cfgFile, tsConfig(sc, f.cards, {
-      threads: args.threads, accuracy: args.accuracy, maxIter: args.maxIter, out: outFile, classRanges,
-    }));
-    const log = await runTs(args.bin, cfgFile);
-    const { iter, expl } = tsProgress(log);
-    const dump = JSON.parse(fs.readFileSync(outFile, 'utf8'));
+    const cfgFile = path.join(work, `${f.code}.${GTO ? 'gto.json' : 'txt'}`), outFile = path.join(work, `${f.code}.json`);
+    let iter, expl, dump;
+    if (GTO) {
+      fs.writeFileSync(cfgFile, JSON.stringify(gtConfig(sc, f.cards, { classRanges })));
+      await runGto(args.gtoBin, cfgFile, outFile, args);
+      dump = JSON.parse(fs.readFileSync(outFile, 'utf8'));
+      iter = dump.iterations; expl = dump.exploitability;
+    } else {
+      fs.writeFileSync(cfgFile, tsConfig(sc, f.cards, {
+        threads: args.threads, accuracy: args.accuracy, maxIter: args.maxIter, out: outFile, classRanges,
+      }));
+      ({ iter, expl } = tsProgress(await runTs(args.bin, cfgFile)));
+      dump = JSON.parse(fs.readFileSync(outFile, 'utf8'));
+    }
     fs.rmSync(outFile, { force: true }); fs.rmSync(cfgFile, { force: true });
     const solver = new Solver(scenarioCfg(sc, f.cards));
     const { bytes, summary } = convertTsFlop(solver, dump, {
-      meta: { scenario: sc.id, code: f.code, iter, expl, solver: 'texassolver' },
+      meta: { scenario: sc.id, code: f.code, iter, expl, solver: args.solver },
     });
     const file = `flops/${f.code}.bin`;
     fs.writeFileSync(path.join(outDir, file), bytes);
     const entry = {
       code: f.code, cards: f.cards, weight: f.weight, rank: rank.get(f.code), group: groupKey(texture(f.cards)),
       file, bytes: bytes.length, iter, expl: Math.round(expl * 1000) / 1000, secs: Math.round((Date.now() - t1) / 1000),
-      solver: 'texassolver', ...summary,
+      solver: args.solver, ...summary,
     };
     writeJSON(path.join(flopDir, `${f.code}.json`), entry);
     if (!args.noIndex) {
