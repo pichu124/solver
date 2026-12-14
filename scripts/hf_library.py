@@ -9,12 +9,17 @@ HF_TOKEN (a write token; stored as the GitHub secret of the same name).
   python3 scripts/hf_library.py upload-all DIR
       Upload a whole tree written by `hf-library.mjs export`: one commit per scenario
       folder, then the manifest (so the manifest never lists a scenario before its files).
+  python3 scripts/hf_library.py verify-hashes DIR
+      Check that every file of a local tree (e.g. from `hf-library.mjs export`) is in the
+      dataset with the same content, by SHA-256 (LFS/xet files) or git blob id, from the
+      dataset's file listing: no per-file download.
   python3 scripts/hf_library.py add SCENARIO SRC
       Add solved flops (SRC: CODE.bin + CODE.json pairs, or CODE.mw + CODE.json) to the
       scenario: reads the current indexes, runs `hf-library.mjs add`, and commits the new
       files and indexes in one commit on top of the head it read, retrying if another
       job committed first. Safe to repeat: the same flops replace themselves.
 """
+import hashlib
 import os
 import random
 import subprocess
@@ -70,6 +75,32 @@ def upload_all(folder):
     print('uploaded index.json')
 
 
+def verify_hashes(folder):
+    remote = {}
+    for f in api.list_repo_tree(REPO, repo_type='dataset', recursive=True):
+        if getattr(f, 'blob_id', None) is not None:
+            remote[f.path] = f
+    n, bad = 0, []
+    for root, _, files in os.walk(folder):
+        for name in files:
+            local = os.path.join(root, name)
+            rel = os.path.relpath(local, folder).replace(os.sep, '/')
+            data = open(local, 'rb').read()
+            r = remote.get(rel)
+            n += 1
+            if r is None:
+                bad.append(f'{rel}: missing')
+            elif r.lfs is not None:
+                if r.lfs.sha256 != hashlib.sha256(data).hexdigest():
+                    bad.append(f'{rel}: sha256 differs')
+            elif r.blob_id != hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest():
+                bad.append(f'{rel}: git blob differs')
+    print(f'{n} files checked against {len(remote)} in {REPO} · {len(bad)} differences')
+    if bad:
+        print('\n'.join(bad[:50]))
+        sys.exit(1)
+
+
 def add(scenario, src):
     for attempt in range(1, 16):
         try:
@@ -104,6 +135,8 @@ if __name__ == '__main__':
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == 'download':
         download(args[0], args[1:])
+    elif cmd == 'verify-hashes':
+        verify_hashes(args[0])
     elif cmd == 'upload-all':
         upload_all(args[0])
     elif cmd == 'add':

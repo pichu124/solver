@@ -2,7 +2,9 @@
 # scripts/hf_library.py). Needs the HF_TOKEN secret (a Hugging Face write token).
 #   migrate        upload every library in library/ of this commit, then download the
 #                  whole dataset again and check every flop byte for byte (verify)
-#   verify         only the download-and-check step
+#   verify         export again, check that it restores library/ byte for byte, and
+#                  compare every file with the dataset by SHA-256 (no per-file download)
+#   verify-download  download the whole dataset and check it (slow: many requests)
 #   import-branch  add the flops on the branch solve/<scenario> (older solve runs)
 #   backup         a git bundle of every branch of this repository, uploaded to the
 #                  private dataset <owner>/solver-backup (before rewriting history)
@@ -12,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: migrate, verify, import-branch or backup
+        description: migrate, verify, verify-download, import-branch or backup
         default: verify
       scenario:
         description: Scenario id (import-branch)
@@ -45,8 +47,16 @@ jobs:
           du -sh /tmp/hf; find /tmp/hf -type f | wc -l
           python3 scripts/hf_library.py upload-all /tmp/hf
           rm -rf /tmp/hf
-      - name: Download and verify
+      - name: Verify by hash
         if: inputs.action == 'migrate' || inputs.action == 'verify'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          node scripts/hf-library.mjs export /tmp/hf
+          node scripts/hf-library.mjs verify /tmp/hf
+          python3 scripts/hf_library.py verify-hashes /tmp/hf
+      - name: Download and verify
+        if: inputs.action == 'verify-download'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
