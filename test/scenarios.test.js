@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { SCENARIOS, sortScenarios, scenarioSpot } from '../js/scenarios.js';
 
 test('scenarioSpot reads the opener from every id shape', () => {
@@ -23,9 +22,4 @@ test('scenarios sort by first raiser (UTG..BB), then SRP, 3-bet, 4-bet', () => {
     'srp-sb-bb-200', 'srp-sb-bb-100', 'srp-sb-bb-100-sz', 'srp-sb-bb-40', 'limp-sb-bb-100', 'limp-sb-bb-40', 'limp-sb-bb-25', '3bet-bb-sb-100', '3bet-bb-sb-40', '4bet-sb-bb-100',
     'iso-bb-sb-100',
   ]);
-});
-
-test('library manifest on disk is in display order', () => {
-  const man = JSON.parse(fs.readFileSync(new URL('../library/index.json', import.meta.url), 'utf8'));
-  assert.deepEqual(man.scenarios.map((s) => s.id), sortScenarios(man.scenarios).map((s) => s.id));
 });

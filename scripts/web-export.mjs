@@ -47,6 +47,11 @@ copy('css/style.css');
 for (const f of fs.readdirSync(path.join(ROOT, 'js'))) if (f.endsWith('.js')) copy(`js/${f}`);
 
 const libRoot = path.join(ROOT, 'library');
+if (!fs.existsSync(path.join(libRoot, 'index.json'))) {
+  // The libraries are served from Hugging Face (js/libpath.js): the site is the app only.
+  console.log(`dist: chỉ có ứng dụng (không có library/) → ${OUT}`);
+  process.exit(0);
+}
 const man = JSON.parse(fs.readFileSync(path.join(libRoot, 'index.json'), 'utf8'));
 let remote = { base: '', scenarios: [] };
 try { remote = JSON.parse(fs.readFileSync(path.join(libRoot, 'remote.json'), 'utf8')); } catch { /* none */ }

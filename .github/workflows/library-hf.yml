@@ -4,13 +4,15 @@
 #                  whole dataset again and check every flop byte for byte (verify)
 #   verify         only the download-and-check step
 #   import-branch  add the flops on the branch solve/<scenario> (older solve runs)
+#   backup         a git bundle of every branch of this repository, uploaded to the
+#                  private dataset <owner>/solver-backup (before rewriting history)
 name: Library on Hugging Face
 
 on:
   workflow_dispatch:
     inputs:
       action:
-        description: migrate, verify or import-branch
+        description: migrate, verify, import-branch or backup
         default: verify
       scenario:
         description: Scenario id (import-branch)
@@ -29,6 +31,7 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        if: inputs.action != 'backup'
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -61,3 +64,24 @@ jobs:
           git archive FETCH_HEAD "library/$SCENARIO/flops" | tar -x -C /tmp/src --strip-components=3
           ls /tmp/src | wc -l
           python3 scripts/hf_library.py add "$SCENARIO" /tmp/src
+      - name: Back up the repository
+        if: inputs.action == 'backup'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone -q --mirror "https://github.com/$REPO.git" /tmp/mirror
+          name="solver-$(date -u +%Y%m%d-%H%M).bundle"
+          git -C /tmp/mirror bundle create "/tmp/$name" --all
+          git -C /tmp/mirror bundle verify "/tmp/$name" | tail -1
+          ls -l "/tmp/$name"
+          python3 - "/tmp/$name" <<'PY'
+          import os, sys
+          from huggingface_hub import HfApi
+          api = HfApi()
+          repo = api.whoami()['name'] + '/solver-backup'
+          api.create_repo(repo, repo_type='dataset', private=True, exist_ok=True)
+          api.upload_file(path_or_fileobj=sys.argv[1], path_in_repo=os.path.basename(sys.argv[1]),
+                          repo_id=repo, repo_type='dataset', commit_message='Backup before history rewrite')
+          print('uploaded to', repo)
+          PY

@@ -36,6 +36,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (k === 'time-limit') a.timeLimit = parseFloat(v);
   else if (k === 'flops') a.flops = v.split(',');
   else if (k === 'out') a.out = v;
+  else if (k === 'skip') a.skip = new Set(fs.readFileSync(v, 'utf8').split(/\s+/).filter(Boolean));
   else throw new Error(`Tuỳ chọn không hợp lệ: --${k}`);
 }
 
@@ -55,10 +56,11 @@ if (a.flops) {
     return f;
   });
 } else {
-  wanted = order.slice(0, Math.min(order.length, a.count)).filter((_, i) => !a.shard || i % a.shard.n === a.shard.k - 1);
+  wanted = order.slice(0, Math.min(order.length, a.count));
 }
-const done = (code) => fs.existsSync(path.join(flopDir, `${code}.json`)) && fs.existsSync(path.join(flopDir, `${code}.mw`));
-const todo = wanted.filter((f) => !done(f.code));
+const done = (code) => a.skip?.has(code) || fs.existsSync(path.join(flopDir, `${code}.json`)) && fs.existsSync(path.join(flopDir, `${code}.mw`));
+// Shard the flops still to solve, so a re-run with few flops left spreads them over every job.
+const todo = wanted.filter((f) => !done(f.code)).filter((_, j) => !a.shard || j % a.shard.n === a.shard.k - 1);
 console.log(`${sc.id}: cần giải ${todo.length}/${wanted.length}${a.shard ? ` · phần ${a.shard.k}/${a.shard.n}` : ''} · ${a.threads} luồng · mục tiêu ${a.target}% pot`);
 
 const t0 = Date.now();

@@ -41,16 +41,12 @@ test('library file round-trips the solver output', () => {
 });
 
 test('compressed transport form restores library files byte for byte', () => {
-  const man = JSON.parse(fs.readFileSync(new URL('../library/index.json', import.meta.url)));
-  for (const sc of man.scenarios.slice(0, 3)) {
-    const idx = JSON.parse(fs.readFileSync(new URL(`../library/${sc.path}`, import.meta.url)));
-    const dir = new URL(`../library/${sc.path.replace(/[^/]+$/, '')}`, import.meta.url);
-    for (const f of idx.flops.slice(0, 3)) {
-      const raw = new Uint8Array(fs.readFileSync(new URL(f.file, dir)));
-      const t = flopToTransport(raw);
-      const z = new Uint8Array(zlib.deflateRawSync(t));
-      assert.ok(!isPlainFlopFile(z) && isPlainFlopFile(raw));
-      assert.deepEqual(flopFromTransport(new Uint8Array(zlib.inflateRawSync(z))), raw);
-    }
+  for (const name of ['4bet-co-bb-100-AsAhAd.bin', '3bet-bb-btn-200-AsAhKd.bin']) {
+    const raw = new Uint8Array(fs.readFileSync(new URL(`fixtures/${name}`, import.meta.url)));
+    const t = flopToTransport(raw);
+    const z = new Uint8Array(zlib.deflateRawSync(t));
+    assert.ok(!isPlainFlopFile(z) && isPlainFlopFile(raw));
+    assert.deepEqual(flopFromTransport(new Uint8Array(zlib.inflateRawSync(z))), raw);
+    assert.ok(decodeFlopHeader(raw).header.nodes.length > 1);
   }
 });

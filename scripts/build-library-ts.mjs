@@ -55,10 +55,11 @@ function parseArgs(argv) {
     else if (k === 'bin') { a.bin = path.resolve(v); i++; }
     else if (k === 'solver') { a.solver = v; i++; }
     else if (k === 'gto-bin') { a.gtoBin = path.resolve(v); i++; }
+    else if (k === 'skip') { a.skip = new Set(fs.readFileSync(v, 'utf8').split(/\s+/).filter(Boolean)); i++; }
     else if (k === 'help' || k === 'h') {
       console.log('Tuỳ chọn: --scenario ID --count N|all --from I --shard k/N --procs P --threads T\n'
         + '          --accuracy PCT --max-iter N --time-limit PHÚT --no-index [--flops AsKs9h,...] [--out DIR] [--bin PATH]\n'
-        + '          [--solver texassolver|gtopen] [--gto-bin PATH]');
+        + '          [--solver texassolver|gtopen] [--gto-bin PATH] [--skip FILE (mã flop đã có, mỗi dòng một mã)]');
       process.exit(0);
     }
   }
@@ -131,6 +132,7 @@ async function main() {
   index.settings = { solver: args.solver, target: args.accuracy, maxIter: args.maxIter };
 
   const doneTs = (code) => {
+    if (args.skip?.has(code)) return true;
     try {
       const e = JSON.parse(fs.readFileSync(path.join(flopDir, `${code}.json`), 'utf8'));
       return (e.solver === 'texassolver' || e.solver === 'gtopen') && fs.existsSync(path.join(flopDir, `${code}.bin`));
