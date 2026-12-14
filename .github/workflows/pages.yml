@@ -1,5 +1,5 @@
-# Build the static site (app + pre-solved libraries as compressed binary files)
-# and deploy it to GitHub Pages on every push to main.
+# Build the static site (the app; the libraries are on Hugging Face) and deploy it
+# to GitHub Pages on every push to main.
 name: Deploy GitHub Pages
 
 on:
@@ -28,36 +28,12 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      # Scenarios listed in library/remote.json are served from a Hugging Face dataset
-      # (keeps the site under the 1 GB Pages limit). That needs the HF_TOKEN secret (a
-      # Hugging Face write token); without it those scenarios are left out of the site.
+      # The pre-solved libraries are served from Hugging Face (js/libpath.js,
+      # .github/workflows/library-hf.yml): the site is the app only.
       - name: Export site
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          if [ -n "$HF_TOKEN" ]; then
-            node scripts/web-export.mjs --binary --out _site --remote-out _remote
-          else
-            node scripts/web-export.mjs --binary --out _site
-          fi
+          node scripts/web-export.mjs --binary --out _site
           du -sh _site
-      - name: Upload remote libraries to Hugging Face
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: |
-          [ -n "$HF_TOKEN" ] && [ -d _remote ] || { echo "no HF_TOKEN; skipped"; exit 0; }
-          pip install -q huggingface_hub
-          python3 - <<'PY'
-          import json
-          from huggingface_hub import HfApi
-          repo = json.load(open('library/remote.json'))['repo']
-          api = HfApi()
-          if not api.repo_exists(repo, repo_type='dataset'):
-              api.create_repo(repo, repo_type='dataset', private=False)
-          api.upload_folder(folder_path='_remote', repo_id=repo, repo_type='dataset',
-                            commit_message='Update solver libraries')
-          print('uploaded to', repo)
-          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -16,7 +16,7 @@ trong một Web Worker ngay trên máy bạn.
 - **Lưu lời giải**: tự lưu vào thư viện trong trình duyệt sau khi giải xong; bấm Giải đúng spot
   đã lưu sẽ mở ngay thay vì giải lại. Tải về / mở lời giải dưới dạng file `.zip` để chia sẻ.
 - **Thư viện flop giải sẵn**: tab riêng, xem ngay chiến lược flop của tình huống phổ biến mà không
-  phải giải (giải bằng TexasSolver tới 0,5% pot); bảng tổng hợp tần suất theo flop, lọc theo kết cấu
+  phải giải (giải bằng TexasSolver tới 0,5% pot, spot mới bằng GTOpen tới 0,4% pot); bảng tổng hợp tần suất theo flop, lọc theo kết cấu
   board, **báo cáo theo kết cấu bàn** (lá cao nhất, số chất, đôi, liên kết).
 - **Giải nhanh turn/river từ thư viện**: hết lượt flop, chọn lá turn (tô màu theo equity của từng lá)
   là turn + river được giải ngay trong trình duyệt từ range hai bên tại điểm đó (~1–2 giây).
@@ -99,7 +99,8 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
 - Mỗi flop lưu **mọi quyết định trên flop** (chiến lược, EV, equity từng combo, EV từng hành động),
   khoảng 20 KB/flop. Turn/river không lưu: chọn lá turn để giải tiếp ngay trong trình duyệt từ range
   của thư viện (chiến lược flop vẫn là của thư viện).
-- Tình huống (`js/scenarios.js`), giải bằng TexasSolver tới exploitability 0,5% pot:
+- Tình huống (`js/scenarios.js`), giải bằng TexasSolver tới exploitability 0,5% pot; spot mới
+  (từ 12/2026) giải bằng GTOpen tới 0,4% pot (trường `solver` trong index của từng tình huống):
   - Đủ 1755 flop cho 34 tình huống 100bb, xếp theo vị trí mở (cùng thứ tự trong ứng dụng):
     - **UTG mở**: SRP UTG–BTN, SRP UTG–BB, 3-bet HJ vs UTG, 3-bet CO vs UTG, 3-bet BTN vs UTG, 3-bet SB vs UTG, 3-bet BB vs UTG, 4-bet UTG vs BTN.
     - **HJ mở**: SRP HJ–BTN, SRP HJ–BB, 3-bet CO vs HJ, 3-bet BTN vs HJ, 3-bet SB vs HJ, 3-bet BB vs HJ, 4-bet HJ vs CO, 4-bet HJ vs BTN.
@@ -117,9 +118,19 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     SRP BTN–BB (25/50/75/125% pot, đủ 1755 flop).
   - Đang giải: stack 200bb (400 flop đầu) cho SRP SB–BB (đã có 118/400 flop); bản nhiều size cho SRP CO–BB
     (đã có 588/1755 flop), SRP SB–BB, 3-bet SB vs BTN; SRP cold-call UTG–HJ, UTG–CO, HJ–CO, BTN–SB.
-- Một số tình huống (danh sách trong `library/remote.json`) được phục vụ từ dataset Hugging Face thay vì
-  GitHub Pages để site không vượt giới hạn 1 GB của Pages. Workflow Pages tự tải chúng lên khi repo có
-  secret `HF_TOKEN` (token ghi của Hugging Face); chưa có secret thì các tình huống đó tạm ẩn khỏi site.
+    Hai spot đang dở (200bb SB–BB, nhiều size CO–BB) giải tiếp bằng TexasSolver; các spot còn lại bằng GTOpen.
+  - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
+    lệch trung bình 3,7–7,9% và EV lệch 0,05–0,2 BB (flop 3-bet KsTh4d: 2,0 BB), ngang hoặc gần hơn
+    thư viện TexasSolver (5,0–8,2%; 0,13–0,29 BB, KsTh4d 3,0 BB). GTOpen xuất chiến lược trung bình đúng nghĩa nên đôi khi trộn nhiều
+    hơn TexasSolver ở cùng mức exploitability.
+- Toàn bộ thư viện nằm ở dataset Hugging Face
+  [`pichu124/solver-library`](https://huggingface.co/datasets/pichu124/solver-library) (mỗi flop một file
+  `<id>/flops/CODE.zbin` dạng nén, khôi phục đúng từng byte file `.bin` của solver; `<id>/index.json`;
+  manifest `index.json`). Ứng dụng đọc thẳng từ đó; repo GitHub và site Pages chỉ chứa mã.
+  Mở ứng dụng với `?lib=library/` để dùng một thư viện tự giải đặt cạnh ứng dụng.
+- `scripts/hf-library.mjs` (xuất / thêm flop / kiểm tra từng byte) và `scripts/hf_library.py` (tải lên,
+  tải về) làm việc với dataset; workflow *Library on Hugging Face* chạy chúng trên GitHub Actions
+  (cần secret `HF_TOKEN`, token ghi của Hugging Face).
 
 ### Giải thư viện bằng TexasSolver (khuyên dùng)
 
@@ -141,15 +152,16 @@ node scripts/merge-library.mjs --scenario srp-btn-bb-100
 Workflow `.github/workflows/solve-library.yml` (chạy tay: Actions → *Solve library* → *Run workflow*)
 giải một tình huống đã khai báo trong `js/scenarios.js`, không cần máy riêng:
 
-- Build TexasSolver một lần (có cache), chia 1755 flop cho `shards` job song song (mặc định 20,
-  mỗi job 2 tiến trình × 2 luồng trên máy 4 nhân), mỗi job dừng nhận flop mới sau `time_limit` phút.
-- Mỗi job giải xong đẩy ngay các flop mới lên nhánh `solve/<id>`. Gộp vào nhánh hiện tại (cập nhật
-  chỉ mục, chạy test, commit) bằng `scripts/merge-solve-branch.sh`, rồi đẩy lên `main` để deploy.
-- Chạy lại cùng tình huống chỉ giải những flop chưa có trên `main` hay nhánh `solve/<id>`.
+- Build solver một lần (có cache; `solver` = `texassolver` hoặc `gtopen`), chia 1755 flop cho `shards`
+  job song song (mỗi job `procs` tiến trình × `threads` luồng trên máy 4 nhân), mỗi job dừng nhận flop
+  mới sau `time_limit` phút.
+- Mỗi job giải xong thêm ngay các flop mới vào dataset Hugging Face (`scripts/hf_library.py add`: một
+  commit gồm file flop, `index.json` của tình huống và manifest; tự thử lại nếu job khác commit trước).
+  Ứng dụng thấy flop mới ngay, không cần deploy lại.
+- Chạy lại cùng tình huống chỉ giải những flop chưa có trong dataset.
 
 ```bash
-gh workflow run solve-library.yml -f scenario=4bet-co-btn-100
-bash scripts/merge-solve-branch.sh 4bet-co-btn-100 3bet-sb-utg-100
+gh workflow run solve-library.yml -f scenario=4bet-co-btn-100 -f solver=gtopen
 ```
 
 ### Tạo hoặc mở rộng thư viện bằng solver JS
@@ -175,7 +187,7 @@ node scripts/merge-library.mjs
 - `--no-index`: không ghi `index.json`; mỗi flop vẫn có file kèm `flops/CODE.json`, và
   `merge-library.mjs` gom tất cả vào `index.json`.
 
-`node scripts/web-export.mjs` chép ứng dụng và thư viện vào `dist/`. Mỗi flop được lưu ở dạng nén
+`node scripts/web-export.mjs` chép ứng dụng (và thư viện trong `library/`, nếu có) vào `dist/`. Mỗi flop được lưu ở dạng nén
 (sắp lại các trường rồi deflate, còn khoảng 40% kích thước `.bin`):
 - `--binary`: mỗi flop một file `flops/CODE.zbin` — cho host phục vụ mọi loại file (GitHub Pages).
 - mặc định: gom flop thành file văn bản `flops/zpack-NNN.txt` (mỗi dòng `CODE base64`, theo thứ tự giải,
@@ -241,11 +253,12 @@ pot (trung vị 0,43%).
 | `js/preflop.js` | Tab range preflop của các tình huống |
 | `scripts/build-library.mjs`, `scripts/build-library-ts.mjs` | Tạo thư viện bằng solver JS / TexasSolver |
 | `scripts/merge-library.mjs`, `scripts/web-export.mjs` | Gộp các phần thư viện, xuất bản web tĩnh |
+| `scripts/hf-library.mjs`, `scripts/hf_library.py`, `js/libpath.js` | Thư viện trên Hugging Face |
+| `tools/gtopen/` | `gto-dump`: giải một flop bằng GTOpen, xuất dữ liệu cho `js/tsimport.js` |
 | `js/tree3.js`, `js/solver3.js`, `js/solver3par.js` | Cây cược, solver và bản đa luồng cho pot 3 người |
 | `js/scenarios3.js`, `js/mwformat.js`, `js/mwbuild.js` | Tình huống, định dạng file, trích xuất thư viện pot 3 người |
 | `scripts/build-library3.mjs`, `scripts/merge-library3.mjs` | Giải và gộp thư viện pot 3 người |
 | `js/mw.js`, `multiway.html` | Giao diện xem pot 3 người |
-| `library/` | Dữ liệu thư viện giải sẵn |
 | `js/app.js`, `index.html`, `css/style.css` | Giao diện |
 | `test/` | Test bộ đánh giá bài, range, hội tụ về cân bằng lý thuyết, lưu/mở lời giải, thư viện |
 
@@ -258,6 +271,7 @@ pot (trung vị 0,43%).
 ## Dự án tương tự trên GitHub
 
 - [bupticybee/TexasSolver](https://github.com/bupticybee/TexasSolver) (C++)
+- [MatthewPDingle/GTOpen](https://github.com/MatthewPDingle/GTOpen) (Rust, Apache 2.0)
 - [b-inary/postflop-solver](https://github.com/b-inary/postflop-solver), [wasm-postflop](https://github.com/b-inary/wasm-postflop), [desktop-postflop](https://github.com/b-inary/desktop-postflop) (Rust, đã ngừng phát triển)
 - [ericgjackson/slumbot2019](https://github.com/ericgjackson/slumbot2019) (C++)
 

@@ -1,9 +1,8 @@
 # Solve a three-handed (multiway) flop library (js/scenarios3.js) on GitHub-hosted
 # runners with the built-in three-player solver (scripts/build-library3.mjs, all 4 cores
-# per job). Each job pushes its flops to the branch solve/<scenario>; merge with
-#   git fetch origin solve/<id> && git checkout FETCH_HEAD -- library/<id>/flops
-#   node scripts/merge-library3.mjs --scenario <id>
-# Re-running only solves the flops not yet on main or the branch.
+# per job). Each job adds its flops to the library in the Hugging Face dataset
+# (scripts/hf_library.py add; needs the HF_TOKEN secret).
+# Re-running only solves the flops not yet there.
 name: Solve multiway library
 
 on:
@@ -26,7 +25,7 @@ on:
         default: '320'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: solve-${{ inputs.scenario }}
@@ -66,19 +65,19 @@ jobs:
           sparse-checkout: |
             js
             scripts
-            library/${{ inputs.scenario }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Take flops already on the solve branch
+      - name: List flops already in the library
         env:
           SCENARIO: ${{ inputs.scenario }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          if git fetch -q --depth=1 origin "solve/$SCENARIO"; then
-            git checkout FETCH_HEAD -- "library/$SCENARIO" && git reset -q
-          fi
+          pip install -q 'huggingface_hub>=0.30'
+          python3 scripts/hf_library.py download /tmp/lib "$SCENARIO/index.json"
+          node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.map((f) => f.code).join('\n')); } catch {}" > /tmp/skip.txt
+          wc -l < /tmp/skip.txt
           mkdir -p "library/$SCENARIO/flops"
-          ls "library/$SCENARIO/flops" | wc -l
       - name: Solve shard ${{ matrix.shard }}
         env:
           SCENARIO: ${{ inputs.scenario }}
@@ -89,15 +88,16 @@ jobs:
         run: |
           ls "library/$SCENARIO/flops" | sort > /tmp/before.txt
           node scripts/build-library3.mjs --scenario "$SCENARIO" --count "$COUNT" --shard "$SHARD" \
-            --target "$TARGET" --time-limit "$TIME_LIMIT"
+            --target "$TARGET" --time-limit "$TIME_LIMIT" --skip /tmp/skip.txt
           mkdir -p /tmp/out
           ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt
           echo "new files: $(wc -l < /tmp/new.txt)"
           (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
-      - name: Push to solve/${{ inputs.scenario }}
+      - name: Add to the library on Hugging Face
         if: always()
         env:
           SCENARIO: ${{ inputs.scenario }}
-          LABEL: shard ${{ matrix.shard }}/${{ inputs.shards }}
-          EXT: mw
-        run: bash scripts/push-solve-branch.sh /tmp/out
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          mkdir -p /tmp/out
+          python3 scripts/hf_library.py add "$SCENARIO" /tmp/out

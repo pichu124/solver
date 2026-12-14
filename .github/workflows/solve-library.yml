@@ -2,10 +2,9 @@
 # GitHub-hosted runners.
 # Run it by hand (Actions → Solve library → Run workflow) after adding the scenario
 # to js/scenarios.js. The 1755 flops are split across parallel jobs; each job solves
-# its share and pushes the new flop files to the branch solve/<scenario> as soon as it
-# is done (a final merge job could wait for hours behind other runs' jobs). Merge that
-# branch into main with scripts/merge-solve-branch.sh, which also updates the indexes.
-# Re-running for the same scenario only solves the flops not yet on main or the branch.
+# its share and adds the new flops to the library in the Hugging Face dataset as soon
+# as it is done (scripts/hf_library.py add, which also updates the indexes; needs the
+# HF_TOKEN secret). Re-running for the same scenario only solves the flops not yet there.
 name: Solve library
 
 on:
@@ -36,11 +35,11 @@ on:
         description: Solver (texassolver or gtopen)
         default: 'texassolver'
       import_run:
-        description: Optional id of an older run whose flops-* artifacts to push to the branch first
+        description: Optional id of an older run whose flops-* artifacts to add to the library first
         default: ''
 
 permissions:
-  contents: write
+  contents: read
   actions: read
 
 concurrency:
@@ -59,7 +58,6 @@ jobs:
             js
             tools
             scripts
-            library/${{ inputs.scenario }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -80,12 +78,14 @@ jobs:
           merge-multiple: true
           run-id: ${{ inputs.import_run }}
           github-token: ${{ github.token }}
-      - name: Push imported flops
+      - name: Add imported flops
         if: inputs.import_run != ''
         env:
           SCENARIO: ${{ inputs.scenario }}
-          LABEL: import run ${{ inputs.import_run }}
-        run: bash scripts/push-solve-branch.sh /tmp/out
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q 'huggingface_hub>=0.30'
+          python3 scripts/hf_library.py add "$SCENARIO" /tmp/out
       - name: Restore TexasSolver build
         id: cache
         uses: actions/cache@v4
@@ -139,7 +139,6 @@ jobs:
             js
             scripts
             tools
-            library/${{ inputs.scenario }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -153,15 +152,16 @@ jobs:
         with:
           name: gto-dump
           path: tools/gtopen/target/release
-      - name: Take flops already on the solve branch
+      - name: List flops already in the library
         env:
           SCENARIO: ${{ inputs.scenario }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          if git fetch -q --depth=1 origin "solve/$SCENARIO"; then
-            git checkout FETCH_HEAD -- "library/$SCENARIO" && git reset -q
-          fi
+          pip install -q 'huggingface_hub>=0.30'
+          python3 scripts/hf_library.py download /tmp/lib "$SCENARIO/index.json"
+          node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.filter((f) => f.solver && f.solver !== 'built-in').map((f) => f.code).join('\n')); } catch {}" > /tmp/skip.txt
+          wc -l < /tmp/skip.txt
           mkdir -p "library/$SCENARIO/flops"
-          ls "library/$SCENARIO/flops" | wc -l
       - name: Solve shard ${{ matrix.shard }}
         env:
           SCENARIO: ${{ inputs.scenario }}
@@ -179,15 +179,17 @@ jobs:
           ls "library/$SCENARIO/flops" | sort > /tmp/before.txt
           node scripts/build-library-ts.mjs --scenario "$SCENARIO" --from 0 --count "${COUNT:-all}" \
             --shard "$SHARD" --procs "$PROCS" --threads "$THREADS" \
-            --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index --solver "${SOLVER:-texassolver}"
+            --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index --solver "${SOLVER:-texassolver}" --skip /tmp/skip.txt
           # Keep only the files this job wrote.
           mkdir -p /tmp/out
           ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt
           echo "new files: $(wc -l < /tmp/new.txt)"
           (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
-      - name: Push to solve/${{ inputs.scenario }}
+      - name: Add to the library on Hugging Face
         if: always()
         env:
           SCENARIO: ${{ inputs.scenario }}
-          LABEL: shard ${{ matrix.shard }}/${{ inputs.shards }}
-        run: bash scripts/push-solve-branch.sh /tmp/out
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          mkdir -p /tmp/out
+          python3 scripts/hf_library.py add "$SCENARIO" /tmp/out
