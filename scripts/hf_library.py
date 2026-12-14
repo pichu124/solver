@@ -45,6 +45,15 @@ def upload_all(folder):
         sub = os.path.join(folder, name)
         if not os.path.isdir(sub):
             continue
+        # Hugging Face limits commits per hour: skip a folder already there (same index.json).
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                got = hf_hub_download(REPO, f'{name}/index.json', repo_type='dataset', local_dir=tmp)
+                if open(got, 'rb').read() == open(os.path.join(sub, 'index.json'), 'rb').read():
+                    print('already there:', name, flush=True)
+                    continue
+        except EntryNotFoundError:
+            pass
         for attempt in range(1, 6):
             try:
                 api.upload_folder(repo_id=REPO, repo_type='dataset', folder_path=sub, path_in_repo=name,
