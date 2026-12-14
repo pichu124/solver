@@ -115,8 +115,8 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     3-bet SB vs BTN, SRP BTN–BB, SRP CO–BB.
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB (25/50/75/125% pot, đủ 1755 flop).
-  - Đang giải: stack 200bb (400 flop đầu) cho SRP SB–BB; bản nhiều size cho SRP CO–BB,
-    SRP SB–BB, 3-bet SB vs BTN; SRP cold-call UTG–HJ, UTG–CO, HJ–CO, BTN–SB.
+  - Đang giải: stack 200bb (400 flop đầu) cho SRP SB–BB; bản nhiều size cho SRP CO–BB
+    (đã có 588/1755 flop), SRP SB–BB, 3-bet SB vs BTN; SRP cold-call UTG–HJ, UTG–CO, HJ–CO, BTN–SB.
 - Một số tình huống (danh sách trong `library/remote.json`) được phục vụ từ dataset Hugging Face thay vì
   GitHub Pages để site không vượt giới hạn 1 GB của Pages. Workflow Pages tự tải chúng lên khi repo có
   secret `HF_TOKEN` (token ghi của Hugging Face); chưa có secret thì các tình huống đó tạm ẩn khỏi site.
