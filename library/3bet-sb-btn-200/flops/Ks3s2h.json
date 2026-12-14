@@ -1,0 +1,74 @@
+{
+ "code": "Ks3s2h",
+ "cards": [
+  47,
+  7,
+  2
+ ],
+ "weight": 12,
+ "rank": 67,
+ "group": "twotone|unpaired|K|d",
+ "file": "flops/Ks3s2h.bin",
+ "bytes": 21361,
+ "iter": 101,
+ "expl": 0.462,
+ "secs": 88,
+ "solver": "texassolver",
+ "root": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   }
+  ],
+  "freq": [
+   0.017,
+   0.9819,
+   0.0011
+  ]
+ },
+ "ipCheck": {
+  "actions": [
+   {
+    "kind": "check",
+    "to": 0,
+    "add": 0
+   },
+   {
+    "kind": "bet",
+    "to": 7.59,
+    "add": 7.59
+   },
+   {
+    "kind": "bet",
+    "to": 17.25,
+    "add": 17.25
+   }
+  ],
+  "freq": [
+   0.7304,
+   0.1201,
+   0.1495
+  ]
+ },
+ "ev": [
+  15.817,
+  7.182
+ ],
+ "eq": [
+  0.6222,
+  0.3778
+ ],
+ "nodes": 10
+}
