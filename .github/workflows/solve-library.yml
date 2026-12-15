@@ -86,6 +86,23 @@ jobs:
         run: |
           pip install -q 'huggingface_hub>=0.30'
           python3 scripts/hf_library.py add "$SCENARIO" /tmp/out
+      # Every shard splits this one list, read once here: a shard that started late and read
+      # a longer list would split it differently and solve another shard's flops.
+      - name: List flops already in the library
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q 'huggingface_hub>=0.30'
+          mkdir -p /tmp/skip
+          python3 scripts/hf_library.py download /tmp/lib "$SCENARIO/index.json"
+          node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.filter((f) => f.solver && f.solver !== 'built-in').map((f) => f.code).join('\n')); } catch {}" > /tmp/skip/skip.txt
+          wc -l < /tmp/skip/skip.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skip
+          path: /tmp/skip/skip.txt
+          retention-days: 1
       - name: Restore TexasSolver build
         id: cache
         uses: actions/cache@v4
@@ -152,15 +169,19 @@ jobs:
         with:
           name: gto-dump
           path: tools/gtopen/target/release
-      - name: List flops already in the library
+      - uses: actions/download-artifact@v4
+        with:
+          name: skip
+          path: /tmp/skip
+      - name: List flops finished since the run started
         env:
           SCENARIO: ${{ inputs.scenario }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           pip install -q 'huggingface_hub>=0.30'
           python3 scripts/hf_library.py download /tmp/lib "$SCENARIO/index.json"
-          node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.filter((f) => f.solver && f.solver !== 'built-in').map((f) => f.code).join('\n')); } catch {}" > /tmp/skip.txt
-          wc -l < /tmp/skip.txt
+          node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.filter((f) => f.solver && f.solver !== 'built-in').map((f) => f.code).join('\n')); } catch {}" > /tmp/skip-now.txt
+          echo "at run start: $(wc -l < /tmp/skip/skip.txt), now: $(wc -l < /tmp/skip-now.txt)"
           mkdir -p "library/$SCENARIO/flops"
       - name: Solve shard ${{ matrix.shard }}
         env:
@@ -179,7 +200,8 @@ jobs:
           ls "library/$SCENARIO/flops" | sort > /tmp/before.txt
           node scripts/build-library-ts.mjs --scenario "$SCENARIO" --from 0 --count "${COUNT:-all}" \
             --shard "$SHARD" --procs "$PROCS" --threads "$THREADS" \
-            --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index --solver "${SOLVER:-texassolver}" --skip /tmp/skip.txt
+            --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index --solver "${SOLVER:-texassolver}" \
+            --skip /tmp/skip/skip.txt --skip-now /tmp/skip-now.txt
           # Keep only the files this job wrote.
           mkdir -p /tmp/out
           ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt

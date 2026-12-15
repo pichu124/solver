@@ -56,10 +56,12 @@ function parseArgs(argv) {
     else if (k === 'solver') { a.solver = v; i++; }
     else if (k === 'gto-bin') { a.gtoBin = path.resolve(v); i++; }
     else if (k === 'skip') { a.skip = new Set(fs.readFileSync(v, 'utf8').split(/\s+/).filter(Boolean)); i++; }
+    else if (k === 'skip-now') { a.skipNow = new Set(fs.readFileSync(v, 'utf8').split(/\s+/).filter(Boolean)); i++; }
     else if (k === 'help' || k === 'h') {
       console.log('Tuỳ chọn: --scenario ID --count N|all --from I --shard k/N --procs P --threads T\n'
         + '          --accuracy PCT --max-iter N --time-limit PHÚT --no-index [--flops AsKs9h,...] [--out DIR] [--bin PATH]\n'
-        + '          [--solver texassolver|gtopen] [--gto-bin PATH] [--skip FILE (mã flop đã có, mỗi dòng một mã)]');
+        + '          [--solver texassolver|gtopen] [--gto-bin PATH] [--skip FILE (mã flop đã có, mỗi dòng một mã)]\n'
+        + '          [--skip-now FILE (mã flop xong sau khi chia phần, bỏ qua sau khi chia)]');
       process.exit(0);
     }
   }
@@ -153,8 +155,12 @@ async function main() {
   }
   // Shard the flops still to solve (not the whole range), so a re-run that only has a few
   // flops left spreads them over every job instead of piling them onto one shard.
+  // --skip must be the same list in every shard of a run (read once when the run starts), or
+  // a shard that starts late splits a shorter list and solves another shard's flops; flops
+  // finished since then (--skip-now) are dropped after the split.
   const todo = wanted.filter((f) => !doneTs(f.code))
-    .filter((f, j) => !args.shard || j % args.shard.n === args.shard.k - 1);
+    .filter((f, j) => !args.shard || j % args.shard.n === args.shard.k - 1)
+    .filter((f) => !args.skipNow?.has(f.code));
   const shardTxt = args.shard ? ` · phần ${args.shard.k}/${args.shard.n} từ #${args.from}` : '';
   console.log(`${GTO ? 'GTOpen' : 'TexasSolver'} · ${sc.id}: cần giải ${todo.length}/${wanted.length}${shardTxt} · ${args.procs} tiến trình × ${args.threads} luồng · mục tiêu ${args.accuracy}% pot`);
 
