@@ -119,7 +119,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     3-bet SB vs BTN, SRP BTN–BB, SRP CO–BB.
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen).
-  - Đang giải: stack 200bb (400 flop đầu) cho SRP SB–BB (đã có 161/400 flop, TexasSolver); bản nhiều size
+  - Đang giải: stack 200bb (400 flop đầu) cho SRP SB–BB (đã có 211/400 flop, TexasSolver); bản nhiều size
     cho SRP SB–BB (đã có 1040/1755 flop); SRP cold-call BTN–SB (đã có 1043/1755 flop) (GTOpen).
   - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
     lệch trung bình 3,7–7,9% và EV lệch 0,05–0,2 BB (flop 3-bet KsTh4d: 2,0 BB), ngang hoặc gần hơn
