@@ -270,6 +270,7 @@ table.cats td.catbar span { display: block; height: 100%; }
 
 /* Training mode */
 main.solo { grid-template-columns: minmax(0, 860px); justify-content: center; }
+main.solo.wide { grid-template-columns: minmax(0, 1280px); }
 .tr-ctl { align-items: flex-end; margin: 10px 0; }
 .tr-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .tr-stats > div { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; display: flex; flex-direction: column; min-width: 92px; }
@@ -327,22 +328,41 @@ main.solo { grid-template-columns: minmax(0, 860px); justify-content: center; }
 .tr-acts .card.mini { padding: 0 4px; font-size: 12px; vertical-align: middle; }
 
 /* Range preflop tab */
-.pf-kind { margin: 18px 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.pf-spot { background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin-bottom: 12px; }
-.pf-spot h4 { margin: 0 0 4px; font-size: 15px; }
-.pf-spot > .hint { margin: 0 0 10px; }
-.pf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pf-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .pf-layout { grid-template-columns: 1fr; } }
+.pf-side { display: grid; gap: 10px; position: sticky; top: 10px; }
+.pf-side .ps-picker { margin: 0; }
+.pf-mode { justify-self: start; }
+.pf-mode button { padding: 6px 14px; font-size: 13px; }
+.pf-desc { margin: 0; }
+.pf-actions { gap: 8px; }
+.pf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 18px; }
 @media (max-width: 700px) { .pf-pair { grid-template-columns: 1fr; } }
 .pf-range { min-width: 0; }
 .pf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
 .pf-head span, .pf-split { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pf-head span b { color: var(--text); }
+.pf-head .pf-who { color: var(--text); font-size: 14px; }
+.pf-tag { font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
 .pf-split { margin-top: 6px; }
-.pf-grid .cell { cursor: default; font-size: clamp(7px, .8vw, 11px); }
+.pf-grid .cell { cursor: default; font-size: clamp(7px, .75vw, 11px); }
 .pf-grid .cell .fill { background: var(--accent2); }
 .pf-grid .cell .pf-w { position: absolute; right: 2px; bottom: 1px; font-size: .8em; color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, .9); pointer-events: none; }
 .pf-text { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.pf-text summary { cursor: pointer; }
 .pf-text code { display: block; margin-top: 4px; white-space: normal; word-break: break-word; color: var(--text); }
-.pf-actions { margin-top: 10px; gap: 8px; }
+.pf-all-hint { margin: 0 0 10px; }
+.pf-matrix { display: grid; gap: 8px; align-items: center; max-width: 960px; }
+.pf-mh { color: var(--muted); font-size: 12px; text-align: center; white-space: nowrap; }
+.pf-mr { text-align: right; padding-right: 4px; }
+.pf-cellbtn { display: grid; gap: 4px; padding: 5px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; color: var(--muted); font: inherit; }
+.pf-cellbtn:hover { border-color: var(--accent2); }
+.pf-cellbtn.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.pf-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.pf-mini { display: grid; grid-template-columns: repeat(13, 1fr); gap: 1px; aspect-ratio: 1; }
+.pf-mini i { background: var(--accent2); border-radius: 1px; }
+.pf-mini i.o { background: #222c36; }
+.pf-pcts { font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: center; }
 
 /* Library view: spot picker + flop list on the left, strategy on the right. On wide
    screens both columns fit the window and scroll on their own, so the chosen flop

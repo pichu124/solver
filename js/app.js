@@ -8,10 +8,11 @@ import { cfgKeyString, hashString, cfgFromJSON, inflateRaw } from './storage.js'
 import * as library from './library.js';
 import { texture, canonicalFlop, flopCode } from './flops.js';
 import { decodeFlopHeader, decodeFlopNode, flopFromTransport, isPlainFlopFile } from './libformat.js';
-import { scenarioUi, sortScenarios, scenarioSpot, POSITIONS } from './scenarios.js';
+import { scenarioUi, sortScenarios } from './scenarios.js';
 import { classifyHand, rangeBreakdown, MADE, DRAWS } from './handclass.js';
 import { initTrainer } from './trainer.js';
 import { initPreflop } from './preflop.js';
+import { spotOf, pickerHtml } from './spotpicker.js';
 import { libIndexUrl, libBaseUrl, fetchManifest as fetchLibManifest } from './libpath.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -1165,6 +1166,7 @@ function switchTab(tab, prefId = null, openFirst = true) {
   const solo = tab === 'trainer' || tab === 'preflop';
   $('#results').hidden = solo;
   $('main').classList.toggle('solo', solo);
+  $('main').classList.toggle('wide', tab === 'preflop');
   $('main').classList.toggle('lib', tab === 'presolved');
   $('#resTabs').hidden = tab !== 'presolved';
   $('#resTitle').hidden = tab === 'presolved';
@@ -1230,7 +1232,7 @@ async function loadManifest(prefId = null, openFirst = true) {
   }
   const sel = $('#psScenario');
   sel.innerHTML = lib.manifest.scenarios.map((s, i) => `<option value="${i}">${esc(s.name)} · ${s.count} flop</option>`).join('');
-  lib.spots = lib.manifest.scenarios.map(spotOf);
+  lib.spots = lib.manifest.scenarios.map((e) => spotOf(e.id));
   let want = prefId;
   try { want = want || localStorage.getItem('gto.libScenario'); } catch (e) { /* storage off */ }
   const i = Math.max(0, lib.manifest.scenarios.findIndex((e) => e.id === want));
@@ -1794,60 +1796,11 @@ function initPresolved() {
 
 // ---------------------------------------------------------------- spot picker
 // Spots are chosen by stack depth, pot type, then seats, instead of one long list.
-const KIND_LABEL = { srp: 'SRP', '3bet': '3-bet', '4bet': '4-bet', limp: 'Limp' };
-const KIND_HINT = {
-  srp: 'Hàng: người mở raise · nút: người call',
-  '3bet': 'Hàng: người mở raise · nút: người 3-bet (người mở call)',
-  '4bet': 'Hàng: người mở raise rồi 4-bet · nút: người 3-bet và call 4-bet',
-  limp: 'SB limp · nút: BB check hoặc BB raise (SB call)',
-};
-
-function spotOf(e) {
-  const p = e.id.split('-');
-  const k = p[0];
-  const s = scenarioSpot(e.id);
-  let row = s.opener, btn = s.other;
-  if (k === 'limp') { row = 'SB'; btn = 'BB check'; }
-  if (k === 'iso') { row = 'SB'; btn = 'BB raise'; }
-  return { id: e.id, g: k === 'iso' ? 'limp' : k, depth: p[3] || '100', sz: p[4] === 'sz', row, btn };
-}
-
-/** The id of the first spot matching `pred`, trying the `prefer` tests in order. */
-function pickSpot(pred, ...prefer) {
-  const cands = lib.spots.filter(pred);
-  for (const f of prefer) { const m = cands.find(f); if (m) return m.id; }
-  return cands.length ? cands[0].id : null;
-}
-
 function renderPicker() {
   const el = $('#psPicker');
   if (!lib.spots || !lib.entry) { el.innerHTML = ''; return; }
   const cur = lib.spots[lib.manifest.scenarios.indexOf(lib.entry)];
-  const same = (a, b) => a.row === b.row && a.btn === b.btn;
-  const btn = (id, label, on, title = '') => `<button type="button" data-id="${esc(id || '')}" class="${on ? 'on' : ''}"${id ? '' : ' disabled'}${title ? ` title="${esc(title)}"` : ''}>${label}</button>`;
-  const depths = [...new Set(lib.spots.map((x) => x.depth))].sort((a, b) => b - a);
-  const depthBtns = depths.map((d) => btn(
-    pickSpot((x) => x.depth === d, (x) => x.g === cur.g && same(x, cur) && x.sz === cur.sz, (x) => x.g === cur.g && same(x, cur), (x) => x.g === cur.g && !x.sz, (x) => !x.sz),
-    `${d}bb`, d === cur.depth)).join('');
-  const kinds = ['srp', '3bet', '4bet', 'limp'].filter((g) => lib.spots.some((x) => x.g === g && x.depth === cur.depth));
-  const kindBtns = kinds.map((g) => btn(
-    pickSpot((x) => x.g === g && x.depth === cur.depth, (x) => same(x, cur) && !x.sz, (x) => x.row === cur.row && !x.sz, (x) => !x.sz),
-    KIND_LABEL[g], g === cur.g)).join('');
-  const mates = lib.spots.filter((x) => x.g === cur.g && x.depth === cur.depth && !x.sz);
-  const rows = POSITIONS.filter((r) => mates.some((x) => x.row === r)).map((r) => {
-    const bs = mates.filter((x) => x.row === r).map((x) => {
-      const id = cur.sz ? pickSpot((y) => y.g === x.g && y.depth === x.depth && same(y, x), (y) => y.sz) : x.id;
-      return btn(id, esc(x.btn), same(x, cur));
-    }).join('');
-    return `<div class="pk-row"><span class="pk-lbl">${cur.g === 'limp' ? 'SB limp' : `${r} mở`}</span><span class="seg">${bs}</span></div>`;
-  }).join('');
-  const other = pickSpot((x) => x.g === cur.g && x.depth === cur.depth && same(x, cur) && x.sz !== cur.sz);
-  const variant = other || cur.sz
-    ? `<div class="pk-line"><span class="pk-lbl">Size flop</span><span class="seg">${btn(cur.sz ? other : cur.id, 'Chuẩn', !cur.sz)}${btn(cur.sz ? cur.id : other, 'Nhiều size', cur.sz)}</span></div>`
-    : '';
-  el.innerHTML = `<div class="pk-line"><span class="seg">${depthBtns}</span><span class="seg">${kindBtns}</span></div>`
-    + `<div class="pk-hint">${KIND_HINT[cur.g]}</div><div class="pk-rows">${rows}</div>${variant}`
-    + `<div class="pk-name">${esc(lib.entry.name)}</div>`;
+  el.innerHTML = pickerHtml(lib.spots, cur, { name: lib.entry.name });
 }
 
 function selectSpot(id) {

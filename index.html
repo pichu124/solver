@@ -170,11 +170,10 @@
 
     <section id="preflop" class="panel" hidden>
       <h2>Range preflop</h2>
-      <p class="hint">Range preflop của hai người chơi trong từng tình huống của thư viện (100bb, cash 6-max).
-        Đây là range <b>giả định đầu vào</b> mà thư viện flop đã giải theo, đơn giản hoá từ các bảng range phổ biến,
-        không phải kết quả của solver preflop. Phần tô màu trong mỗi ô là tần suất tay đó có trong range;
-        số nhỏ ở góc là % khi tay chỉ có một phần. Rê chuột lên ô để xem số combo.</p>
-      <div id="pfList"></div>
+      <div class="pf-layout">
+        <aside id="pfSide" class="pf-side" aria-label="Chọn tình huống"></aside>
+        <div id="pfMain" class="pf-main"></div>
+      </div>
     </section>
 
     <section id="results" class="panel">
