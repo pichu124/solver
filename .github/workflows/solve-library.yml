@@ -202,11 +202,9 @@ jobs:
             --shard "$SHARD" --procs "$PROCS" --threads "$THREADS" \
             --accuracy "$ACCURACY" --time-limit "$TIME_LIMIT" --no-index --solver "${SOLVER:-texassolver}" \
             --skip /tmp/skip/skip.txt --skip-now /tmp/skip-now.txt
-          # Keep only the files this job wrote.
-          mkdir -p /tmp/out
-          ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt
-          echo "new files: $(wc -l < /tmp/new.txt)"
-          (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
+      # Collect the results here, not in the solve step: when the job runs out of time the
+      # solve step is cancelled, and this step still runs and keeps every finished flop
+      # (a flop's .json is written last, after its data, so an unfinished one is left out).
       - name: Add to the library on Hugging Face
         if: always()
         env:
@@ -214,4 +212,9 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           mkdir -p /tmp/out
+          if [ -f /tmp/before.txt ]; then
+            ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt
+            echo "new files: $(wc -l < /tmp/new.txt)"
+            (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
+          fi
           python3 scripts/hf_library.py add "$SCENARIO" /tmp/out
