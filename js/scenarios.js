@@ -20,6 +20,14 @@ const LIMP_SB_BB = {
   ip: '22, 33:0.7, 44:0.5, K2s-K4s, Q2s-Q7s, J2s-J7s, T2s-T7s, 92s-96s, 82s-85s, 72s-74s, 62s-64s, 52s-53s, 42s-43s, 32s, 54s:0.5, A6o, A5o-A4o:0.5, A3o-A2o, K9o:0.5, K2o-K8o, Q2o-Q9o, J2o-J9o, T9o:0.6, T2o-T8o, 92o+, 82o+, 72o+, 62o+, 52o+, 42o+, 32o',
 };
 
+// Open and 4-bet ranges reused by the spots added to complete the 100bb tree; they
+// match the strings in the older UTG, HJ and CO spots.
+const UTG_OPEN = '22+, A2s+, K9s+, QTs+, JTs, T9s, 98s, 87s:0.5, 76s:0.5, AJo+, KQo, ATo:0.5, KJo:0.5';
+const HJ_OPEN = '22+, A2s+, K7s+, Q9s+, J9s+, T8s+, 97s+, 87s, 76s, 65s, 54s:0.5, ATo+, KJo+, QJo, A9o:0.5, KTo:0.5';
+const CO_OPEN = '22+, A2s+, K5s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, A8o+, KTo+, QTo+, JTo';
+const UTG_4BET = 'KK+, QQ:0.6, JJ:0.2, AKs, AKo:0.7, AQs:0.2, A5s:0.4';
+const HJ_4BET = 'QQ+, JJ:0.3, AKs, AKo, AQs:0.3, A5s:0.5, A4s:0.3';
+
 export const SCENARIOS = [
   {
     id: '3bet-bb-btn-100',
@@ -955,6 +963,83 @@ export const SCENARIOS = [
     allInThreshold: 0.67,
     maxRaises: 1,
   },
+  // Completing the 100bb 6-max tree: SB cold calls an early open, and 4-bet pots
+  // from UTG and HJ against every 3-bettor. Opener and 3-bettor ranges are the
+  // same ones the related SRP and 3-bet spots use.
+  ...[
+    ['utg', 'UTG', 'HJ, CO và BTN fold', UTG_OPEN,
+      '22-55:0.5, 66-99, TT:0.6, JJ:0.3, ATs, AJs:0.6, KJs:0.7, KTs, KQs:0.3, QTs+, JTs, T9s, 98s:0.5, 87s:0.3, AQo:0.4, KQo:0.3'],
+    ['hj', 'HJ', 'CO và BTN fold', HJ_OPEN,
+      '22-66:0.6, 77-88, 99:0.8, TT:0.5, JJ:0.2, A9s:0.3, ATs:0.7, AJs:0.4, KTs, KJs:0.6, QTs, QJs:0.7, JTs:0.8, T9s, 98s, 87s:0.5, 76s:0.3, AJo:0.3, AQo:0.4, KQo:0.4'],
+    ['co', 'CO', 'BTN fold', CO_OPEN,
+      '22-66:0.7, 77-88, 99:0.5, A8s:0.3, A9s:0.5, ATs:0.4, K9s:0.4, KTs, KJs:0.4, QTs, QJs:0.5, J9s, JTs:0.6, T8s:0.5, T9s, 98s, 87s, 76s, 65s:0.5, ATo:0.3, AJo:0.5, KJo:0.3, KQo:0.6'],
+  ].map(([id, P, folds, open, call]) => ({
+    id: `srp-${id}-sb-100`,
+    name: `Pot thường (SRP): ${P} mở, SB call (100bb)`,
+    desc: `${P} mở 2.5bb, ${folds}, SB call, BB fold. Pot 6bb, stack còn 97.5bb (SPR ≈ 16). SB đánh trước sau flop.`,
+    oop: { label: 'SB (call)', range: call },
+    ip: { label: `${P} (mở)`, range: open },
+    pot: 6,
+    stack: 97.5,
+    sizes: [
+      { bet: '33, 75', raise: '50' },
+      { bet: '66', raise: '' },
+      { bet: '75', raise: '' },
+    ],
+    addAllIn: false,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  })),
+  // 4-bet pots against an in-position 3-bettor: 3-bet to 8bb, 4-bet to 20bb.
+  ...[
+    ['utg', 'UTG', 'hj', 'HJ', 'UTG mở 2.5bb, HJ 3-bet 8bb, CO, BTN, SB và BB fold', UTG_4BET,
+      'KK:0.2, QQ:0.6, JJ:0.4, TT:0.2, AKs:0.6, AKo:0.4, AQs:0.4, KQs:0.2'],
+    ['utg', 'UTG', 'co', 'CO', 'UTG mở 2.5bb, HJ fold, CO 3-bet 8bb, BTN, SB và BB fold', UTG_4BET,
+      'KK:0.2, QQ:0.6, JJ:0.5, TT:0.2, AKs:0.6, AKo:0.4, AQs:0.5, KQs:0.2'],
+  ].map(([a, A, b, B, line, r4, call]) => ({
+    id: `4bet-${a}-${b}-100`,
+    name: `Pot 4-bet: ${A} 4-bet, ${B} call (100bb)`,
+    desc: `${line}, ${A} 4-bet 20bb, ${B} call. Pot 41.5bb, stack còn 80bb (SPR ≈ 1.9). ${A} đánh trước sau flop.`,
+    oop: { label: `${A} (4-bet)`, range: r4 },
+    ip: { label: `${B} (call 4-bet)`, range: call },
+    pot: 41.5,
+    stack: 80,
+    sizes: [
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  })),
+  // 4-bet pots against a blind 3-bettor: 3-bet to 11bb, 4-bet to 24bb; the blind is out of position.
+  ...[
+    ['utg', 'UTG', 'sb', 'SB', 'UTG mở 2.5bb, HJ, CO và BTN fold, SB 3-bet 11bb, BB fold', UTG_4BET,
+      'KK:0.2, QQ:0.7, JJ:0.5, TT:0.2, AKs:0.5, AKo:0.5, AQs:0.6, KQs:0.3', 49],
+    ['utg', 'UTG', 'bb', 'BB', 'UTG mở 2.5bb, mọi người fold tới BB, BB 3-bet 11bb', UTG_4BET,
+      'KK:0.2, QQ:0.7, JJ:0.5, TT:0.2, AKs:0.5, AKo:0.5, AQs:0.6, KQs:0.3', 48.5],
+    ['hj', 'HJ', 'sb', 'SB', 'HJ mở 2.5bb, CO và BTN fold, SB 3-bet 11bb, BB fold', HJ_4BET,
+      'KK:0.2, QQ:0.7, JJ:0.6, TT:0.3, AKs:0.5, AKo:0.5, AQs:0.7, AJs:0.3, KQs:0.5, A5s:0.2', 49],
+    ['hj', 'HJ', 'bb', 'BB', 'HJ mở 2.5bb, CO, BTN và SB fold, BB 3-bet 11bb', HJ_4BET,
+      'KK:0.2, QQ:0.7, JJ:0.5, TT:0.3, AKs:0.5, AKo:0.5, AQs:0.8, AJs:0.3, KQs:0.5, A5s:0.3', 48.5],
+  ].map(([a, A, b, B, line, r4, call, pot]) => ({
+    id: `4bet-${a}-${b}-100`,
+    name: `Pot 4-bet: ${A} 4-bet, ${B} call (100bb)`,
+    desc: `${line}, ${A} 4-bet 24bb, ${B} call. Pot ${pot}bb, stack còn 76bb (SPR ≈ 1.6).`,
+    oop: { label: `${B} (call 4-bet)`, range: call },
+    ip: { label: `${A} (4-bet)`, range: r4 },
+    pot,
+    stack: 76,
+    sizes: [
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  })),
   // More flop bet sizes (small bets and an overbet) for the two most played spots, kept
   // apart from the standard versions. Turn and river sizes stay the same.
   {
