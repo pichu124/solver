@@ -39,7 +39,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: js
+          sparse-checkout: |
+            js
+            scripts
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -50,6 +52,23 @@ jobs:
         run: |
           node -e "import('./js/scenarios3.js').then(m => m.getScenario3(process.env.SCENARIO))"
           node -e "const n=+process.env.SHARDS; if(!(n>=1&&n<=64)) throw new Error('shards 1..64'); console.log('shards=' + JSON.stringify(Array.from({length:n},(_,i)=>i+1)))" >> "$GITHUB_OUTPUT"
+      # Every shard splits this one list, read once here: a shard that started late and read
+      # a longer list would split it differently and solve another shard's flops.
+      - name: List flops already in the library
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q 'huggingface_hub>=0.30'
+          mkdir -p /tmp/skip
+          python3 scripts/hf_library.py download /tmp/lib "$SCENARIO/index.json"
+          node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.map((f) => f.code).join('\n')); } catch {}" > /tmp/skip/skip.txt
+          wc -l < /tmp/skip/skip.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skip
+          path: /tmp/skip/skip.txt
+          retention-days: 1
 
   solve:
     needs: prepare
@@ -68,15 +87,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: List flops already in the library
+      - uses: actions/download-artifact@v4
+        with:
+          name: skip
+          path: /tmp/skip
+      - name: List flops finished since the run started
         env:
           SCENARIO: ${{ inputs.scenario }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           pip install -q 'huggingface_hub>=0.30'
           python3 scripts/hf_library.py download /tmp/lib "$SCENARIO/index.json"
-          node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.map((f) => f.code).join('\n')); } catch {}" > /tmp/skip.txt
-          wc -l < /tmp/skip.txt
+          node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.map((f) => f.code).join('\n')); } catch {}" > /tmp/skip-now.txt
+          echo "at run start: $(wc -l < /tmp/skip/skip.txt), now: $(wc -l < /tmp/skip-now.txt)"
           mkdir -p "library/$SCENARIO/flops"
       - name: Solve shard ${{ matrix.shard }}
         env:
@@ -88,11 +111,10 @@ jobs:
         run: |
           ls "library/$SCENARIO/flops" | sort > /tmp/before.txt
           node scripts/build-library3.mjs --scenario "$SCENARIO" --count "$COUNT" --shard "$SHARD" \
-            --target "$TARGET" --time-limit "$TIME_LIMIT" --skip /tmp/skip.txt
-          mkdir -p /tmp/out
-          ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt
-          echo "new files: $(wc -l < /tmp/new.txt)"
-          (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
+            --target "$TARGET" --time-limit "$TIME_LIMIT" --skip /tmp/skip/skip.txt --skip-now /tmp/skip-now.txt
+      # Collect the results here, not in the solve step: when the job runs out of time the
+      # solve step is cancelled, and this step still runs and keeps every finished flop
+      # (a flop's .json is written last, after its .mw, so an unfinished one is left out).
       - name: Add to the library on Hugging Face
         if: always()
         env:
@@ -100,4 +122,9 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           mkdir -p /tmp/out
+          if [ -f /tmp/before.txt ]; then
+            ls "library/$SCENARIO/flops" | sort | comm -13 /tmp/before.txt - > /tmp/new.txt
+            echo "new files: $(wc -l < /tmp/new.txt)"
+            (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
+          fi
           python3 scripts/hf_library.py add "$SCENARIO" /tmp/out

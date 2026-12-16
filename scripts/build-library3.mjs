@@ -37,6 +37,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (k === 'flops') a.flops = v.split(',');
   else if (k === 'out') a.out = v;
   else if (k === 'skip') a.skip = new Set(fs.readFileSync(v, 'utf8').split(/\s+/).filter(Boolean));
+  else if (k === 'skip-now') a.skipNow = new Set(fs.readFileSync(v, 'utf8').split(/\s+/).filter(Boolean));
   else throw new Error(`Tuỳ chọn không hợp lệ: --${k}`);
 }
 
@@ -60,7 +61,10 @@ if (a.flops) {
 }
 const done = (code) => a.skip?.has(code) || fs.existsSync(path.join(flopDir, `${code}.json`)) && fs.existsSync(path.join(flopDir, `${code}.mw`));
 // Shard the flops still to solve, so a re-run with few flops left spreads them over every job.
-const todo = wanted.filter((f) => !done(f.code)).filter((_, j) => !a.shard || j % a.shard.n === a.shard.k - 1);
+// Every shard of a run splits the same list (--skip, read once when the run starts); flops
+// finished since then (--skip-now) are dropped after the split, so shards never overlap.
+const todo = wanted.filter((f) => !done(f.code)).filter((_, j) => !a.shard || j % a.shard.n === a.shard.k - 1)
+  .filter((f) => !a.skipNow?.has(f.code));
 console.log(`${sc.id}: cần giải ${todo.length}/${wanted.length}${a.shard ? ` · phần ${a.shard.k}/${a.shard.n}` : ''} · ${a.threads} luồng · mục tiêu ${a.target}% pot`);
 
 const t0 = Date.now();
