@@ -179,7 +179,8 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           pip install -q 'huggingface_hub>=0.30'
-          python3 scripts/hf_library.py download /tmp/lib "$SCENARIO/index.json"
+          # Only saves duplicate work: if Hugging Face cannot be read, go on with the run-start list.
+          python3 scripts/hf_library.py download /tmp/lib "$SCENARIO/index.json" || echo "could not read the library now"
           node -e "try { const i = require('/tmp/lib/' + process.env.SCENARIO + '/index.json'); console.log(i.flops.filter((f) => f.solver && f.solver !== 'built-in').map((f) => f.code).join('\n')); } catch {}" > /tmp/skip-now.txt
           echo "at run start: $(wc -l < /tmp/skip/skip.txt), now: $(wc -l < /tmp/skip-now.txt)"
           mkdir -p "library/$SCENARIO/flops"

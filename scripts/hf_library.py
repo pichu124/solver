@@ -39,8 +39,18 @@ api = HfApi()
 
 
 def download(dest, patterns):
-    snapshot_download(REPO, repo_type='dataset', local_dir=dest,
-                      allow_patterns=patterns or None, max_workers=16)
+    # Many jobs start at once and Hugging Face answers some with 429: wait and retry.
+    for attempt in range(1, 11):
+        try:
+            snapshot_download(REPO, repo_type='dataset', local_dir=dest,
+                              allow_patterns=patterns or None, max_workers=16)
+            return
+        except Exception as e:
+            if attempt == 10:
+                raise
+            wait = min(120, 5 * attempt) + random.random() * 15
+            print(f'download attempt {attempt} failed ({type(e).__name__}); retry in {wait:.0f}s', file=sys.stderr, flush=True)
+            time.sleep(wait)
 
 
 def upload_all(folder):
