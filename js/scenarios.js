@@ -1097,6 +1097,19 @@ variant('3bet-sb-btn-100', '3bet-sb-btn-100-sz', 'Pot 3-bet: SB 3-bet, BTN call 
   'Như 3-bet SB vs BTN nhưng flop có 3 mức cược 25%, 50%, 75% pot (cùng all-in). Pot 23bb, stack còn 89bb.',
   flopSizes('3bet-sb-btn-100', '25, 50, 75'));
 
+variant('srp-co-btn-100', 'srp-co-btn-100-sz', 'Pot thường (SRP): CO mở, BTN call (100bb, nhiều size flop)',
+  'Như SRP CO–BTN nhưng flop có 4 mức cược 25%, 50%, 75%, 125% pot (overbet). CO mở 2.5bb, BTN call. Pot 6.5bb, stack còn 97.5bb. CO đánh trước sau flop.',
+  flopSizes('srp-co-btn-100', '25, 50, 75, 125'));
+variant('srp-hj-bb-100', 'srp-hj-bb-100-sz', 'Pot thường (SRP): HJ mở, BB call (100bb, nhiều size flop)',
+  'Như SRP HJ–BB nhưng flop có 4 mức cược 25%, 50%, 75%, 125% pot (overbet). HJ mở 2.5bb, BB call. Pot 5.5bb, stack còn 97.5bb.',
+  flopSizes('srp-hj-bb-100', '25, 50, 75, 125'));
+variant('srp-utg-bb-100', 'srp-utg-bb-100-sz', 'Pot thường (SRP): UTG mở, BB call (100bb, nhiều size flop)',
+  'Như SRP UTG–BB nhưng flop có 4 mức cược 25%, 50%, 75%, 125% pot (overbet). UTG mở 2.5bb, BB call. Pot 5.5bb, stack còn 97.5bb.',
+  flopSizes('srp-utg-bb-100', '25, 50, 75, 125'));
+variant('3bet-bb-co-100', '3bet-bb-co-100-sz', 'Pot 3-bet: BB 3-bet, CO call (100bb, nhiều size flop)',
+  'Như 3-bet BB vs CO nhưng flop có 3 mức cược 25%, 50%, 75% pot (cùng all-in). Pot 22.5bb, stack còn 89bb.',
+  flopSizes('3bet-bb-co-100', '25, 50, 75'));
+
 // 200bb (deep cash games): the same ranges and preflop sizes as 100bb, with overbets on
 // the turn and river. All-in stays out of the menu except when a bet would be most of the stack.
 const DEEP_SRP = [
