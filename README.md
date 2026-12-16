@@ -104,8 +104,8 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   của thư viện (chiến lược flop vẫn là của thư viện).
 - Tình huống (`js/scenarios.js`), giải bằng TexasSolver tới exploitability 0,5% pot; spot mới
   (từ 12/2026) giải bằng GTOpen tới 0,4% pot (trường `solver` trong index của từng tình huống):
-  - Đủ 1755 flop cho 44 tình huống 100bb, xếp theo vị trí mở (cùng thứ tự trong ứng dụng):
-    - **UTG mở**: SRP UTG–HJ (GTOpen), SRP UTG–CO (GTOpen), SRP UTG–BTN, SRP UTG–BB, 3-bet HJ vs UTG, 3-bet CO vs UTG, 3-bet BTN vs UTG, 3-bet SB vs UTG, 3-bet BB vs UTG, 4-bet UTG vs HJ (GTOpen), 4-bet UTG vs CO (GTOpen), 4-bet UTG vs BTN, 4-bet UTG vs SB (GTOpen), 4-bet UTG vs BB (GTOpen).
+  - Đủ 1755 flop cho 45 tình huống 100bb, xếp theo vị trí mở (cùng thứ tự trong ứng dụng):
+    - **UTG mở**: SRP UTG–HJ (GTOpen), SRP UTG–CO (GTOpen), SRP UTG–BTN, SRP UTG–SB (GTOpen), SRP UTG–BB, 3-bet HJ vs UTG, 3-bet CO vs UTG, 3-bet BTN vs UTG, 3-bet SB vs UTG, 3-bet BB vs UTG, 4-bet UTG vs HJ (GTOpen), 4-bet UTG vs CO (GTOpen), 4-bet UTG vs BTN, 4-bet UTG vs SB (GTOpen), 4-bet UTG vs BB (GTOpen).
     - **HJ mở**: SRP HJ–CO (GTOpen), SRP HJ–BTN, SRP HJ–BB, 3-bet CO vs HJ, 3-bet BTN vs HJ, 3-bet SB vs HJ, 3-bet BB vs HJ, 4-bet HJ vs CO, 4-bet HJ vs BTN, 4-bet HJ vs SB (GTOpen), 4-bet HJ vs BB (GTOpen).
     - **CO mở**: SRP CO–BTN, SRP CO–BB, 3-bet BTN vs CO, 3-bet SB vs CO, 3-bet BB vs CO, 4-bet CO vs BTN, 4-bet CO vs SB, 4-bet CO vs BB.
     - **BTN mở**: SRP BTN–SB (GTOpen), SRP BTN–BB, 3-bet SB vs BTN, 3-bet BB vs BTN, 4-bet BTN vs SB, 4-bet BTN vs BB.
@@ -119,7 +119,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen);
     SRP SB–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen).
-  - Đang giải / chờ giải (theo thứ tự): SRP UTG–SB, HJ–SB, CO–SB (GTOpen, lấp nốt cây preflop 100bb);
+  - Đang giải / chờ giải (theo thứ tự): SRP HJ–SB, CO–SB (GTOpen, lấp nốt cây preflop 100bb);
     bản nhiều size flop của SRP CO–BTN, HJ–BB, UTG–BB và 3-bet BB vs CO (GTOpen); pot 3 người BTN–SB–BB
     tới đủ 1755 flop và CO–BTN–BB mới; 5 spot 200bb tới đủ 1755 flop.
   - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
