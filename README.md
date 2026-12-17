@@ -126,7 +126,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen);
     SRP SB–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); SRP CO–BTN (25/50/75/125% pot, đủ 1755 flop, GTOpen);
     SRP HJ–BB và SRP UTG–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); 3-bet BB vs CO (25/50/75% + all-in, đủ 1755 flop, GTOpen).
-  - Đang giải / chờ giải (theo thứ tự): pot 3 người BTN–SB–BB
+  - Đang giải / chờ giải (theo thứ tự): pot 3 người BTN–SB–BB (642/1755 flop)
     tới đủ 1755 flop và CO–BTN–BB mới; 5 spot 200bb tới đủ 1755 flop.
   - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
     lệch trung bình 3,7–7,9% và EV lệch 0,05–0,2 BB (flop 3-bet KsTh4d: 2,0 BB), ngang hoặc gần hơn
@@ -212,8 +212,9 @@ node scripts/merge-library.mjs
 
 Trang `multiway.html` (nút **Pot 3 người** trên thanh tab) xem thư viện flop của pot 3 người: BTN mở 2.5bb,
 SB call, BB call, 100bb (`mw-btn-sb-bb-100` trong `js/scenarios3.js`). Sau flop SB đi trước, rồi BB, BTN
-đi sau cùng. Hiện có 400 flop đầu (28% số flop thực tế), exploitability 0,34–0,50%
-pot (trung vị 0,43%).
+đi sau cùng. Hiện có 642 flop (khoảng 45% số flop thực tế), mỗi flop giải tới exploitability ≤ 0,5% pot
+(400 flop đầu: 0,34–0,50%, trung vị 0,43%); đang giải tiếp tới đủ 1755 flop. Spot thứ hai CO mở, BTN call,
+BB call (`mw-co-btn-bb-100`; sau flop BB, CO, BTN) đang được giải, sẽ có trong trang khi có flop đầu tiên.
 
 - **Xem**: đường đi trong cây với cả ba người, nút hành động kèm tần suất, lưới 13×13 của người hành động
   hoặc của SB / BB / BTN (tô theo chiến lược hoặc EV), bảng theo nhóm tay bài, rê chuột để xem từng combo.
