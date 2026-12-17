@@ -87,13 +87,19 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
 
 - Bố cục hai cột trên màn hình rộng: bên trái chọn spot và danh sách flop, bên phải là chiến lược; hai
   cột cuộn riêng. Trên điện thoại hai phần xếp chồng, bấm một flop sẽ cuộn tới kết quả.
+- **Tra cứu nhanh** (ô trên cùng): chọn stack, loại pot, **vị trí của bạn** và **đối thủ**, nhập board
+  3–5 lá (gõ `Ah Kd 9c 5s 2h` hoặc bấm "Chọn lá…" để chọn trên bảng 52 lá) rồi bấm "Tìm lời giải". App
+  tìm spot đúng hai vị trí đó, mở flop tương đương trong thư viện và hiện mọi lá, combo theo đúng chất
+  bạn nhập (dòng hành động ghi "(bạn)" ở lượt của bạn). Có turn/river thì khi lượt flop kết thúc bằng
+  check/call, app tự chia đúng lá turn rồi river đó và giải tiếp trong trình duyệt. Flop chưa có trong
+  thư viện thì app báo rõ.
 - **Chọn spot** bằng nút: stack (100bb/40bb) → loại pot (SRP, 3-bet, 4-bet, Limp) → người mở → người
   call. Spot có bản nhiều size flop có thêm nút "Chuẩn / Nhiều size". Đổi spot vẫn giữ flop đang xem.
 - **Tìm flop**: gõ lá (`AK9`, `T98`) để lọc, hoặc gõ đủ 3 lá (`Ah Kd 9c`) rồi Enter để mở flop đại diện
-  tương đương (cùng chiến lược, chỉ đổi tên chất). Nút 🎲 mở flop ngẫu nhiên, ↑/↓ sang flop kế.
+  tương đương (cùng chiến lược), hiện theo chất bạn gõ. Nút 🎲 mở flop ngẫu nhiên, ↑/↓ sang flop kế.
 - **Phím tắt**: ↑/↓ đổi flop, 1–9 chọn hành động, ← hoặc Backspace quay lại một bước.
-- **Link chia sẻ**: địa chỉ trang lưu spot, flop và đường đi (`#s=srp-btn-bb-100&f=AsKs9h&p=0`); mở lại
-  link là về đúng chỗ. Spot xem gần nhất được nhớ cho lần sau.
+- **Link chia sẻ**: địa chỉ trang lưu spot, flop và đường đi (`#s=srp-btn-bb-100&f=AsKs9h&p=0`, thêm
+  `&b=AhKd9c5s&me=BTN` khi tra cứu nhanh); mở lại link là về đúng chỗ. Spot xem gần nhất được nhớ cho lần sau.
 - Tab "Báo cáo tổng hợp" ở cột phải: tần suất trung bình và biểu đồ theo kết cấu bàn của cả spot.
 
 - 22.100 flop gộp theo đối xứng chất còn **1.755 flop đại diện** (`js/flops.js`). Flop được giải theo

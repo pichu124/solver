@@ -109,6 +109,23 @@
     </section>
 
     <section id="presolved" class="panel">
+      <details class="lk" open>
+        <summary>Tra cứu nhanh <small>· vị trí + board → lời giải</small></summary>
+        <div class="lk-row">
+          <label>Stack <select id="lkDepth"></select></label>
+          <label>Pot <select id="lkKind"></select></label>
+          <label>Bạn <select id="lkHero"></select></label>
+          <label>Đối thủ <select id="lkVil"></select></label>
+        </div>
+        <div class="lk-board">
+          <input id="lkBoard" placeholder="Board 3–5 lá: Ah Kd 9c 5s 2h" spellcheck="false" autocomplete="off" aria-label="Board">
+          <button type="button" class="btn small" id="lkPick" title="Chọn lá bằng bảng 52 lá">Chọn lá…</button>
+          <button type="button" class="btn small" id="lkClear" title="Xoá board">✕</button>
+          <button type="button" class="btn small primary" id="lkGo">Tìm lời giải</button>
+        </div>
+        <div id="lkCards" class="lk-cards" hidden></div>
+        <div id="lkStatus" class="status"></div>
+      </details>
       <select id="psScenario" hidden aria-hidden="true"></select>
       <div id="psPicker" class="ps-picker" aria-label="Chọn tình huống"></div>
       <details class="ps-about">

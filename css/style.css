@@ -434,3 +434,24 @@ main.lib .ps-table .mini-bar { width: 46px; }
 /* Multiway viewer (multiway.html) */
 .mw-sc { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
 #mwToolbar { align-items: center; }
+
+/* Quick lookup: seats + real board -> library spot and flop */
+.lk { border: 1px solid var(--accent2); border-radius: 6px; padding: 6px 8px; margin-bottom: 10px; }
+.lk summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.lk summary small { font-weight: 400; color: var(--muted); }
+.lk-row { display: grid; grid-template-columns: .8fr 1.2fr 1fr 1fr; gap: 6px; margin: 8px 0 6px; }
+@media (max-width: 520px) { .lk-row { grid-template-columns: 1fr 1fr; } }
+.lk-row label { font-size: 11px; color: var(--muted); }
+.lk-row select { width: 100%; }
+.lk-board { display: flex; gap: 4px; }
+.lk-board input { flex: 1; min-width: 0; }
+.lk-board .btn.on { border-color: var(--accent2); }
+.lk-cards { margin-top: 6px; }
+.lk-cards .cardpick { max-width: none; gap: 2px; }
+.lk-cards .cardpick button { height: 28px; font-size: 12px; opacity: .55; position: relative; }
+.lk-cards .cardpick button.on { opacity: 1; outline: 2px solid #fff; outline-offset: -2px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.lk-cards .cardpick button.on small { font-size: 8px; font-weight: 500; }
+.lk-cards .cardpick button:disabled { opacity: .15; }
+#lkStatus { margin-top: 6px; font-size: 12px; min-height: 0; }
+#lkStatus:empty { display: none; }
+.cardpick button.want { outline: 3px solid #fff; outline-offset: -3px; }
