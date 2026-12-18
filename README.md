@@ -127,7 +127,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     SRP SB–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); SRP CO–BTN (25/50/75/125% pot, đủ 1755 flop, GTOpen);
     SRP HJ–BB và SRP UTG–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); 3-bet BB vs CO (25/50/75% + all-in, đủ 1755 flop, GTOpen).
   - Đang giải / chờ giải (theo thứ tự): pot 3 người BTN–SB–BB (1383/1755 flop)
-    và CO–BTN–BB (567/1755 flop) tới đủ 1755 flop; 5 spot 200bb tới đủ 1755 flop.
+    và CO–BTN–BB (760/1755 flop) tới đủ 1755 flop; 5 spot 200bb tới đủ 1755 flop.
   - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
     lệch trung bình 3,7–7,9% và EV lệch 0,05–0,2 BB (flop 3-bet KsTh4d: 2,0 BB), ngang hoặc gần hơn
     thư viện TexasSolver (5,0–8,2%; 0,13–0,29 BB, KsTh4d 3,0 BB). GTOpen xuất chiến lược trung bình đúng nghĩa nên đôi khi trộn nhiều
@@ -214,7 +214,7 @@ Trang `multiway.html` (nút **Pot 3 người** trên thanh tab) xem thư viện 
 SB call, BB call, 100bb (`mw-btn-sb-bb-100` trong `js/scenarios3.js`). Sau flop SB đi trước, rồi BB, BTN
 đi sau cùng. Hiện có 1383 flop (khoảng 88% số flop thực tế), mỗi flop giải tới exploitability ≤ 0,5% pot
 (400 flop đầu: 0,34–0,50%, trung vị 0,43%); đang giải tiếp tới đủ 1755 flop. Spot thứ hai CO mở, BTN call,
-BB call (`mw-co-btn-bb-100`; sau flop BB, CO, BTN) đã có 567 flop (khoảng 39% số flop thực tế), chọn ở ô
+BB call (`mw-co-btn-bb-100`; sau flop BB, CO, BTN) đã có 760 flop (khoảng 53% số flop thực tế), chọn ở ô
 tình huống đầu trang; đang giải tiếp tới đủ 1755 flop.
 
 - **Xem**: đường đi trong cây với cả ba người, nút hành động kèm tần suất, lưới 13×13 của người hành động
