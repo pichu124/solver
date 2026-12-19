@@ -120,7 +120,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     - **Pot limp**: SB limp, BB check.
   - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, SRP UTG–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, đủ 1755 flop.
-  - Stack 200bb (overbet turn/river), mỗi spot 400 flop đầu (28% số flop thực tế; SRP BTN–BB đã 450 flop): 3-bet BB vs BTN,
+  - Stack 200bb (overbet turn/river), mỗi spot 400 flop đầu (28% số flop thực tế; SRP BTN–BB đã 450 flop, SRP CO–BB đã 471 flop): 3-bet BB vs BTN,
     3-bet SB vs BTN, SRP BTN–BB, SRP CO–BB, SRP SB–BB.
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen);
