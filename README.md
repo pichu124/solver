@@ -120,13 +120,13 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     - **Pot limp**: SB limp, BB check.
   - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, SRP UTG–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, đủ 1755 flop.
-  - Stack 200bb (overbet turn/river): 3-bet BB vs BTN đủ 1755 flop; 3-bet SB vs BTN 1664 flop, SRP CO–BB 758 flop,
+  - Stack 200bb (overbet turn/river): 3-bet BB vs BTN và 3-bet SB vs BTN đủ 1755 flop; SRP CO–BB 758 flop,
     SRP BTN–BB 610 flop, SRP SB–BB 466 flop (đang giải tiếp).
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen);
     SRP SB–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); SRP CO–BTN (25/50/75/125% pot, đủ 1755 flop, GTOpen);
     SRP HJ–BB và SRP UTG–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); 3-bet BB vs CO (25/50/75% + all-in, đủ 1755 flop, GTOpen).
-  - Đang giải: 4 spot 200bb còn lại tới đủ 1755 flop.
+  - Đang giải: 3 spot 200bb SRP còn lại tới đủ 1755 flop.
   - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
     lệch trung bình 3,7–7,9% và EV lệch 0,05–0,2 BB (flop 3-bet KsTh4d: 2,0 BB), ngang hoặc gần hơn
     thư viện TexasSolver (5,0–8,2%; 0,13–0,29 BB, KsTh4d 3,0 BB). GTOpen xuất chiến lược trung bình đúng nghĩa nên đôi khi trộn nhiều
