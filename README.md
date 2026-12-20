@@ -129,8 +129,9 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Pot squeeze và cold 4-bet 100bb (GTOpen, 3 người trước flop, 2 người sau flop): squeeze BB vs CO, SB vs CO
     (CO mở, BTN call, squeeze 13bb), BB vs BTN (BTN mở, SB call), BTN vs HJ (HJ mở, CO call, squeeze 11bb);
     cold 4-bet SB vs BTN (CO mở, BTN 3-bet 8bb, SB 4-bet 22bb), BTN vs CO (HJ mở, CO 3-bet 8bb, BTN 4-bet 20bb).
-  - Đang giải: 3 spot 200bb SRP còn lại và 5 spot squeeze / cold 4-bet tới đủ 1755 flop (cold 4-bet
-    khoảng 3–6 giây/flop, squeeze khoảng 15 giây/flop). Squeeze BB vs CO đã đủ 1755 flop.
+    Đủ 1755 flop: squeeze BB vs CO, cold 4-bet SB vs BTN.
+  - Đang giải: 3 spot 200bb SRP còn lại và 4 spot squeeze / cold 4-bet tới đủ 1755 flop (cold 4-bet
+    khoảng 3–6 giây/flop, squeeze khoảng 15 giây/flop).
   - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
     lệch trung bình 3,7–7,9% và EV lệch 0,05–0,2 BB (flop 3-bet KsTh4d: 2,0 BB), ngang hoặc gần hơn
     thư viện TexasSolver (5,0–8,2%; 0,13–0,29 BB, KsTh4d 3,0 BB). GTOpen xuất chiến lược trung bình đúng nghĩa nên đôi khi trộn nhiều
