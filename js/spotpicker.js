@@ -4,11 +4,13 @@ import { scenarioSpot, POSITIONS } from './scenarios.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export const KIND_LABEL = { srp: 'SRP', '3bet': '3-bet', '4bet': '4-bet', limp: 'Limp' };
+export const KIND_LABEL = { srp: 'SRP', '3bet': '3-bet', sqz: 'Squeeze', '4bet': '4-bet', c4b: 'Cold 4-bet', limp: 'Limp' };
 export const KIND_HINT = {
   srp: 'Hàng: người mở raise · nút: người call',
   '3bet': 'Hàng: người mở raise · nút: người 3-bet (người mở call)',
+  sqz: 'Hàng: người mở raise (có người call) · nút: người squeeze (người mở call)',
   '4bet': 'Hàng: người mở raise rồi 4-bet · nút: người 3-bet và call 4-bet',
+  c4b: 'Hàng: người 3-bet (người mở fold) · nút: người cold 4-bet (người 3-bet call)',
   limp: 'SB limp · nút: BB check hoặc BB raise (SB call)',
 };
 
@@ -44,7 +46,7 @@ export function pickerHtml(spots, cur, { sizes = true, name = '' } = {}) {
   const depthBtns = depths.map((d) => btn(
     pick((x) => x.depth === d, (x) => x.g === cur.g && same(x, cur) && x.sz === cur.sz, (x) => x.g === cur.g && same(x, cur), (x) => x.g === cur.g && !x.sz, (x) => !x.sz),
     `${d}bb`, d === cur.depth)).join('');
-  const kinds = ['srp', '3bet', '4bet', 'limp'].filter((g) => spots.some((x) => x.g === g && x.depth === cur.depth));
+  const kinds = ['srp', '3bet', 'sqz', '4bet', 'c4b', 'limp'].filter((g) => spots.some((x) => x.g === g && x.depth === cur.depth));
   const kindBtns = kinds.map((g) => btn(
     pick((x) => x.g === g && x.depth === cur.depth, (x) => same(x, cur) && !x.sz, (x) => x.row === cur.row && !x.sz, (x) => !x.sz),
     KIND_LABEL[g], g === cur.g)).join('');

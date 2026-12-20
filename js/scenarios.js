@@ -1076,6 +1076,78 @@ export const SCENARIOS = [
     allInThreshold: 0.67,
     maxRaises: 1,
   },
+  // Squeeze pots (a 3-bet after an open and a cold call; the squeezer gets one caller)
+  // and cold 4-bet pots (a 4-bet from a player who had not yet put money in). Preflop
+  // has three players; postflop is heads-up. Ranges are illustrative.
+  ...[
+    ['sqz-bb-co-100', 'BB squeeze, CO call', 'CO mở 2.5bb, BTN call, SB fold, BB squeeze lên 13bb, CO call, BTN fold. Pot 29bb, stack còn 87bb (SPR ≈ 3).',
+      'BB (squeeze)', 'QQ+, JJ:0.7, TT:0.3, AKs, AKo, AQs:0.8, AJs:0.4, A5s-A4s:0.5, KQs:0.4, KJs:0.3, QJs:0.2, JTs:0.2, 76s:0.2, 65s:0.2',
+      'CO (call squeeze)', '99-JJ, 88:0.6, 77:0.4, QQ:0.4, AQs, AJs:0.7, ATs:0.5, A5s:0.3, AKo:0.4, AQo:0.5, KQs, KJs:0.6, QJs:0.6, JTs:0.6, T9s:0.4', 29, 87],
+    ['sqz-sb-co-100', 'SB squeeze, CO call', 'CO mở 2.5bb, BTN call, SB squeeze lên 13bb, BB fold, CO call, BTN fold. Pot 29.5bb, stack còn 87bb (SPR ≈ 3).',
+      'SB (squeeze)', 'QQ+, JJ:0.8, TT:0.4, AKs, AKo, AQs, AJs:0.5, ATs:0.3, A5s-A4s:0.6, KQs:0.6, KJs:0.3, QJs:0.3, JTs:0.3',
+      'CO (call squeeze)', '99-JJ, 88:0.6, 77:0.4, QQ:0.4, AQs, AJs:0.7, ATs:0.5, A5s:0.3, AKo:0.4, AQo:0.5, KQs, KJs:0.6, QJs:0.6, JTs:0.6, T9s:0.4', 29.5, 87],
+    ['sqz-bb-btn-100', 'BB squeeze, BTN call', 'BTN mở 2.5bb, SB call, BB squeeze lên 13bb, BTN call, SB fold. Pot 28.5bb, stack còn 87bb (SPR ≈ 3).',
+      'BB (squeeze)', 'TT+, 99:0.5, AKs, AKo, AQs, AJs:0.7, ATs:0.4, A5s-A3s:0.5, AQo:0.6, KQs, KJs:0.5, QJs:0.4, JTs:0.4, T9s:0.3, 98s:0.3, 87s:0.3, 76s:0.3',
+      'BTN (call squeeze)', '99-JJ, 88:0.7, 77:0.5, 66:0.3, QQ:0.5, ATs-AQs, A9s:0.4, A5s:0.4, KJs+, KTs:0.6, QTs+, JTs, T9s:0.7, 98s:0.5, 87s:0.4, AQo:0.6, AJo:0.4, KQo:0.5', 28.5, 87],
+    ['sqz-btn-hj-100', 'BTN squeeze, HJ call', 'HJ mở 2.5bb, CO call, BTN squeeze lên 11bb, SB và BB fold, HJ call, CO fold. Pot 26bb, stack còn 89bb (SPR ≈ 3.4). HJ đánh trước sau flop.',
+      'BTN (squeeze)', 'QQ+, JJ:0.7, TT:0.3, AKs, AKo, AQs:0.7, AJs:0.3, A5s-A4s:0.5, KQs:0.4, KJs:0.2, 76s:0.2, 65s:0.2',
+      'HJ (call squeeze)', 'TT-JJ, 99:0.6, 88:0.4, QQ:0.5, AQs, AJs:0.7, ATs:0.4, AKo:0.4, AQo:0.4, KQs, KJs:0.6, QJs:0.5, JTs:0.5, T9s:0.3', 26, 89],
+  ].map(([id, who, desc, sqzLabel, sqzRange, callLabel, callRange, pot, stack]) => {
+    const sqzOop = ['sb', 'bb'].includes(id.split('-')[1]);
+    const sqz = { label: sqzLabel, range: sqzRange };
+    const call = { label: callLabel, range: callRange };
+    return {
+      id,
+      name: `Pot squeeze: ${who} (100bb)`,
+      desc,
+      oop: sqzOop ? sqz : call,
+      ip: sqzOop ? call : sqz,
+      pot,
+      stack,
+      sizes: [
+        { bet: '33, 66', raise: 'a' },
+        { bet: '66', raise: 'a' },
+        { bet: '75', raise: 'a' },
+      ],
+      addAllIn: true,
+      allInThreshold: 0.67,
+      maxRaises: 1,
+    };
+  }),
+  {
+    id: 'c4b-sb-btn-100',
+    name: 'Pot cold 4-bet: SB cold 4-bet, BTN call (100bb)',
+    desc: 'CO mở 2.5bb, BTN 3-bet 8bb, SB cold 4-bet lên 22bb, BB và CO fold, BTN call. Pot 47.5bb, stack còn 78bb (SPR ≈ 1.6).',
+    oop: { label: 'SB (cold 4-bet)', range: 'KK+, QQ:0.7, JJ:0.2, AKs, AKo:0.7, A5s:0.4, A4s:0.3, KQs:0.1' },
+    ip: { label: 'BTN (3-bet, call 4-bet)', range: 'QQ-JJ, TT:0.4, KK:0.2, AKs:0.4, AKo:0.4, AQs:0.6, AJs:0.3, KQs:0.4, A5s:0.2' },
+    pot: 47.5,
+    stack: 78,
+    sizes: [
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
+  {
+    id: 'c4b-btn-co-100',
+    name: 'Pot cold 4-bet: BTN cold 4-bet, CO call (100bb)',
+    desc: 'HJ mở 2.5bb, CO 3-bet 8bb, BTN cold 4-bet lên 20bb, SB, BB và HJ fold, CO call. Pot 44bb, stack còn 80bb (SPR ≈ 1.8). CO đánh trước sau flop.',
+    oop: { label: 'CO (3-bet, call 4-bet)', range: 'QQ-JJ, TT:0.4, KK:0.2, AKs:0.4, AKo:0.4, AQs:0.6, AJs:0.3, KQs:0.4, A5s:0.2' },
+    ip: { label: 'BTN (cold 4-bet)', range: 'KK+, QQ:0.6, JJ:0.2, AKs, AKo:0.6, A5s:0.4, A4s:0.2' },
+    pot: 44,
+    stack: 80,
+    sizes: [
+      { bet: '25, 50', raise: 'a' },
+      { bet: '50', raise: 'a' },
+      { bet: '75', raise: 'a' },
+    ],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  },
 ];
 
 // Variants of existing spots that keep their ranges: more flop sizes, or 200bb stacks.
@@ -1175,15 +1247,18 @@ export function scenarioUi(sc, boardText) {
 // Spots are listed by the position that opened the pot (UTG first, SB last), and
 // within one opener as SRP, then 3-bet, then 4-bet, then by the other player's seat.
 export const POSITIONS = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
-// 'limp' is an SB limp the BB checked; 'iso' is a pot the BB raised after an SB limp.
-const KINDS = ['srp', 'limp', 'iso', '3bet', '4bet'];
+// 'limp' is an SB limp the BB checked; 'iso' is a pot the BB raised after an SB limp;
+// 'sqz' is a squeeze pot and 'c4b' a cold 4-bet pot.
+const KINDS = ['srp', 'limp', 'iso', '3bet', 'sqz', '4bet', 'c4b'];
 
 /** { kind, opener, other } from an id like "3bet-btn-utg-100" (BTN 3-bets a UTG open). */
 export function scenarioSpot(id) {
   const [kind, a, b] = id.split('-');
   const up = (s) => (s || '').toUpperCase();
   // A 3-bet id names the 3-bettor first; SRP, iso and 4-bet ids name the first raiser first.
-  return kind === '3bet' ? { kind, opener: up(b), other: up(a) } : { kind, opener: up(a), other: up(b) };
+  // Squeeze ids ("sqz-<squeezer>-<opener>") and cold 4-bet ids ("c4b-<4-bettor>-<3-bettor>")
+  // name the last raiser first, like 3-bet ids.
+  return ['3bet', 'sqz', 'c4b'].includes(kind) ? { kind, opener: up(b), other: up(a) } : { kind, opener: up(a), other: up(b) };
 }
 
 function rank(list, v) {

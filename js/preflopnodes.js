@@ -134,6 +134,20 @@ function buildNode(id, pos) {
     return node(`${UP(P)} 3-bet, gặp 4-bet của ${UP(a)}`, reach,
       [['call', 'Call', own]], ['unknown', 'Fold / 5-bet (không có dữ liệu)']);
   }
+  // Squeeze (sqz-<squeezer>-<opener>) and cold 4-bet (c4b-<4-bettor>-<3-bettor>) pots:
+  // only the ranges that reach the flop are known, the rest of each decision is not.
+  if (kind === 'sqz') {
+    if (P === a) return node(`${UP(P)} trước lượt mở của ${UP(b)} và một người call`, null,
+      [['raise', 'Squeeze', own]], ['unknown', 'Fold / call (không có dữ liệu)']);
+    return node(`${UP(P)} mở, gặp squeeze của ${UP(a)}`, openRange(P, depth),
+      [['call', 'Call', own]], ['unknown', 'Fold / 4-bet (không có dữ liệu)']);
+  }
+  if (kind === 'c4b') {
+    if (P === a) return node(`${UP(P)} trước một lượt mở và 3-bet của ${UP(b)}`, null,
+      [['raise', 'Cold 4-bet', own]], ['unknown', 'Fold / call (không có dữ liệu)']);
+    return node(`${UP(P)} 3-bet, gặp cold 4-bet của ${UP(a)}`, null,
+      [['call', 'Call', own]], ['unknown', 'Fold / 5-bet (không có dữ liệu)']);
+  }
   if (kind === 'limp' || kind === 'iso') {
     if (P === 'sb' && kind === 'limp') return firstIn();
     if (P === 'bb') {

@@ -7,7 +7,9 @@ import { scenarioSpot } from './scenarios.js';
 export const LOOKUP_KINDS = [
   { k: 'srp', label: 'SRP' },
   { k: '3bet', label: '3-bet' },
+  { k: 'sqz', label: 'Squeeze' },
   { k: '4bet', label: '4-bet' },
+  { k: 'c4b', label: 'Cold 4-bet' },
   { k: 'limp', label: 'Limp, BB check' },
   { k: 'iso', label: 'Limp, BB raise' },
 ];
