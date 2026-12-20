@@ -56,7 +56,7 @@ export function pickerHtml(spots, cur, { sizes = true, name = '' } = {}) {
       const id = cur.sz ? pick((y) => y.g === x.g && y.depth === x.depth && same(y, x), (y) => y.sz) : x.id;
       return btn(id, esc(x.btn), same(x, cur));
     }).join('');
-    return `<div class="pk-row"><span class="pk-lbl">${cur.g === 'limp' ? 'SB limp' : `${r} mở`}</span><span class="seg">${bs}</span></div>`;
+    return `<div class="pk-row"><span class="pk-lbl">${cur.g === 'limp' ? 'SB limp' : cur.g === 'c4b' ? `${r} 3-bet` : `${r} mở`}</span><span class="seg">${bs}</span></div>`;
   }).join('');
   const other = sizes && pick((x) => x.g === cur.g && x.depth === cur.depth && same(x, cur) && x.sz !== cur.sz);
   const variant = other || (sizes && cur.sz)

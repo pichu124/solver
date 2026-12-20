@@ -121,7 +121,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, SRP UTG–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, đủ 1755 flop.
   - Stack 200bb (overbet turn/river): 3-bet BB vs BTN và 3-bet SB vs BTN đủ 1755 flop; SRP CO–BB 876 flop,
-    SRP BTN–BB 815 flop, SRP SB–BB 528 flop (đang giải tiếp).
+    SRP BTN–BB 932 flop, SRP SB–BB 528 flop (đang giải tiếp).
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen);
     SRP SB–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); SRP CO–BTN (25/50/75/125% pot, đủ 1755 flop, GTOpen);
@@ -129,7 +129,8 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Pot squeeze và cold 4-bet 100bb (GTOpen, 3 người trước flop, 2 người sau flop): squeeze BB vs CO, SB vs CO
     (CO mở, BTN call, squeeze 13bb), BB vs BTN (BTN mở, SB call), BTN vs HJ (HJ mở, CO call, squeeze 11bb);
     cold 4-bet SB vs BTN (CO mở, BTN 3-bet 8bb, SB 4-bet 22bb), BTN vs CO (HJ mở, CO 3-bet 8bb, BTN 4-bet 20bb).
-  - Đang giải: 3 spot 200bb SRP còn lại và 6 spot squeeze / cold 4-bet tới đủ 1755 flop.
+  - Đang giải: 3 spot 200bb SRP còn lại và 6 spot squeeze / cold 4-bet tới đủ 1755 flop (cold 4-bet
+    khoảng 3–6 giây/flop).
   - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
     lệch trung bình 3,7–7,9% và EV lệch 0,05–0,2 BB (flop 3-bet KsTh4d: 2,0 BB), ngang hoặc gần hơn
     thư viện TexasSolver (5,0–8,2%; 0,13–0,29 BB, KsTh4d 3,0 BB). GTOpen xuất chiến lược trung bình đúng nghĩa nên đôi khi trộn nhiều
