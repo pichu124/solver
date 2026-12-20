@@ -121,7 +121,7 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, SRP UTG–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, đủ 1755 flop.
   - Stack 200bb (overbet turn/river): 3-bet BB vs BTN và 3-bet SB vs BTN đủ 1755 flop; SRP CO–BB 758 flop,
-    SRP BTN–BB 698 flop, SRP SB–BB 466 flop (đang giải tiếp).
+    SRP BTN–BB 698 flop, SRP SB–BB 492 flop (đang giải tiếp).
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen);
     SRP SB–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); SRP CO–BTN (25/50/75/125% pot, đủ 1755 flop, GTOpen);
