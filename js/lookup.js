@@ -14,11 +14,11 @@ export const LOOKUP_KINDS = [
   { k: 'iso', label: 'Limp, BB raise' },
 ];
 
-/** Lookup fields of a scenario id: kind, depth, the two seats, multi-size flag. */
+/** Lookup fields of a scenario id: kind, depth, the two seats, variant flag (more flop sizes or two raises). */
 export function lookupOf(id) {
   const p = id.split('-');
   const s = scenarioSpot(id);
-  return { id, kind: s.kind, depth: p[3] || '100', sz: p[4] === 'sz', seats: [s.opener, s.other] };
+  return { id, kind: s.kind, depth: p[3] || '100', sz: !!p[4], seats: [s.opener, s.other] };
 }
 
 /**

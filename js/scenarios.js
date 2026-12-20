@@ -1210,6 +1210,25 @@ variant('3bet-sb-btn-100', '3bet-sb-btn-200', 'Pot 3-bet: SB 3-bet, BTN call (20
   'Stack 200bb. BTN mở 2.5bb, SB 3-bet lên 11bb, BB fold, BTN call. Pot 23bb, stack còn 189bb (SPR ≈ 8.2). Flop 33/75%, turn 66/125%, river 75/150% pot.',
   { stack: 189, sizes: DEEP_3BET, addAllIn: false });
 
+// Deeper trees: up to two raises per street (bet, raise, re-raise), with a 50% pot raise
+// and all-in at every street. Same ranges, pots and bet sizes as the base spot.
+const twoRaises = (baseId) => {
+  const b = SCENARIOS.find((s) => s.id === baseId);
+  return { sizes: b.sizes.map((z) => ({ bet: z.bet, raise: '50, a' })), maxRaises: 2 };
+};
+for (const [baseId, label] of [
+  ['srp-btn-bb-100', 'Pot thường (SRP): BTN mở, BB call'],
+  ['srp-co-bb-100', 'Pot thường (SRP): CO mở, BB call'],
+  ['srp-sb-bb-100', 'Pot thường (SRP): SB mở 3bb, BB call'],
+  ['3bet-bb-btn-100', 'Pot 3-bet: BB 3-bet, BTN call'],
+  ['3bet-sb-btn-100', 'Pot 3-bet: SB 3-bet, BTN call'],
+]) {
+  const b = SCENARIOS.find((s) => s.id === baseId);
+  variant(baseId, `${baseId}-r2`, `${label} (100bb, 2 lần raise)`,
+    `${b.desc} Mỗi street cho tối đa 2 lần raise (bet, raise, re-raise), raise 50% pot hoặc all-in.`,
+    twoRaises(baseId));
+}
+
 export function getScenario(id) {
   const sc = SCENARIOS.find((s) => s.id === id);
   if (!sc) throw new Error(`Không có scenario "${id}"`);

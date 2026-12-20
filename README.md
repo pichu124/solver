@@ -126,6 +126,9 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen);
     SRP SB–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); SRP CO–BTN (25/50/75/125% pot, đủ 1755 flop, GTOpen);
     SRP HJ–BB và SRP UTG–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); 3-bet BB vs CO (25/50/75% + all-in, đủ 1755 flop, GTOpen).
+  - Bản 2 lần raise mỗi street (bet, raise, re-raise; raise 50% pot hoặc all-in), chờ giải bằng GTOpen sau pot
+    3 người: SRP BTN–BB, SRP CO–BB, SRP SB–BB, 3-bet BB vs BTN, 3-bet SB vs BTN (id thêm `-r2`). Ô chọn spot có
+    hàng "Phiên bản": Chuẩn / Nhiều size flop / 2 lần raise.
   - Pot squeeze và cold 4-bet 100bb (GTOpen, 3 người trước flop, 2 người sau flop): squeeze BB vs CO, SB vs CO
     (CO mở, BTN call, squeeze 13bb), BB vs BTN (BTN mở, SB call), BTN vs HJ (HJ mở, CO call, squeeze 11bb);
     cold 4-bet SB vs BTN (CO mở, BTN 3-bet 8bb, SB 4-bet 22bb), BTN vs CO (HJ mở, CO 3-bet 8bb, BTN 4-bet 20bb).
