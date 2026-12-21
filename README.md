@@ -222,7 +222,7 @@ SB call, BB call, 100bb (`mw-btn-sb-bb-100` trong `js/scenarios3.js`). Sau flop 
 (400 flop đầu: 0,34–0,50%, trung vị 0,43%). Spot thứ hai CO mở, BTN call,
 BB call (`mw-co-btn-bb-100`; sau flop BB, CO, BTN) đủ 1755 flop, chọn ở ô tình huống
 đầu trang. Đang giải thêm HJ mở, BTN call, BB call (`mw-hj-btn-bb-100`, 41 flop) và UTG mở, BTN call, BB call
-(`mw-utg-btn-bb-100`), cùng cây cược với CO–BTN–BB (khoảng 7 phút/flop).
+(`mw-utg-btn-bb-100`, 46 flop), cùng cây cược với CO–BTN–BB (khoảng 7 phút/flop).
 
 - **Xem**: đường đi trong cây với cả ba người, nút hành động kèm tần suất, lưới 13×13 của người hành động
   hoặc của SB / BB / BTN (tô theo chiến lược hoặc EV), bảng theo nhóm tay bài, rê chuột để xem từng combo.
