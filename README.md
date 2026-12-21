@@ -121,13 +121,13 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
   - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, SRP UTG–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, đủ 1755 flop.
   - Stack 200bb (overbet turn/river): 3-bet BB vs BTN và 3-bet SB vs BTN đủ 1755 flop; SRP CO–BB 972 flop,
-    SRP BTN–BB 990 flop, SRP SB–BB 577 flop (đang giải tiếp).
+    SRP BTN–BB 1008 flop, SRP SB–BB 577 flop (đang giải tiếp).
   - Bản nhiều size flop: 3-bet BB vs BTN (25/50/75% + all-in, đủ 1755 flop);
     SRP BTN–BB và SRP CO–BB (25/50/75/125% pot, đủ 1755 flop); 3-bet SB vs BTN (25/50/75% + all-in, đủ 1755 flop, GTOpen);
     SRP SB–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); SRP CO–BTN (25/50/75/125% pot, đủ 1755 flop, GTOpen);
     SRP HJ–BB và SRP UTG–BB (25/50/75/125% pot, đủ 1755 flop, GTOpen); 3-bet BB vs CO (25/50/75% + all-in, đủ 1755 flop, GTOpen).
   - Bản 2 lần raise mỗi street (bet, raise, re-raise; mỗi lần raise 50% pot, pot 3-bet có thêm all-in), giải bằng GTOpen
-    (đang giải 3-bet BB vs BTN và 3-bet SB vs BTN, các spot SRP lần lượt sau): SRP BTN–BB, SRP CO–BB, SRP SB–BB, 3-bet BB vs BTN, 3-bet SB vs BTN (id thêm `-r2`). Ô chọn spot có
+    (3-bet BB vs BTN 1415 flop; đang giải tiếp cùng 3-bet SB vs BTN và SRP BTN–BB, các spot SRP khác lần lượt sau): SRP BTN–BB, SRP CO–BB, SRP SB–BB, 3-bet BB vs BTN, 3-bet SB vs BTN (id thêm `-r2`). Ô chọn spot có
     hàng "Phiên bản": Chuẩn / Nhiều size flop / 2 lần raise.
   - Pot squeeze và cold 4-bet 100bb (GTOpen, 3 người trước flop, 2 người sau flop): squeeze BB vs CO, SB vs CO
     (CO mở, BTN call, squeeze 13bb), BB vs BTN (BTN mở, SB call), BTN vs HJ (HJ mở, CO call, squeeze 11bb);
