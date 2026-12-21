@@ -206,11 +206,10 @@ jobs:
       # Collect the results here, not in the solve step: when the job runs out of time the
       # solve step is cancelled, and this step still runs and keeps every finished flop
       # (a flop's .json is written last, after its data, so an unfinished one is left out).
-      - name: Add to the library on Hugging Face
+      - name: Collect the solved flops
         if: always()
         env:
           SCENARIO: ${{ inputs.scenario }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           mkdir -p /tmp/out
           if [ -f /tmp/before.txt ]; then
@@ -218,4 +217,18 @@ jobs:
             echo "new files: $(wc -l < /tmp/new.txt)"
             (cd "library/$SCENARIO/flops" && xargs -r cp -t /tmp/out < /tmp/new.txt)
           fi
-          python3 scripts/hf_library.py add "$SCENARIO" /tmp/out
+      # Kept for a week: if Hugging Face refuses the commit below (429 and the like), a later
+      # run adds them again with import_run set to this run's id, so no solved flop is lost.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flops-${{ matrix.shard }}
+          path: /tmp/out
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Add to the library on Hugging Face
+        if: always()
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 scripts/hf_library.py add "$SCENARIO" /tmp/out

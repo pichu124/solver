@@ -39,11 +39,21 @@ api = HfApi()
 
 
 def download(dest, patterns):
+    # Exact paths go through the file resolver one by one: snapshot_download first asks the
+    # repo API for the whole file list, a heavy call that Hugging Face rate-limits (429).
+    exact = patterns and not any(c in p for p in patterns for c in '*?[')
     # Many jobs start at once and Hugging Face answers some with 429: wait and retry.
     for attempt in range(1, 11):
         try:
-            snapshot_download(REPO, repo_type='dataset', local_dir=dest,
-                              allow_patterns=patterns or None, max_workers=16)
+            if exact:
+                for p in patterns:
+                    try:
+                        hf_hub_download(REPO, p, repo_type='dataset', local_dir=dest)
+                    except EntryNotFoundError:
+                        pass
+            else:
+                snapshot_download(REPO, repo_type='dataset', local_dir=dest,
+                                  allow_patterns=patterns or None, max_workers=16)
             return
         except Exception as e:
             if attempt == 10:
@@ -51,6 +61,14 @@ def download(dest, patterns):
             wait = min(120, 5 * attempt) + random.random() * 15
             print(f'download attempt {attempt} failed ({type(e).__name__}); retry in {wait:.0f}s', file=sys.stderr, flush=True)
             time.sleep(wait)
+
+
+def head_commit():
+    # The refs endpoint is light; repo_info also returns every file of the dataset.
+    for b in api.list_repo_refs(REPO, repo_type='dataset').branches:
+        if b.name == 'main':
+            return b.target_commit
+    return api.repo_info(REPO, repo_type='dataset').sha
 
 
 def upload_all(folder):
@@ -112,9 +130,10 @@ def verify_hashes(folder):
 
 
 def add(scenario, src):
-    for attempt in range(1, 16):
+    # About 40 minutes of retries: a 429 from Hugging Face can last more than 10 minutes.
+    for attempt in range(1, 21):
         try:
-            head = api.repo_info(REPO, repo_type='dataset').sha
+            head = head_commit()
             with tempfile.TemporaryDirectory() as tmp:
                 for f in ('index.json', f'{scenario}/index.json'):
                     try:
@@ -135,7 +154,7 @@ def add(scenario, src):
         except subprocess.CalledProcessError:
             raise
         except Exception as e:  # head moved, network error, ... : a retry is harmless
-            wait = min(120, 5 * attempt) + random.random() * 10
+            wait = min(180, 10 * attempt) + random.random() * 20
             print(f'attempt {attempt} failed ({type(e).__name__}: {str(e)[:200]}); retry in {wait:.0f}s', flush=True)
             time.sleep(wait)
     sys.exit('add failed')
