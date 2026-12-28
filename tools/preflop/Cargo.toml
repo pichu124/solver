@@ -1,0 +1,15 @@
+[package]
+name = "gto-preflop"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Solve a preflop game with GTOpen on the CPU and dump every line that matters as JSON"
+
+[dependencies]
+solver = { git = "https://github.com/MatthewPDingle/GTOpen", rev = "c26731e45dd2d0c27bd2cd97f3cbc78a072767c9" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

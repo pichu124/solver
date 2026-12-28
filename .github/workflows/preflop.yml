@@ -1,0 +1,86 @@
+# Solve preflop games (tools/preflop/games/*.json) with GTOpen's preflop solver on the
+# runner's CPU. Each game is one job; the result is the artifact preflop-GAME.
+name: Solve preflop
+
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: Game names from tools/preflop/games, separated by spaces
+        required: true
+      iters:
+        description: Most iterations
+        default: '4000'
+      minutes:
+        description: Stop after this many minutes
+        default: '300'
+      gap:
+        description: Stop when the summed best-response gap (bb) is at most this
+        default: '0.01'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      games: ${{ steps.g.outputs.games }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/preflop
+      - id: g
+        env:
+          GAMES: ${{ inputs.games }}
+        run: |
+          for g in $GAMES; do test -f "tools/preflop/games/$g.json"; done
+          node -e "console.log('games=' + JSON.stringify(process.env.GAMES.trim().split(/\s+/)))" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/pf
+          key: preflop-${{ runner.os }}-${{ hashFiles('tools/preflop/Cargo.toml', 'tools/preflop/Cargo.lock', 'tools/preflop/src/**') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          rustup toolchain install 1.98 --profile minimal
+          (cd tools/preflop && cargo +1.98 build --release --locked)
+          mkdir -p /tmp/pf
+          cp tools/preflop/target/release/gto-preflop /tmp/pf/
+          cp -r ~/.cargo/git/checkouts/gtopen-*/*/cache /tmp/pf/cache
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gto-preflop
+          path: /tmp/pf
+          retention-days: 1
+  solve:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        game: ${{ fromJSON(needs.build.outputs.games) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/preflop
+      - uses: actions/download-artifact@v4
+        with:
+          name: gto-preflop
+          path: /tmp/pf
+      - env:
+          GAME: ${{ matrix.game }}
+          ITERS: ${{ inputs.iters }}
+          MINUTES: ${{ inputs.minutes }}
+          GAP: ${{ inputs.gap }}
+        run: |
+          game="$PWD/tools/preflop/games/$GAME.json"
+          cd /tmp/pf && chmod +x gto-preflop
+          ./gto-preflop "$game" "/tmp/$GAME.json" --iters "$ITERS" --minutes "$MINUTES" --gap "$GAP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preflop-${{ matrix.game }}
+          path: /tmp/${{ matrix.game }}.json
+          retention-days: 30
