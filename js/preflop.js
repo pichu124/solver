@@ -140,7 +140,7 @@ function rangeCard(id, side, pos) {
 export function initPreflop(ctx) {
   const list = sortScenarios(SCENARIOS);
   const byId = new Map(list.map((sc) => [sc.id, sc]));
-  const spots = list.map((sc) => spotOf(sc.id)).filter((x) => !x.sz);
+  const spots = list.map((sc) => spotOf(sc.id)).filter((x) => !x.sz || x.v === 'rk');
   const side = document.getElementById('pfSide');
   const main = document.getElementById('pfMain');
   let cur = spots[0];
@@ -161,7 +161,7 @@ export function initPreflop(ctx) {
   }
 
   function renderAll() {
-    const mates = spots.filter((x) => x.g === cur.g && x.depth === cur.depth);
+    const mates = spots.filter((x) => x.g === cur.g && x.depth === cur.depth && x.v === cur.v);
     const rows = [...new Set(mates.map((x) => x.row))];
     const order = (c) => { const i = POSITIONS.indexOf(c); return i < 0 ? POSITIONS.length : i; };
     const cols = [...new Set(mates.map((x) => x.btn))].sort((a, b) => order(a) - order(b));
@@ -199,7 +199,8 @@ export function initPreflop(ctx) {
       </div>
       <details class="ps-about"><summary>Về các range này</summary><p class="hint">
         Range <b>giả định đầu vào</b> mà thư viện flop đã giải theo (cash 6-max), đơn giản hoá từ các bảng range phổ biến,
-        không phải kết quả của solver preflop. Mỗi bảng là cả quyết định preflop của người chơi, ghép từ các tình huống liên quan
+        không phải kết quả của solver preflop. Riêng phiên bản <b>Range có rake</b> lấy từ lời giải preflop 6 người 100bb, rake 5% (tối đa 3bb).
+        Mỗi bảng là cả quyết định preflop của người chơi, ghép từ các tình huống liên quan
         cùng độ sâu stack: <b style="color:${ACTION_COLORS.raise}">đỏ</b> raise / 3-bet / 4-bet,
         <b style="color:${ACTION_COLORS.call}">xanh lá</b> call / check, <b style="color:${ACTION_COLORS.limp}">cam</b> limp,
         <b style="color:${ACTION_COLORS.fold}">xanh dương</b> fold, <b style="color:${ACTION_COLORS.unknown}">xám</b> phần thư viện chưa có dữ liệu

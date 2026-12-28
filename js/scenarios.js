@@ -2,6 +2,7 @@
 // later edits to the UI presets never silently change what a library was solved for.
 import { parseRange } from './range.js';
 import { parseSizes } from './tree.js';
+import { RK_RANGES } from './ranges-rk.js';
 
 // Ranges shared by a standard spot and its version with more bet sizes.
 const SRP_BTN_BB = {
@@ -1228,6 +1229,16 @@ for (const [baseId, label] of [
   variant(baseId, `${baseId}-r2`, `${label} (100bb, 2 lần raise)`,
     `${b.desc} Mỗi street cho tối đa 2 lần raise (bet, raise, re-raise), mỗi lần raise 50% pot.`,
     twoRaises(baseId));
+}
+
+// The 100bb 3-bet and 4-bet pots and the pots the BB called, with the ranges of a solved
+// 6-max game with rake (js/ranges-rk.js) in place of the hand-entered ones. Same pots, bet
+// sizes and trees; the postflop game itself is still solved without rake.
+for (const [baseId, r] of Object.entries(RK_RANGES)) {
+  const b = SCENARIOS.find((s) => s.id === baseId);
+  variant(baseId, `${baseId}-rk`, b.name.replace(/\(100bb\)$/, '(100bb, range có rake)'),
+    `${b.desc} Range lấy từ lời giải preflop 6 người có rake 5% (tối đa 3bb); phần sau flop tính không rake.`,
+    { oop: { ...b.oop, range: r.oop }, ip: { ...b.ip, range: r.ip } });
 }
 
 export function getScenario(id) {

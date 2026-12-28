@@ -13,11 +13,15 @@ export const ACTION_COLORS = {
   raise: '#d9503c', limp: '#e8a33b', call: '#3fb68b', check: '#3fb68b', fold: '#4a8fd6', unknown: '#5d6b78',
 };
 
+// Spots with the ranges of the raked preflop solve ("-rk") form a set of their own: their
+// decisions are pieced together from each other, never from the hand-entered ranges.
+const depthOf = (id) => { const p = id.split('-'); return p[4] === 'rk' ? `${p[3]}-rk` : p[3]; };
+const keyOf = (id) => [...id.split('-').slice(0, 3), depthOf(id)].join('-');
+
 const byKey = new Map();
 for (const sc of SCENARIOS) {
-  const p = sc.id.split('-');
-  if (p[4]) continue; // multi-size variants share their base spot's ranges
-  byKey.set(p.slice(0, 4).join('-'), sc);
+  // Other variants (more sizes, deeper trees) share their base spot's ranges.
+  if (keyOf(sc.id) === sc.id) byKey.set(sc.id, sc);
 }
 const get = (kind, a, b, depth) => byKey.get(`${kind}-${a}-${b}-${depth}`.toLowerCase()) || null;
 
@@ -51,7 +55,7 @@ function rangeOf(sc, pos) {
 function openRange(pos, depth) {
   for (const sc of byKey.values()) {
     const p = sc.id.split('-');
-    if (p[0] === 'srp' && p[1] === pos && p[3] === depth) return rangeOf(sc, pos);
+    if (p[0] === 'srp' && p[1] === pos && depthOf(sc.id) === depth) return rangeOf(sc, pos);
   }
   return null;
 }
@@ -88,14 +92,14 @@ function node(title, reach, acts, rest) {
 export function preflopNode(id, pos) {
   const n = buildNode(id, pos);
   if (!n) return null;
-  const own = rangeOf(byKey.get(id.split('-').slice(0, 4).join('-')), pos.toLowerCase());
+  const own = rangeOf(byKey.get(keyOf(id)), pos.toLowerCase());
   for (const a of n.actions) { a.on = a.src === own; delete a.src; }
   return n;
 }
 
 function buildNode(id, pos) {
-  const [kind, a, b, depthRaw] = id.split('-');
-  const depth = depthRaw;
+  const [kind, a, b] = id.split('-');
+  const depth = depthOf(id);
   const P = pos.toLowerCase();
   const sc = byKey.get([kind, a, b, depth].join('-'));
   if (!sc) return null;

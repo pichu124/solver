@@ -15,7 +15,7 @@ export const KIND_HINT = {
 };
 
 /** Labels of the variants of one spot, in button order. */
-export const VARIANT_LABEL = { '': 'Chuẩn', sz: 'Nhiều size flop', r2: '2 lần raise' };
+export const VARIANT_LABEL = { '': 'Chuẩn', sz: 'Nhiều size flop', r2: '2 lần raise', rk: 'Range có rake' };
 
 /** Picker fields of a scenario id: pot type group, stack depth, multi-size flag, row and button. */
 export function spotOf(id) {
@@ -25,7 +25,8 @@ export function spotOf(id) {
   let row = s.opener, btn = s.other;
   if (k === 'limp') { row = 'SB'; btn = 'BB check'; }
   if (k === 'iso') { row = 'SB'; btn = 'BB raise'; }
-  // sz: any variant of a base spot (more flop sizes "-sz", two raises per street "-r2"); v: which one.
+  // sz: any variant of a base spot (more flop sizes "-sz", two raises per street "-r2",
+  // ranges of the raked preflop solve "-rk"); v: which one.
   return { id, g: k === 'iso' ? 'limp' : k, depth: p[3] || '100', sz: !!p[4], v: p[4] || '', row, btn };
 }
 
@@ -38,11 +39,11 @@ function pickSpot(spots, pred, ...prefer) {
 
 /**
  * Picker HTML for `spots` (from spotOf) with `cur` selected. Every enabled button carries
- * data-id, the spot it switches to; the caller handles the clicks. With `sizes` false the
- * multi-size variants are left out and no "Size flop" row is drawn.
+ * data-id, the spot it switches to; the caller handles the clicks. With `sizes` false only
+ * the variants with their own ranges ("rk") are kept next to the base spots.
  */
 export function pickerHtml(spots, cur, { sizes = true, name = '' } = {}) {
-  if (!sizes) spots = spots.filter((x) => !x.sz);
+  if (!sizes) spots = spots.filter((x) => !x.sz || x.v === 'rk');
   const pick = (...a) => pickSpot(spots, ...a);
   const same = (a, b) => a.row === b.row && a.btn === b.btn;
   const btn = (id, label, on, title = '') => `<button type="button" data-id="${esc(id || '')}" class="${on ? 'on' : ''}"${id ? '' : ' disabled'}${title ? ` title="${esc(title)}"` : ''}>${label}</button>`;
@@ -52,7 +53,7 @@ export function pickerHtml(spots, cur, { sizes = true, name = '' } = {}) {
     `${d}bb`, d === cur.depth)).join('');
   const kinds = ['srp', '3bet', 'sqz', '4bet', 'c4b', 'limp'].filter((g) => spots.some((x) => x.g === g && x.depth === cur.depth));
   const kindBtns = kinds.map((g) => btn(
-    pick((x) => x.g === g && x.depth === cur.depth, (x) => same(x, cur) && !x.sz, (x) => x.row === cur.row && !x.sz, (x) => !x.sz),
+    pick((x) => x.g === g && x.depth === cur.depth, (x) => same(x, cur) && x.v === cur.v && x.v === 'rk', (x) => x.row === cur.row && x.v === cur.v && x.v === 'rk', (x) => same(x, cur) && !x.sz, (x) => x.row === cur.row && !x.sz, (x) => !x.sz),
     KIND_LABEL[g], g === cur.g)).join('');
   const mates = spots.filter((x) => x.g === cur.g && x.depth === cur.depth && !x.sz);
   const rows = POSITIONS.filter((r) => mates.some((x) => x.row === r)).map((r) => {
@@ -62,7 +63,7 @@ export function pickerHtml(spots, cur, { sizes = true, name = '' } = {}) {
     }).join('');
     return `<div class="pk-row"><span class="pk-lbl">${cur.g === 'limp' ? 'SB limp' : cur.g === 'c4b' ? `${r} 3-bet` : `${r} mở`}</span><span class="seg">${bs}</span></div>`;
   }).join('');
-  const vars = sizes ? spots.filter((x) => x.g === cur.g && x.depth === cur.depth && same(x, cur)) : [];
+  const vars = spots.filter((x) => x.g === cur.g && x.depth === cur.depth && same(x, cur));
   const variant = vars.length > 1
     ? `<div class="pk-line"><span class="pk-lbl">Phiên bản</span><span class="seg">${Object.entries(VARIANT_LABEL)
       .filter(([v]) => vars.some((x) => x.v === v))
