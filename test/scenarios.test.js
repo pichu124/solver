@@ -45,7 +45,7 @@ test('raked-range spots change only the ranges of their base spot', () => {
 
 test('ante spots: money adds up, both ranges are there', () => {
   const ante = SCENARIOS.filter((s) => s.id.endsWith('a'));
-  assert.ok(ante.length >= 2);
+  assert.ok(ante.length === 15);
   const by = (id) => ante.find((s) => s.id === id);
   for (const s of ante) {
     const d = parseFloat(s.id.split('-')[3]);
