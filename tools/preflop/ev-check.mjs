@@ -17,7 +17,8 @@ const sc = getScenario(id);
 const P = player !== undefined ? +player : sc.ip.label.includes('call') ? 1 : 0;
 /** What the caller adds: all it has put in by the flop less what it had in before the call. */
 function callCost() {
-  const [kind, a, b] = id.split('-');
+  const [kind, a, b, d] = id.split('-');
+  if (d.endsWith('a')) return parseFloat(d) - sc.stack - (kind === 'srp' ? 1 : { 60: 2.3, 40: 2.2 }[parseFloat(d)]);
   const before = kind === 'srp' ? { bb: 1, sb: 0.5 }[b] || 0
     : kind === '3bet' ? (b === 'sb' ? 3 : 2.5) // a 3-bets, b opened and calls
       : kind === '4bet' ? (b === 'bb' && a === 'sb' ? 10 : b === 'sb' || b === 'bb' ? 11 : 8) : NaN;

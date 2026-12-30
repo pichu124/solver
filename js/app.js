@@ -15,7 +15,7 @@ import { initPreflop } from './preflop.js';
 import { spotOf, pickerHtml } from './spotpicker.js';
 import { libIndexUrl, libBaseUrl, fetchManifest as fetchLibManifest } from './libpath.js';
 import { LOOKUP_KINDS, lookupOf, findSpot, suitMaps, mapCard } from './lookup.js';
-import { POSITIONS } from './scenarios.js';
+import { POSITIONS, depthLabel, compareDepths } from './scenarios.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1875,7 +1875,7 @@ function setLkStatus(msg, isError = false) {
 function renderLookupForm() {
   if (!lib.manifest) return;
   const all = lib.manifest.scenarios.map((e) => lookupOf(e.id));
-  const depths = [...new Set(all.map((x) => x.depth))].sort((a, b) => b - a);
+  const depths = [...new Set(all.map((x) => x.depth))].sort(compareDepths);
   if (!depths.includes(lk.depth)) lk.depth = depths.includes('100') ? '100' : depths[0];
   const atD = all.filter((x) => x.depth === lk.depth);
   const kinds = LOOKUP_KINDS.filter((k) => atD.some((x) => x.kind === k.k));
@@ -1886,7 +1886,7 @@ function renderLookupForm() {
   const vils = POSITIONS.filter((p) => p !== lk.hero && atK.some((x) => x.seats.includes(p) && x.seats.includes(lk.hero)));
   if (!vils.includes(lk.villain)) lk.villain = vils[0];
   const opts = (list, cur, label = (x) => x) => list.map((x) => `<option value="${esc(x)}"${x === cur ? ' selected' : ''}>${esc(label(x))}</option>`).join('');
-  $('#lkDepth').innerHTML = opts(depths, lk.depth, (d) => `${d}bb`);
+  $('#lkDepth').innerHTML = opts(depths, lk.depth, depthLabel);
   $('#lkKind').innerHTML = kinds.map((k) => `<option value="${k.k}"${k.k === lk.kind ? ' selected' : ''}>${esc(k.label)}</option>`).join('');
   $('#lkHero').innerHTML = opts(heroes, lk.hero);
   $('#lkVil').innerHTML = opts(vils, lk.villain);

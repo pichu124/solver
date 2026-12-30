@@ -6,7 +6,7 @@
 // an overview mode that draws every spot of the current pot type and stack as small charts.
 // Each chart is the player's whole preflop decision, colored by action (raise / call / fold),
 // rebuilt from the related scenarios by preflopnodes.js.
-import { SCENARIOS, sortScenarios, POSITIONS } from './scenarios.js';
+import { SCENARIOS, sortScenarios, POSITIONS, depthLabel } from './scenarios.js';
 import { parseRange, countCombos } from './range.js';
 import { CLASS_COMBOS, className, NUM_COMBOS } from './cards.js';
 import { spotOf, pickerHtml, KIND_LABEL } from './spotpicker.js';
@@ -165,7 +165,7 @@ export function initPreflop(ctx) {
     const rows = [...new Set(mates.map((x) => x.row))];
     const order = (c) => { const i = POSITIONS.indexOf(c); return i < 0 ? POSITIONS.length : i; };
     const cols = [...new Set(mates.map((x) => x.btn))].sort((a, b) => order(a) - order(b));
-    let html = `<p class="hint pf-all-hint">${KIND_LABEL[cur.g]} · ${cur.depth}bb: mỗi ô là range của người ở hàng (trái) và người ở cột (phải), kèm % tay bài;
+    let html = `<p class="hint pf-all-hint">${KIND_LABEL[cur.g]} · ${depthLabel(cur.depth)}: mỗi ô là range của người ở hàng (trái) và người ở cột (phải), kèm % tay bài;
       màu là hành động dẫn tới spot (đỏ raise, xanh lá call/check, cam limp), độ đậm là tần suất. Bấm một ô để xem chi tiết.</p><div class="pf-matrix" style="grid-template-columns:auto repeat(${cols.length}, minmax(0, 1fr))">`;
     html += '<span></span>' + cols.map((c) => `<span class="pf-mh">${esc(c)}</span>`).join('');
     for (const r of rows) {
@@ -188,7 +188,7 @@ export function initPreflop(ctx) {
 
   function render() {
     const sc = byId.get(cur.id);
-    const dup = sameRanges(sc).map((x) => `${x.depth}bb`);
+    const dup = sameRanges(sc).map((x) => depthLabel(x.depth));
     const modeBtn = (m, label) => `<button type="button" data-mode="${m}" class="${mode === m ? 'on' : ''}">${label}</button>`;
     side.innerHTML = `<span class="seg pf-mode">${modeBtn('one', 'Một tình huống')}${modeBtn('all', 'Tổng quan')}</span>
       <div class="ps-picker">${pickerHtml(spots, cur, { sizes: false, name: sc.name })}</div>
@@ -199,7 +199,8 @@ export function initPreflop(ctx) {
       </div>
       <details class="ps-about"><summary>Về các range này</summary><p class="hint">
         Range <b>giả định đầu vào</b> mà thư viện flop đã giải theo (cash 6-max), đơn giản hoá từ các bảng range phổ biến,
-        không phải kết quả của solver preflop. Riêng phiên bản <b>Range có rake</b> lấy từ lời giải preflop 6 người 100bb, rake 5% (tối đa 3bb).
+        không phải kết quả của solver preflop. Riêng phiên bản <b>Range có rake</b> lấy từ lời giải preflop 6 người 100bb, rake 5% (tối đa 3bb). Các mức stack có <b>ante</b>
+        cũng lấy từ lời giải preflop (BB trả ante 1bb, không rake, tính theo chip, không ICM); riêng pot SB mở lấy từ ván SB đấu BB.
         Mỗi bảng là cả quyết định preflop của người chơi, ghép từ các tình huống liên quan
         cùng độ sâu stack: <b style="color:${ACTION_COLORS.raise}">đỏ</b> raise / 3-bet / 4-bet,
         <b style="color:${ACTION_COLORS.call}">xanh lá</b> call / check, <b style="color:${ACTION_COLORS.limp}">cam</b> limp,

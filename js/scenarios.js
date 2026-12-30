@@ -3,6 +3,7 @@
 import { parseRange } from './range.js';
 import { parseSizes } from './tree.js';
 import { RK_RANGES } from './ranges-rk.js';
+import { ANTE_RANGES } from './ranges-ante.js';
 
 // Ranges shared by a standard spot and its version with more bet sizes.
 const SRP_BTN_BB = {
@@ -1241,6 +1242,45 @@ for (const [baseId, r] of Object.entries(RK_RANGES)) {
     { oop: { ...b.oop, range: r.oop }, ip: { ...b.ip, range: r.ip } });
 }
 
+// Tournament spots with a 1bb big blind ante (depth "60a", "40a", "20a"): every seat has the
+// stack named after posting, so the ante is dead money in the pot. Ranges from solved
+// preflop games (js/ranges-ante.js). Six seats: in an 8- or 9-handed game "UTG" stands for
+// the lojack once the seats before it have folded.
+const ANTE_OPEN = { 60: { open: 2.3, sb: 3, threeBet: 9.89 }, 40: { open: 2.2, sb: 3, threeBet: 8.8 }, 20: { open: 2 } };
+const bb = (x) => String(Math.round(x * 100) / 100);
+for (const [id, r] of Object.entries(ANTE_RANGES)) {
+  const [kind, a, b, d] = id.split('-');
+  const deep = parseFloat(d);
+  const o = ANTE_OPEN[deep];
+  const [opener, other] = kind === '3bet' ? [b, a] : [a, b];
+  const open = opener === 'sb' ? o.sb : o.open;
+  const put = kind === '3bet' ? o.threeBet : open;
+  // Folded blinds stay in the pot, and so does the ante.
+  const dead = 1 + ['sb', 'bb'].filter((p) => p !== opener && p !== other).reduce((t, p) => t + (p === 'sb' ? 0.5 : 1), 0);
+  const pot = Math.round((2 * put + dead) * 100) / 100;
+  const stack = Math.round((deep - put) * 100) / 100;
+  const [O, X] = [opener.toUpperCase(), other.toUpperCase()];
+  const openSide = { label: kind === '3bet' ? `${O} (call 3-bet)` : `${O} (mở)`, range: r[opener] };
+  const otherSide = { label: kind === '3bet' ? `${X} (3-bet)` : `${X} (call)`, range: r[other] };
+  const openerFirst = opener === 'sb'; // after the flop SB acts first, then BB
+  SCENARIOS.push({
+    id,
+    name: kind === '3bet' ? `Pot 3-bet: ${X} 3-bet, ${O} call (${deep}bb, ante 1bb)` : `Pot thường (SRP): ${O} mở, BB call (${deep}bb, ante 1bb)`,
+    desc: `Giải đấu, stack ${deep}bb sau khi đặt ante, BB trả ante 1bb. ${O} mở ${bb(open)}bb, ${kind === '3bet' ? `${X} 3-bet lên ${bb(put)}bb, ${O} call` : 'BB call'}. `
+      + `Pot ${bb(pot)}bb, stack còn ${bb(stack)}bb (SPR ≈ ${bb(Math.round((stack / pot) * 10) / 10)}). Range lấy từ lời giải preflop có ante, tính theo chip (không ICM).`,
+    oop: openerFirst ? openSide : otherSide,
+    ip: openerFirst ? otherSide : openSide,
+    pot,
+    stack,
+    sizes: kind === '3bet'
+      ? [{ bet: '25, 50', raise: 'a' }, { bet: '50', raise: 'a' }, { bet: '75', raise: 'a' }]
+      : [{ bet: '33, 75', raise: '50' }, { bet: '66', raise: 'a' }, { bet: '75', raise: 'a' }],
+    addAllIn: true,
+    allInThreshold: 0.67,
+    maxRaises: 1,
+  });
+}
+
 export function getScenario(id) {
   const sc = SCENARIOS.find((s) => s.id === id);
   if (!sc) throw new Error(`Không có scenario "${id}"`);
@@ -1274,6 +1314,12 @@ export function scenarioUi(sc, boardText) {
   };
 }
 
+/** Name of a depth field: "40" is 40bb, "40a" is 40bb with a 1bb big blind ante. */
+export const depthLabel = (d) => (d.endsWith('a') ? `${d.slice(0, -1)}bb ante` : `${d}bb`);
+
+/** Comparator for depth fields: deepest first, without ante before with ante. */
+export const compareDepths = (x, y) => parseFloat(y) - parseFloat(x) || (x < y ? -1 : x > y ? 1 : 0);
+
 // ---------------------------------------------------------------- ordering
 // Spots are listed by the position that opened the pot (UTG first, SB last), and
 // within one opener as SRP, then 3-bet, then 4-bet, then by the other player's seat.
@@ -1297,7 +1343,7 @@ function rank(list, v) {
   return i < 0 ? list.length : i;
 }
 
-/** Stack depth in bb from an id like "srp-btn-bb-40" (deepest listed first). */
+/** Stack depth in bb from an id like "srp-btn-bb-40" or "srp-btn-bb-40a" (deepest listed first). */
 const depth = (id) => parseFloat(id.split('-')[3]) || 0;
 
 /** Sort comparator for objects with an `id` (scenarios or manifest entries). */

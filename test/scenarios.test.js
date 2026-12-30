@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SCENARIOS, sortScenarios, scenarioSpot } from '../js/scenarios.js';
+import { SCENARIOS, sortScenarios, scenarioSpot, depthLabel, compareDepths } from '../js/scenarios.js';
+import { parseRange } from '../js/range.js';
+import { preflopNode } from '../js/preflopnodes.js';
 
 test('scenarioSpot reads the opener from every id shape', () => {
   assert.deepEqual(scenarioSpot('srp-utg-btn-100'), { kind: 'srp', opener: 'UTG', other: 'BTN' });
@@ -15,7 +17,7 @@ test('scenarioSpot reads the opener from every id shape', () => {
 
 test('scenarios sort by first raiser (UTG..BB), then SRP, 3-bet, 4-bet', () => {
   const all = sortScenarios(SCENARIOS).map((s) => s.id);
-  const ids = all.filter((id) => !id.endsWith('-rk'));
+  const ids = all.filter((id) => !id.endsWith('-rk') && !id.endsWith('a'));
   assert.deepEqual(ids, [
     'srp-utg-hj-100', 'srp-utg-co-100', 'srp-utg-btn-100', 'srp-utg-sb-100', 'srp-utg-bb-100', 'srp-utg-bb-100-sz', 'srp-utg-bb-40', '3bet-hj-utg-100', '3bet-co-utg-100', '3bet-btn-utg-100', '3bet-sb-utg-100', '3bet-bb-utg-100', '4bet-utg-hj-100', '4bet-utg-co-100', '4bet-utg-btn-100', '4bet-utg-sb-100', '4bet-utg-bb-100',
     'srp-hj-co-100', 'srp-hj-btn-100', 'srp-hj-sb-100', 'srp-hj-bb-100', 'srp-hj-bb-100-sz', '3bet-co-hj-100', '3bet-btn-hj-100', '3bet-sb-hj-100', '3bet-bb-hj-100', 'sqz-btn-hj-100', '4bet-hj-co-100', '4bet-hj-btn-100', '4bet-hj-sb-100', '4bet-hj-bb-100',
@@ -39,4 +41,30 @@ test('raked-range spots change only the ranges of their base spot', () => {
   }
   const all = sortScenarios(SCENARIOS).map((s) => s.id);
   for (const s of rk) assert.ok(all.indexOf(s.id) > all.indexOf(s.id.slice(0, -3)));
+});
+
+test('ante spots: money adds up, both ranges are there', () => {
+  const ante = SCENARIOS.filter((s) => s.id.endsWith('a'));
+  assert.ok(ante.length >= 2);
+  const by = (id) => ante.find((s) => s.id === id);
+  for (const s of ante) {
+    const d = parseFloat(s.id.split('-')[3]);
+    // Two equal stacks, the 1bb ante and any folded blinds.
+    const dead = s.pot - 2 * (d - s.stack);
+    const folded = s.id.startsWith('srp-sb') ? 0 : s.id.startsWith('3bet-sb') ? 1 : 0.5;
+    assert.ok(Math.abs(dead - 1 - folded) < 1e-9, `${s.id} dead money ${dead}`);
+    for (const side of [s.oop, s.ip]) assert.ok(parseRange(side.range).some((w) => w > 0), s.id);
+    for (const side of [s.oop, s.ip]) assert.ok(preflopNode(s.id, side.label.split(' ')[0]), s.id);
+  }
+  assert.equal(by('srp-sb-bb-40a').pot, 7);
+  assert.equal(by('srp-sb-bb-40a').oop.label, 'SB (mở)');
+  // What the solved game does with an all-in or an SB limp must not be shown as a fold.
+  const sb = preflopNode('srp-sb-bb-40a', 'SB');
+  assert.ok(!sb.actions.some((a) => a.key === 'fold'));
+});
+
+test('depth labels and order', () => {
+  assert.equal(depthLabel('40'), '40bb');
+  assert.equal(depthLabel('40a'), '40bb ante');
+  assert.deepEqual(['20a', '40a', '100', '40', '60a'].sort(compareDepths), ['100', '60a', '40', '40a', '20a']);
 });

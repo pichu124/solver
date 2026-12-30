@@ -2,6 +2,8 @@
 
 - `src/main.rs`: giải preflop bằng GTOpen (`gto-preflop GAME.json OUT.json`), cấu hình ở `games/`.
 - `results/*.json.gz`: kết quả đã giải (giải nén trước khi dùng). 6 người, 100bb: không rake (gap 0,008bb) và rake 5% tối đa 3bb (4614 vòng, gap 0,0019bb).
+- Ván giải đấu, BB trả ante 1bb (stack tính sau khi đặt ante, không rake, theo chip): `games/6max-<stack>-ante1.json` (không có limp) và
+  `games/bvb-<stack>-ante1-limp.json` (SB đấu BB, SB được limp; dùng cho pot SB mở). `export-ante.mjs DIR` ghi `js/ranges-ante.js`.
 - `compare.mjs SOLVED.json [SOLVED2.json]`: so với range trong `js/scenarios.js`.
 - `ev-check.mjs SCENARIO DIR`: tìm tay call lỗ so với fold, dùng EV sau flop của thư viện (không phụ thuộc bộ giải preflop).
 

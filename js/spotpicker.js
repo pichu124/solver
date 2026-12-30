@@ -1,6 +1,6 @@
 // Spot picker shared by the library and the preflop range tab: stack depth and pot type
 // as two button rows, then one row per first raiser with a button per opponent.
-import { scenarioSpot, POSITIONS } from './scenarios.js';
+import { scenarioSpot, POSITIONS, depthLabel, compareDepths } from './scenarios.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -47,10 +47,10 @@ export function pickerHtml(spots, cur, { sizes = true, name = '' } = {}) {
   const pick = (...a) => pickSpot(spots, ...a);
   const same = (a, b) => a.row === b.row && a.btn === b.btn;
   const btn = (id, label, on, title = '') => `<button type="button" data-id="${esc(id || '')}" class="${on ? 'on' : ''}"${id ? '' : ' disabled'}${title ? ` title="${esc(title)}"` : ''}>${label}</button>`;
-  const depths = [...new Set(spots.map((x) => x.depth))].sort((a, b) => b - a);
+  const depths = [...new Set(spots.map((x) => x.depth))].sort(compareDepths);
   const depthBtns = depths.map((d) => btn(
     pick((x) => x.depth === d, (x) => x.g === cur.g && same(x, cur) && x.v === cur.v, (x) => x.g === cur.g && same(x, cur), (x) => x.g === cur.g && !x.sz, (x) => !x.sz),
-    `${d}bb`, d === cur.depth)).join('');
+    depthLabel(d), d === cur.depth)).join('');
   const kinds = ['srp', '3bet', 'sqz', '4bet', 'c4b', 'limp'].filter((g) => spots.some((x) => x.g === g && x.depth === cur.depth));
   const kindBtns = kinds.map((g) => btn(
     pick((x) => x.g === g && x.depth === cur.depth, (x) => same(x, cur) && x.v === cur.v && x.v === 'rk', (x) => x.row === cur.row && x.v === cur.v && x.v === 'rk', (x) => same(x, cur) && !x.sz, (x) => x.row === cur.row && !x.sz, (x) => !x.sz),

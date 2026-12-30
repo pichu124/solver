@@ -105,12 +105,16 @@ function buildNode(id, pos) {
   if (!sc) return null;
   const own = rangeOf(sc, P);
   const UP = (s) => s.toUpperCase();
+  // Games with an ante also have all-in raises (and SB limps) that no scenario covers.
+  const ante = depth.endsWith('a');
+  const jams = ante && parseFloat(depth) <= 20;
 
   // A player's first decision: open (SB may also limp) — or face an open from `opener`.
   const firstIn = () => {
     const raise = kind === 'srp' && a === P ? own : openRange(P, depth);
     const limp = P === 'sb' ? rangeOf(get('limp', 'sb', 'bb', depth), 'sb') : null;
-    return node(`${UP(P)} mở đầu tiên`, null, [['raise', 'Raise', raise], ['limp', 'Limp', limp]], ['fold', 'Fold']);
+    return node(`${UP(P)} mở đầu tiên`, null, [['raise', 'Raise', raise], ['limp', 'Limp', limp]],
+      ante && (P === 'sb' || jams) ? ['unknown', P === 'sb' ? 'Limp / all-in / fold' : 'Fold / all-in'] : ['fold', 'Fold']);
   };
   const vsOpen = (opener) => {
     const call = rangeOf(get('srp', opener, P, depth), P);
@@ -118,7 +122,8 @@ function buildNode(id, pos) {
     const missing = !call || !threeBet;
     return node(`${UP(P)} trước lượt mở của ${UP(opener)}`, null,
       [['raise', '3-bet', threeBet], ['call', 'Call', call]],
-      missing ? ['unknown', `Fold / ${!call ? 'call' : '3-bet'} (không có dữ liệu)`] : ['fold', 'Fold']);
+      missing ? ['unknown', `Fold / ${!call ? 'call' : '3-bet'} (không có dữ liệu)`]
+        : ante ? ['unknown', 'Fold / all-in'] : ['fold', 'Fold']);
   };
   const vs3bet = (threeBettor) => {
     const reach = openRange(P, depth);
