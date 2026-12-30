@@ -133,6 +133,10 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     (CO mở, BTN call, squeeze 13bb), BB vs BTN (BTN mở, SB call), BTN vs HJ (HJ mở, CO call, squeeze 11bb);
     cold 4-bet SB vs BTN (CO mở, BTN 3-bet 8bb, SB 4-bet 22bb), BTN vs CO (HJ mở, CO 3-bet 8bb, BTN 4-bet 20bb).
     Cả 6 spot đủ 1755 flop.
+  - Bản "Range có rake" 100bb (GTOpen, id thêm `-rk`, đủ 1755 flop): 35 spot gồm 15 pot 3-bet, 15 pot 4-bet và 5 SRP
+    có BB call. Range lấy từ lời giải preflop 6 người, rake 5% tối đa 3bb (`js/ranges-rk.js`, cách giải ở `tools/preflop/`);
+    phần sau flop giải không rake. Kiểm EV trên 200 flop: phần range call lỗ rõ so với fold (quá 2 sai số chuẩn) ở pot 3-bet
+    giảm từ 30–45% xuống 0–3%, pot 4-bet từ 0–53% xuống 0–4%; SRP cả range cũ và mới đều 0%.
   - Kiểm định GTOpen trên 7 flop (so với lời giải tham chiếu GTOpen 0,1%): ở 0,5% pot, chiến lược theo tay
     lệch trung bình 3,7–7,9% và EV lệch 0,05–0,2 BB (flop 3-bet KsTh4d: 2,0 BB), ngang hoặc gần hơn
     thư viện TexasSolver (5,0–8,2%; 0,13–0,29 BB, KsTh4d 3,0 BB). GTOpen xuất chiến lược trung bình đúng nghĩa nên đôi khi trộn nhiều
