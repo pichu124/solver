@@ -119,6 +119,10 @@ Tab **"Thư viện"** (mở mặc định) mở các flop đã được giải t
     - **BB raise sau khi SB limp**: SB limp, BB raise 4bb, SB call.
     - **Pot limp**: SB limp, BB check.
   - Stack 40bb (không ante, cho giải đấu), đủ 1755 flop: SRP CO–BB, SRP BTN–BB, SRP SB–BB, SRP UTG–BB, 3-bet SB vs BTN, 3-bet BB vs BTN.
+  - Giải đấu có ante 1bb (BB trả), chip EV, không rake, không ICM (GTOpen, id có đuôi `a`): stack 20bb có SRP BTN–BB, SRP CO–BB,
+    SRP UTG–BB, đủ 1755 flop; stack 40bb và 60bb đang giải dần. Range lấy từ lời giải preflop 6 người (`js/ranges-ante.js`,
+    cách giải ở `tools/preflop/`). Cây cược có thêm all-in ở mọi street và raise all-in ở turn, river. Kiểm EV trên 200 flop:
+    1–2% range call 20bb lỗ rõ so với fold (quá 2 sai số chuẩn), tối đa khoảng 0,3bb.
   - Stack 25bb (mở min-raise 2bb): SRP BTN–BB, đủ 1755 flop.
   - Stack 200bb (overbet turn/river): 3-bet BB vs BTN, 3-bet SB vs BTN, SRP CO–BB, SRP BTN–BB
     và SRP SB–BB, đủ 1755 flop.
